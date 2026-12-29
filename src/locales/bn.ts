@@ -1,6 +1,30 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const bengaliText: TextLocale = {
+  "Ready-made replies": "তৈরি উত্তর",
+  "Write your own": "নিজে লিখুন",
+  "Uses AI. Downloads about 55 MB once.": "AI ব্যবহার করে। একবার প্রায় 55 MB ডাউনলোড হবে।",
+  "Choose how to reply": "কীভাবে উত্তর দেবেন বেছে নিন",
+  "Your reply": "আপনার উত্তর",
+  "Type what you would really say. Never enter real codes or bank details.":
+    "আপনি সত্যিই যা বলতেন তাই লিখুন। আসল কোড বা ব্যাঙ্কের তথ্য কখনও লিখবেন না।",
+  "Typed replies are read on your device and never sent anywhere.":
+    "লেখা উত্তর আপনার ডিভাইসেই পড়া হয়, কোথাও পাঠানো হয় না।",
+  "Send reply": "উত্তর পাঠান",
+  "Reading your reply…": "আপনার উত্তর পড়া হচ্ছে…",
+  "Getting the AI ready: {percent}%": "AI তৈরি হচ্ছে: {percent}%",
+  "I’m not sure what you mean. Reword it or pick a ready-made reply.":
+    "অর্থ পরিষ্কার নয়। অন্যভাবে লিখুন বা তৈরি উত্তর বেছে নিন।",
+  "The AI didn’t load, so simple rules will read your reply.":
+    "AI লোড হয়নি, তাই সহজ নিয়মে আপনার উত্তর পড়া হবে।",
+  "Read as: {outcome}": "যেভাবে বোঝা হয়েছে: {outcome}",
+  Safe: "নিরাপদ",
+  Hesitant: "দ্বিধাগ্রস্ত",
+  Risky: "ঝুঁকিপূর্ণ",
+  "You wrote": "আপনি লিখেছেন",
+  "Random drill": "যেকোনো অনুশীলন",
+  "{count} scenarios, 5 decisions each": "{count}টি অনুশীলন, প্রতিটিতে 5টি সিদ্ধান্ত",
+  "Pick a practice scenario to get started.": "শুরু করতে একটি অনুশীলন বেছে নিন।",
   Drills: "অনুশীলন",
   "Check a message": "মেসেজ যাচাই",
   Progress: "অগ্রগতি",
@@ -50,7 +74,6 @@ export const bengaliText: TextLocale = {
   "Continue your drill →": "অনুশীলন চালিয়ে যান →",
   "THREAT SCENARIOS": "প্রতারণার ধরন",
   "Choose a drill.": "একটি অনুশীলন বেছে নিন।",
-  "3 scenarios, 5 decisions each": "3টি অনুশীলন, প্রতিটিতে 5টি সিদ্ধান্ত",
   Drill: "অনুশীলন",
   "Start drill": "শুরু করুন",
   "4–5 min": "4–5 মিনিট",
@@ -68,8 +91,6 @@ export const bengaliText: TextLocale = {
   "See each manipulation tactic and a safer reply.":
     "ফাঁদে ফেলার প্রতিটি কৌশল আর একটি নিরাপদ উত্তর দেখুন।",
   "Drill not found.": "অনুশীলনটি পাওয়া যায়নি।",
-  "Pick one of the three practice scenarios to get started.":
-    "শুরু করতে তিনটির মধ্যে একটি অনুশীলন বেছে নিন।",
   "Choose a drill": "অনুশীলন বেছে নিন",
   "Exit drill": "বেরিয়ে যান",
   Decision: "সিদ্ধান্ত",

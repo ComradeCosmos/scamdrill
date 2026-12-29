@@ -7,9 +7,11 @@ import {
   Clock3,
   LockKeyhole,
   ShieldCheck,
+  Shuffle,
   Wallet,
 } from "lucide-react";
 import { Shield } from "@/components/brand";
+import { randomScenario } from "@/lib/scoring";
 import { pageHead } from "@/lib/meta";
 import { useI18n, usePageTitle } from "@/components/i18n";
 import { useApp } from "@/components/app-state";
@@ -17,7 +19,7 @@ export const Route = createFileRoute("/drills")({
   head: () =>
     pageHead(
       "Practise your instincts",
-      "A safe place to practise resisting scams. Three realistic drills. No real money, no personal details, no risk.",
+      "A safe place to practise resisting scams. Realistic drills. No real money, no personal details, no risk.",
     ),
   component: Home,
 });
@@ -72,7 +74,16 @@ function PosterShield() {
 function Home() {
   usePageTitle("Practise your instincts");
   const { t, scenarios } = useI18n();
-  const { ready, start, active } = useApp();
+  const { ready, start, active, history } = useApp();
+  const navigate = Route.useNavigate();
+  function startRandom() {
+    const next = randomScenario(
+      scenarios.map((scenario) => scenario.id),
+      history.map((run) => run.scenarioId),
+    );
+    start(next);
+    void navigate({ to: "/drill", search: { scenario: next } });
+  }
   return (
     <div className="page-content home-page">
       <section className="hero">
@@ -96,6 +107,9 @@ function Home() {
           >
             {t("Start a drill")} <ArrowRight size={17} />
           </Link>
+          <button className="btn btn-secondary hero-random" disabled={!ready} onClick={startRandom}>
+            <Shuffle size={16} /> {t("Random drill")}
+          </button>
           <p className="hero-fine">
             <LockKeyhole size={12} /> {t("No sign-up. No real money. Runs on your device.")}
           </p>
@@ -127,7 +141,7 @@ function Home() {
             <div className="eyebrow muted">{t("THREAT SCENARIOS")}</div>
             <h2 id="drills-heading">{t("Choose a drill.")}</h2>
           </div>
-          <p>{t("3 scenarios, 5 decisions each")}</p>
+          <p>{t("{count} scenarios, 5 decisions each", { count: scenarios.length })}</p>
         </div>
         <div className="scenario-grid">
           {scenarios.map((scenario, index) => {

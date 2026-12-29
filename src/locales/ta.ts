@@ -1,6 +1,30 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const tamilText: TextLocale = {
+  "Ready-made replies": "தயார் பதில்கள்",
+  "Write your own": "நீங்களே எழுதுங்கள்",
+  "Uses AI. Downloads about 55 MB once.": "AI பயன்படுத்துகிறது. சுமார் 55 MB ஒருமுறை பதிவிறங்கும்.",
+  "Choose how to reply": "எப்படிப் பதிலளிப்பது எனத் தேர்ந்தெடுங்கள்",
+  "Your reply": "உங்கள் பதில்",
+  "Type what you would really say. Never enter real codes or bank details.":
+    "நீங்கள் உண்மையில் சொல்வதை எழுதுங்கள். உண்மையான குறியீடுகளையோ வங்கி விவரங்களையோ ஒருபோதும் எழுதாதீர்கள்.",
+  "Typed replies are read on your device and never sent anywhere.":
+    "எழுதிய பதில்கள் உங்கள் சாதனத்திலேயே படிக்கப்படும், எங்கும் அனுப்பப்படாது.",
+  "Send reply": "பதிலை அனுப்பு",
+  "Reading your reply…": "உங்கள் பதில் படிக்கப்படுகிறது…",
+  "Getting the AI ready: {percent}%": "AI தயாராகிறது: {percent}%",
+  "I’m not sure what you mean. Reword it or pick a ready-made reply.":
+    "பொருள் தெளிவாக இல்லை. வேறு சொற்களில் எழுதுங்கள் அல்லது தயார் பதிலைத் தேர்ந்தெடுங்கள்.",
+  "The AI didn’t load, so simple rules will read your reply.":
+    "AI ஏற்றப்படவில்லை, எனவே எளிய விதிகள் உங்கள் பதிலைப் படிக்கும்.",
+  "Read as: {outcome}": "புரிந்துகொண்டது: {outcome}",
+  Safe: "பாதுகாப்பானது",
+  Hesitant: "தயக்கம்",
+  Risky: "ஆபத்தானது",
+  "You wrote": "நீங்கள் எழுதியது",
+  "Random drill": "ஏதேனும் ஒரு பயிற்சி",
+  "{count} scenarios, 5 decisions each": "{count} பயிற்சிகள், ஒவ்வொன்றிலும் 5 முடிவுகள்",
+  "Pick a practice scenario to get started.": "தொடங்க ஒரு பயிற்சியைத் தேர்ந்தெடுங்கள்.",
   Drills: "பயிற்சிகள்",
   "Check a message": "செய்தியைச் சரிபார்",
   Progress: "முன்னேற்றம்",
@@ -51,7 +75,6 @@ export const tamilText: TextLocale = {
   "Continue your drill →": "பயிற்சியைத் தொடருங்கள் →",
   "THREAT SCENARIOS": "மோசடி வகைகள்",
   "Choose a drill.": "ஒரு பயிற்சியைத் தேர்ந்தெடுங்கள்.",
-  "3 scenarios, 5 decisions each": "3 பயிற்சிகள், ஒவ்வொன்றிலும் 5 முடிவுகள்",
   Drill: "பயிற்சி",
   "Start drill": "தொடங்குங்கள்",
   "4–5 min": "4–5 நிமிடம்",
@@ -69,8 +92,6 @@ export const tamilText: TextLocale = {
   "See each manipulation tactic and a safer reply.":
     "ஏமாற்றும் ஒவ்வொரு உத்தியையும், பாதுகாப்பான பதிலையும் பாருங்கள்.",
   "Drill not found.": "பயிற்சி கிடைக்கவில்லை.",
-  "Pick one of the three practice scenarios to get started.":
-    "தொடங்க, மூன்றில் ஒரு பயிற்சியைத் தேர்ந்தெடுங்கள்.",
   "Choose a drill": "பயிற்சியைத் தேர்ந்தெடுங்கள்",
   "Exit drill": "வெளியேறுங்கள்",
   Decision: "முடிவு",

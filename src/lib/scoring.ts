@@ -2,6 +2,8 @@ import { getScenario, tactics, type Choice, type Scenario, type Tactic } from ".
 export interface Answer {
   nodeId: string;
   choiceId: string;
+  /** What the person typed, if they wrote their own reply. */
+  text?: string | undefined;
 }
 export interface Run {
   id: string;
@@ -79,4 +81,10 @@ export function tacticResistance(
     };
   }
   return result;
+}
+/** Picks a drill at random, favouring ones not played yet and never repeating the last one. */
+export function randomScenario(ids: string[], played: string[]): string {
+  const fresh = ids.filter((id) => !played.includes(id));
+  const pool = fresh.length ? fresh : ids.filter((id) => id !== played[0]);
+  return pool[Math.floor(Math.random() * pool.length)] ?? ids[0] ?? "";
 }

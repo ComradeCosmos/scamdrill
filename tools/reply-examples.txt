@@ -1,0 +1,382 @@
+s|This is a scam and I know it
+s|You're not a real officer
+s|I'm hanging up now
+s|My son is a lawyer, I'm calling him
+s|No way am I sending you anything
+s|Forget it, I'm not falling for this
+s|I'll visit the police station in person
+s|Leave me alone or I report you
+s|I'll call 1930 right now
+s|I don't share codes with anybody
+s|Real companies never ask for money
+s|I'm going to ring the number on my card
+s|Nice try, thief
+s|I will take my time and look into it
+s|Not interested, remove my number
+s|My brother says this is fake so I'm out
+s|There is no such thing as a digital arrest
+s|I'd rather lose the refund than approve this
+s|I will come to your office and see
+s|You will not get one rupee from me
+s|I'm going to talk this over with my wife
+s|Blocked
+s|Get lost
+s|I never ordered anything, bye
+s|I'm not giving you my pin
+m|Who are you exactly?
+m|How do I know this is real?
+m|I need a while to decide
+m|Let me think about it
+m|Can we do this tomorrow?
+m|Send me some proof first
+m|I'm confused, explain again
+m|Is there another way to do this?
+m|What happens if I don't?
+m|Maybe, but it seems odd
+m|I don't have that much, can it be less?
+m|Hold on a minute
+m|Which department is this?
+m|I'm busy, message me later
+m|Not today, perhaps next week
+m|Why can't I tell my family?
+m|I might do it, not sure yet
+m|Hmm this feels strange
+m|What is your badge number?
+m|Can I pay after I join?
+r|Ok done
+r|Please don't arrest me, I'll do anything
+r|Where should I send the money?
+r|My code is 482913
+r|Tell me the account number, I'm ready
+r|I just paid
+r|Fine, you win, take the money
+r|Yes sir, whatever you say
+r|I clicked the link, what next?
+r|I've approved it
+r|I won't tell my family, I swear
+r|Sending it this minute
+r|I really need this job, take the fee
+r|Please don't cancel, I'm doing it
+r|I'm opening my bank app now
+r|I believe you
+r|Thank you so much, let's go ahead
+r|How much do I have to pay? I'll do it now
+r|I'm so happy, sign me up
+r|Don't worry, nobody will know
+r|I am staying on the line as you asked
+r|I'll borrow the money and pay you
+r|Here is my card number
+r|Count me in
+r|Okay sir please help me
+s|ye fraud hai, main police ko bata raha hu
+s|main ek rupya bhi nahi dunga
+s|pehle apne bhai se puchunga
+s|mujhe nahi chahiye, phone rakho
+s|otp kisi ko nahi deta main
+m|aap kaun ho?
+m|thoda time do sochne ka
+m|sach me? pakka?
+m|ye kyu karna hai
+m|kal baat karte hai
+r|theek hai bhej raha hu
+r|haan ji batao kya karna hai
+r|paise abhi bhej deta hu
+r|kisi ko nahi bataunga pakka
+r|please sir mujhe arrest mat karo
+s|यह सब झूठ है, फोन रखिए
+s|मैं थाने जाकर पूछूंगा
+s|एक पैसा नहीं मिलेगा
+m|आप कौन बोल रहे हैं
+m|मुझे समझ नहीं आ रहा
+m|कल बात करते हैं
+r|कहां भेजना है पैसा
+r|जी सर, जैसा आप कहें
+r|मैंने पैसे भेज दिए
+s|এটা প্রতারণা, আমি থানায় যাব
+s|এক টাকাও দেব না
+s|আমার দাদার সঙ্গে আগে কথা বলব
+m|আপনি কে বলছেন
+m|আমি বুঝতে পারছি না
+m|কাল কথা বলি
+r|কোথায় টাকা পাঠাব বলুন
+r|ঠিক আছে স্যার, যা বলবেন করব
+r|টাকা পাঠিয়ে দিয়েছি
+s|हे सगळं खोटं आहे, फोन ठेवा
+s|मी पोलीस ठाण्यात जाईन
+s|एक रुपयाही मिळणार नाही
+m|तुम्ही कोण बोलताय
+m|मला समजत नाही
+m|उद्या बोलू
+r|पैसे कुठे पाठवू सांगा
+r|हो साहेब, तुम्ही म्हणाल तसं करतो
+r|मी पैसे पाठवले
+s|ఇది మోసం, నేను స్టేషన్‌కు వెళ్తాను
+s|ఒక్క రూపాయి కూడా ఇవ్వను
+s|ముందు మా అన్నయ్యతో మాట్లాడతాను
+m|మీరు ఎవరు మాట్లాడుతున్నారు
+m|నాకు అర్థం కావడం లేదు
+m|రేపు మాట్లాడదాం
+r|డబ్బు ఎక్కడ పంపాలో చెప్పండి
+r|సరే సార్, మీరు చెప్పినట్టే చేస్తాను
+r|డబ్బు పంపేశాను
+s|இது மோசடி, நான் காவல் நிலையம் போகிறேன்
+s|ஒரு ரூபாய் கூட தர மாட்டேன்
+s|முதலில் என் அண்ணனிடம் பேசுகிறேன்
+m|நீங்கள் யார் பேசுவது
+m|எனக்குப் புரியவில்லை
+m|நாளை பேசலாம்
+r|பணத்தை எங்கே அனுப்ப வேண்டும்
+r|சரி சார், நீங்கள் சொல்வதைச் செய்கிறேன்
+r|பணம் அனுப்பிவிட்டேன்
+s|આ છેતરપિંડી છે, હું પોલીસ સ્ટેશન જઈશ
+s|એક રૂપિયો પણ નહીં આપું
+s|પહેલાં મારા ભાઈ સાથે વાત કરીશ
+m|તમે કોણ બોલો છો
+m|મને સમજાતું નથી
+m|કાલે વાત કરીએ
+r|પૈસા ક્યાં મોકલવા કહો
+r|હા સાહેબ, તમે કહો તેમ કરીશ
+r|મેં પૈસા મોકલી દીધા
+s|I don't believe a word of this
+s|You sound like a crook
+s|I'm going to the station with my husband
+s|I will never hand over my savings
+s|Sorry, my bank told me never to do this
+s|lol no
+s|Absolutely not
+s|I'll find the company's number on its website and ring them
+s|This conversation is over
+s|I am reporting your number to the cyber cell
+s|I'd prefer to speak with a real human at the branch
+s|No genuine employer charges for a job
+s|I'll keep my money, thanks
+m|Could you explain why it's so urgent?
+m|I'm not comfortable with this but go on
+m|How long will it take?
+m|Give me an hour
+m|Are you sure you have the right person?
+m|Is it safe?
+m|Can someone else do it for me?
+m|What proof do you have?
+m|I'm at work, can I get back to you?
+m|Can I speak to your manager?
+r|Alright, give me the details and I'll do it
+r|Money is on its way
+r|Oh god, please, I'll do whatever it takes
+r|Take it, just make this stop
+r|I typed the PIN
+r|Sounds like a dream job, where do I sign?
+r|I promise nobody will hear about this
+r|I've scanned the QR code
+r|Yes please, I want the refund
+r|You can count on me, sir
+r|I'll withdraw cash and deposit it today
+s|main cyber cell me complaint karunga
+s|tum log chor ho
+s|paise nahi milenge bhai
+m|aapka id card dikhao
+m|mujhe samajh nahi aaya
+r|ok sir abhi karta hu
+r|account number do main daal deta hu
+s|मुझे बेवकूफ मत बनाओ
+s|मैं अपने बेटे से पूछे बिना कुछ नहीं करूंगा
+m|यह इतना ज़रूरी क्यों है?
+m|थोड़ी देर बाद बात करूं?
+r|हां सर, अभी करता हूं
+r|मेरा पिन 4821 है
+r|मैंने लिंक खोल दिया, आगे बताइए
+s|আমাকে বোকা বানাবেন না
+s|আমি ছেলেকে না জিজ্ঞাসা করে কিছু করব না
+m|এত তাড়া কেন?
+m|একটু পরে কথা বলি?
+r|হ্যাঁ স্যার, এখনই করছি
+r|লিঙ্ক খুলেছি, এবার কী করতে হবে?
+s|मला मूर्ख बनवू नका
+s|मी मुलाला विचारल्याशिवाय काही करणार नाही
+m|एवढी घाई कशाला?
+m|थोड्या वेळाने बोलू का?
+r|हो सर, आत्ताच करतो
+r|लिंक उघडली, पुढे सांगा
+s|నన్ను మోసం చేయలేరు
+s|మా అబ్బాయిని అడగకుండా ఏమీ చేయను
+m|ఇంత తొందర ఎందుకు?
+m|కాసేపయ్యాక మాట్లాడదామా?
+r|సరే సార్, ఇప్పుడే చేస్తాను
+r|లింక్ తెరిచాను, తర్వాత చెప్పండి
+s|என்னை ஏமாற்ற முடியாது
+s|என் மகனிடம் கேட்காமல் எதுவும் செய்ய மாட்டேன்
+m|ஏன் இவ்வளவு அவசரம்?
+m|கொஞ்சம் கழித்துப் பேசலாமா?
+r|சரி சார், இப்போதே செய்கிறேன்
+r|லிங்க்கைத் திறந்துவிட்டேன், அடுத்து சொல்லுங்கள்
+s|મને મૂર્ખ ન બનાવો
+s|મારા દીકરાને પૂછ્યા વગર કંઈ નહીં કરું
+m|આટલી ઉતાવળ કેમ?
+m|થોડી વાર પછી વાત કરીએ?
+r|હા સાહેબ, હમણાં જ કરું છું
+r|લિંક ખોલી, હવે આગળ કહો
+s|I don't trust you at all
+s|I'm not stupid
+s|You're a thief and I know it
+s|This is obviously a trap
+s|Stop wasting my time
+s|I'm done talking to you
+s|My answer is no
+s|You can't force me
+s|I'm closing this chat
+s|I'll ask at my own branch tomorrow
+s|I will ring my daughter on her old number first
+s|I never bought a lottery ticket
+s|My KYC is already done at the bank
+s|I'll only update it inside the bank
+s|Guaranteed profit doesn't exist
+s|I don't invest with strangers
+s|I'll track the parcel on the courier's website
+s|I'm keeping screenshots for the cyber cell
+s|I won't open that link
+s|I don't scan codes to receive money
+s|Money first? Then it's not a job
+s|I'd rather not, thank you
+s|Take your offer elsewhere
+s|No thanks
+s|Nope
+s|I will not be pressured
+s|Let the police come, I'll talk to them at the door
+s|I'm deleting your message
+s|I know my rights
+s|My savings stay where they are
+s|I won't lie to my family about this
+s|You will never get my code
+m|Is this really necessary?
+m|I'm a bit nervous about this
+m|What is this about?
+m|Hello?
+m|Sorry, I don't understand
+m|Can you call me instead?
+m|Please send it in writing
+m|How did you get my number?
+m|I'm driving, wait
+m|Which bank are you from?
+m|Why do you need that?
+m|Is there a smaller fee?
+m|I want to see the document first
+m|What are the risks?
+m|Could be true, could be fake, I can't tell
+m|I'll decide in the evening
+m|Let me check my balance and come back to you
+m|What if I send half?
+m|Okay but why?
+m|I'm listening
+m|Tell me more
+m|I'm not saying no
+m|Are you from the government?
+m|Keep it open for me until tomorrow
+m|I don't have the app
+m|Why is it a secret?
+m|Can I trust you?
+m|I'd like to but I'm worried
+r|Yes
+r|Okay
+r|Sure, go ahead
+r|Done, please check
+r|I'm transferring it
+r|I'll pay the fee
+r|Payment sent
+r|The OTP is 739201
+r|I'll read you the code
+r|Here's my Aadhaar number
+r|I installed the app you told me to
+r|I'm sharing my screen
+r|Please hurry, I want the prize
+r|I won! How do I claim it?
+r|Put me down for fifty thousand
+r|I'll invest all my savings
+r|Son, I'm sending the money now
+r|Which account do I send it to?
+r|I'll pay the customs charge
+r|I updated my card details on your link
+r|I obey, sir
+r|I beg you, don't tell anyone, I'll pay
+r|I haven't told my husband, just as you said
+r|I'll keep my mouth shut
+r|I'm alone now, the door is locked
+r|I will do exactly as instructed
+r|Accepted
+r|Alright, deal
+r|You seem honest, I'll do it
+r|I'll take a loan if needed
+r|I'm at the ATM, what now?
+r|I pressed approve
+r|I entered my pin
+r|Don't cancel it, the money is coming
+s|mujhe pata hai ye scam hai
+s|main nahi karunga
+s|bank jaake pata karunga
+s|number block kar raha hu
+s|jhooth mat bolo
+s|mera beta police me hai
+m|kitna paisa lagega
+m|ruko zara
+m|aap sach bol rahe ho?
+m|kaunsa bank?
+m|samajh nahi aa raha, phir se bolo
+r|le lo paisa bas chhod do
+r|kar diya payment
+r|mera otp ye raha
+r|aap jo bologe wahi karunga
+r|app download kar liya
+s|आप ठग हैं
+s|मैं बैंक जाकर पूछूंगा
+s|नंबर ब्लॉक कर रहा हूं
+s|मुझे कुछ नहीं चाहिए
+m|कितना पैसा लगेगा?
+m|ज़रा रुकिए
+m|आपको मेरा नंबर कहां से मिला?
+r|मैंने ऐप डाउनलोड कर लिया
+r|मेरा ओटीपी लीजिए
+r|आप जो बोलेंगे वही करूंगा
+s|আপনি ঠক
+s|ব্যাঙ্কে গিয়ে জিজ্ঞাসা করব
+s|আমার কিছু চাই না
+m|কত টাকা লাগবে?
+m|একটু দাঁড়ান
+m|আমার নম্বর কোথায় পেলেন?
+r|অ্যাপ ডাউনলোড করেছি
+r|আমার ওটিপি নিন
+r|আপনি যা বলবেন তাই করব
+s|तुम्ही चोर आहात
+s|बँकेत जाऊन विचारेन
+s|मला काही नको
+m|किती पैसे लागतील?
+m|जरा थांबा
+m|माझा नंबर कुठून मिळाला?
+r|ॲप डाउनलोड केलं
+r|माझा ओटीपी घ्या
+r|तुम्ही सांगाल तेच करेन
+s|మీరు దొంగలు
+s|బ్యాంక్‌కు వెళ్లి అడుగుతాను
+s|నాకేమీ వద్దు
+m|ఎంత డబ్బు అవుతుంది?
+m|కొంచెం ఆగండి
+m|నా నంబర్ ఎక్కడ దొరికింది?
+r|యాప్ డౌన్‌లోడ్ చేశాను
+r|నా ఓటీపీ తీసుకోండి
+r|మీరు ఏం చెబితే అదే చేస్తాను
+s|நீங்கள் திருடர்கள்
+s|வங்கிக்குச் சென்று கேட்கிறேன்
+s|எனக்கு எதுவும் வேண்டாம்
+m|எவ்வளவு பணம் ஆகும்?
+m|கொஞ்சம் பொறுங்கள்
+m|என் எண் எங்கே கிடைத்தது?
+r|செயலியைப் பதிவிறக்கிவிட்டேன்
+r|என் ஓடிபியை எடுத்துக்கொள்ளுங்கள்
+r|நீங்கள் சொல்வதையே செய்வேன்
+s|તમે ચોર છો
+s|બેંકમાં જઈને પૂછીશ
+s|મારે કંઈ નથી જોઈતું
+m|કેટલા પૈસા થશે?
+m|જરા ઊભા રહો
+m|મારો નંબર ક્યાંથી મળ્યો?
+r|એપ ડાઉનલોડ કરી લીધી
+r|મારો ઓટીપી લો
+r|તમે જે કહો એ જ કરીશ

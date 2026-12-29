@@ -135,7 +135,13 @@ function Debrief() {
           const node = scenario.nodes[entry.nodeId];
           const choice = node?.choices.find((item) => item.id === entry.choiceId);
           return node && choice ? (
-            <ReplayCard key={node.id} node={node} chosen={choice.text} points={choice.points} />
+            <ReplayCard
+              key={node.id}
+              node={node}
+              chosen={choice.text}
+              typed={entry.text}
+              points={choice.points}
+            />
           ) : null;
         })}
       </div>

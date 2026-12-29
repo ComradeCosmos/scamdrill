@@ -3,8 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, X } from "lucide-react";
 import { bands, bandLabels } from "@/lib/scenarios";
 import { currentNode, pressureFor } from "@/lib/scoring";
+import { startAi } from "@/lib/reply-ai";
 import { pageHead } from "@/lib/meta";
 import { useI18n, usePageTitle } from "@/components/i18n";
+import { ReplyWriter } from "@/components/reply-writer";
 import { useApp } from "@/components/app-state";
 import { TacticLabel } from "@/components/brand";
 export const Route = createFileRoute("/drill")({
@@ -28,6 +30,7 @@ function Drill() {
   const transcript = useRef<HTMLDivElement>(null);
   const choicesRegion = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(0);
+  const [writing, setWriting] = useState(false);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -68,14 +71,16 @@ function Drill() {
   const replying = !!node && shown >= node.messages.length;
   useEffect(() => {
     if (replying && run && run.answers.length > 0)
-      choicesRegion.current?.querySelector("button")?.focus({ preventScroll: true });
+      choicesRegion.current
+        ?.querySelector<HTMLElement>(".reply-choice, textarea")
+        ?.focus({ preventScroll: true });
   }, [replying, nodeId, run]);
   const choose = useCallback(
-    (choiceId: string) => {
+    (choiceId: string, text?: string) => {
       if (!node || !run || !replying) return;
       const choice = node.choices.find((item) => item.id === choiceId);
       if (!choice) return;
-      answer(node.id, choice.id);
+      answer(node.id, choice.id, text);
       if (choice.next === null) {
         void navigate({ to: "/debrief", search: { run: run.id } });
       } else {
@@ -90,7 +95,7 @@ function Drill() {
       const target = event.target;
       if (target instanceof HTMLElement && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
         return;
-      if (["1", "2", "3", "4"].includes(event.key) && replying) {
+      if (["1", "2", "3", "4"].includes(event.key) && replying && !writing) {
         const choice = node?.choices[Number(event.key) - 1];
         if (choice) {
           event.preventDefault();
@@ -100,12 +105,12 @@ function Drill() {
     };
     window.addEventListener("keydown", keyboard);
     return () => window.removeEventListener("keydown", keyboard);
-  }, [node, replying, choose]);
+  }, [node, replying, writing, choose]);
   if (!scenario)
     return (
       <div className="empty-state">
         <h1>{t("Drill not found.")}</h1>
-        <p>{t("Pick one of the three practice scenarios to get started.")}</p>
+        <p>{t("Pick a practice scenario to get started.")}</p>
         <Link className="btn" to="/drills">
           {t("Choose a drill")} <ArrowRight size={16} />
         </Link>
@@ -177,7 +182,20 @@ function Drill() {
                     ))}
                     <div className="chat-message user">
                       <span className="message-who">{t("You")}</span>
-                      {previousChoice?.text}
+                      {entry.text ?? previousChoice?.text}
+                      {entry.text && previousChoice && (
+                        <span className="reply-reading">
+                          {t("Read as: {outcome}", {
+                            outcome: t(
+                              previousChoice.points === 20
+                                ? "Safe"
+                                : previousChoice.points === 10
+                                  ? "Hesitant"
+                                  : "Risky",
+                            ),
+                          })}
+                        </span>
+                      )}
                     </div>
                   </div>
                 );
@@ -241,9 +259,25 @@ function Drill() {
               <strong>
                 {replying ? t("What do you say?") : t("Take a breath. You’re in control.")}
               </strong>
-              <span>{t("Use keys 1–3 or choose a reply")}</span>
+              {!writing && <span>{t("Use keys 1–3 or choose a reply")}</span>}
             </div>
-            {replying && (
+            <div className="reply-modes" role="group" aria-label={t("Choose how to reply")}>
+              <button aria-pressed={!writing} onClick={() => setWriting(false)}>
+                {t("Ready-made replies")}
+              </button>
+              <button
+                aria-pressed={writing}
+                onClick={() => {
+                  startAi();
+                  setWriting(true);
+                }}
+              >
+                {t("Write your own")}
+                <small>{t("Uses AI. Downloads about 55 MB once.")}</small>
+              </button>
+            </div>
+            {replying && writing && <ReplyWriter key={nodeId} onReply={choose} />}
+            {replying && !writing && (
               <div className="reply-choices" aria-label={t("Reply choices")}>
                 {node.choices.map((choice, index) => (
                   <button

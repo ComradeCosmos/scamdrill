@@ -1,6 +1,30 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const teluguText: TextLocale = {
+  "Ready-made replies": "సిద్ధంగా ఉన్న జవాబులు",
+  "Write your own": "మీరే రాయండి",
+  "Uses AI. Downloads about 55 MB once.": "AI వాడుతుంది. దాదాపు 55 MB ఒక్కసారి డౌన్‌లోడ్ అవుతుంది.",
+  "Choose how to reply": "ఎలా జవాబివ్వాలో ఎంచుకోండి",
+  "Your reply": "మీ జవాబు",
+  "Type what you would really say. Never enter real codes or bank details.":
+    "మీరు నిజంగా ఏమంటారో అదే రాయండి. అసలు కోడ్‌లు లేదా బ్యాంక్ వివరాలు ఎప్పుడూ రాయవద్దు.",
+  "Typed replies are read on your device and never sent anywhere.":
+    "రాసిన జవాబులను మీ పరికరంలోనే చదువుతుంది, ఎక్కడికీ పంపదు.",
+  "Send reply": "జవాబు పంపండి",
+  "Reading your reply…": "మీ జవాబు చదువుతోంది…",
+  "Getting the AI ready: {percent}%": "AI సిద్ధమవుతోంది: {percent}%",
+  "I’m not sure what you mean. Reword it or pick a ready-made reply.":
+    "అర్థం స్పష్టంగా లేదు. వేరే మాటల్లో రాయండి లేదా సిద్ధంగా ఉన్న జవాబు ఎంచుకోండి.",
+  "The AI didn’t load, so simple rules will read your reply.":
+    "AI లోడ్ కాలేదు, కాబట్టి మీ జవాబును సాధారణ నియమాలతో చదువుతుంది.",
+  "Read as: {outcome}": "ఇలా అర్థమైంది: {outcome}",
+  Safe: "సురక్షితం",
+  Hesitant: "సందిగ్ధం",
+  Risky: "ప్రమాదకరం",
+  "You wrote": "మీరు రాసింది",
+  "Random drill": "ఏదో ఒక సాధన",
+  "{count} scenarios, 5 decisions each": "{count} సాధనలు, ఒక్కొక్కదానిలో 5 నిర్ణయాలు",
+  "Pick a practice scenario to get started.": "ప్రారంభించడానికి ఒక సాధనను ఎంచుకోండి.",
   Drills: "సాధన",
   "Check a message": "మెసేజ్ పరిశీలన",
   Progress: "పురోగతి",
@@ -50,7 +74,6 @@ export const teluguText: TextLocale = {
   "Continue your drill →": "సాధన కొనసాగించండి →",
   "THREAT SCENARIOS": "మోసాల రకాలు",
   "Choose a drill.": "ఒక సాధనను ఎంచుకోండి.",
-  "3 scenarios, 5 decisions each": "3 సాధనలు, ఒక్కొక్కదానిలో 5 నిర్ణయాలు",
   Drill: "సాధన",
   "Start drill": "ప్రారంభించండి",
   "4–5 min": "4–5 నిమిషాలు",
@@ -65,7 +88,6 @@ export const teluguText: TextLocale = {
   "Review the attack": "మోసాన్ని అర్థం చేసుకోండి",
   "See each manipulation tactic and a safer reply.": "మభ్యపెట్టే ప్రతి పద్ధతినీ, సురక్షితమైన జవాబునూ చూడండి.",
   "Drill not found.": "సాధన దొరకలేదు.",
-  "Pick one of the three practice scenarios to get started.": "ప్రారంభించడానికి మూడింటిలో ఒక సాధనను ఎంచుకోండి.",
   "Choose a drill": "సాధన ఎంచుకోండి",
   "Exit drill": "బయటకు వెళ్లండి",
   Decision: "నిర్ణయం",

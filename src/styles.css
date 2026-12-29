@@ -1985,3 +1985,67 @@ h3 {
     height: 60%;
   }
 }
+
+.reply-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.reply-modes button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.reply-modes button[aria-pressed="true"] {
+  border-color: var(--safe-ink);
+  color: var(--foreground);
+}
+.reply-modes small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+.reply-writer {
+  display: grid;
+  gap: 10px;
+}
+.reply-writer textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 16px;
+  resize: vertical;
+}
+.reply-writer .btn {
+  justify-self: start;
+}
+.reply-writer p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.reply-writer .reply-problem {
+  color: var(--greed-ink);
+}
+.ai-track {
+  height: 3px;
+  background: var(--border);
+}
+.ai-track span {
+  display: block;
+  height: 100%;
+  background: var(--safe);
+}
+.reply-reading {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.8;
+}

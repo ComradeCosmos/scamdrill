@@ -1,6 +1,50 @@
 /** Interface text. The English text is the key; each entry holds [Hindi, Gujarati]. */
 export const ui = {
   // Navigation and shared
+  "Ready-made replies": ["तैयार जवाब", "તૈયાર જવાબો"],
+  "Write your own": ["अपना जवाब लिखें", "જાતે લખો"],
+  "Uses AI. Downloads about 55 MB once.": [
+    "AI का उपयोग। करीब 55 MB एक बार डाउनलोड होगा।",
+    "AI વાપરે છે. લગભગ 55 MB એક વાર ડાઉનલોડ થશે.",
+  ],
+  "Choose how to reply": ["जवाब देने का तरीका चुनें", "જવાબ કેવી રીતે આપવો તે પસંદ કરો"],
+  "Your reply": ["आपका जवाब", "તમારો જવાબ"],
+  "Type what you would really say. Never enter real codes or bank details.": [
+    "वही लिखें जो आप सच में कहेंगे। असली कोड या बैंक की जानकारी कभी न लिखें।",
+    "તમે ખરેખર જે કહો તે જ લખો. સાચા કોડ કે બેંકની વિગતો ક્યારેય ન લખો.",
+  ],
+  "Typed replies are read on your device and never sent anywhere.": [
+    "लिखे हुए जवाब आपके डिवाइस पर ही पढ़े जाते हैं, कहीं भेजे नहीं जाते।",
+    "લખેલા જવાબો તમારા ડિવાઇસ પર જ વંચાય છે, ક્યાંય મોકલાતા નથી.",
+  ],
+  "Send reply": ["जवाब भेजें", "જવાબ મોકલો"],
+  "Reading your reply…": ["आपका जवाब पढ़ा जा रहा है…", "તમારો જવાબ વંચાઈ રહ્યો છે…"],
+  "Getting the AI ready: {percent}%": [
+    "AI तैयार हो रहा है: {percent}%",
+    "AI તૈયાર થઈ રહ્યું છે: {percent}%",
+  ],
+  "I’m not sure what you mean. Reword it or pick a ready-made reply.": [
+    "मतलब साफ नहीं हुआ। दूसरे शब्दों में लिखें या तैयार जवाब चुनें।",
+    "અર્થ સ્પષ્ટ નથી. બીજા શબ્દોમાં લખો અથવા તૈયાર જવાબ પસંદ કરો.",
+  ],
+  "The AI didn’t load, so simple rules will read your reply.": [
+    "AI लोड नहीं हुआ, इसलिए आपका जवाब सरल नियमों से पढ़ा जाएगा।",
+    "AI લોડ ન થયું, તેથી તમારો જવાબ સરળ નિયમોથી વંચાશે.",
+  ],
+  "Read as: {outcome}": ["ऐसे समझा गया: {outcome}", "આમ સમજાયું: {outcome}"],
+  Safe: ["सुरक्षित", "સુરક્ષિત"],
+  Hesitant: ["दुविधा वाला", "અચકાટવાળો"],
+  Risky: ["जोखिम भरा", "જોખમી"],
+  "You wrote": ["आपने लिखा", "તમે લખ્યું"],
+  "Random drill": ["कोई भी अभ्यास", "કોઈપણ પ્રેક્ટિસ"],
+  "{count} scenarios, 5 decisions each": [
+    "{count} अभ्यास, हर एक में 5 फैसले",
+    "{count} પ્રેક્ટિસ, દરેકમાં 5 નિર્ણય",
+  ],
+  "Pick a practice scenario to get started.": [
+    "शुरू करने के लिए कोई अभ्यास चुनें।",
+    "શરૂ કરવા એક પ્રેક્ટિસ પસંદ કરો.",
+  ],
   Drills: ["अभ्यास", "પ્રેક્ટિસ"],
   "Check a message": ["मैसेज जाँचें", "મેસેજ તપાસો"],
   Progress: ["प्रगति", "પ્રગતિ"],
@@ -76,7 +120,6 @@ export const ui = {
   "Continue your drill →": ["अभ्यास जारी रखें →", "પ્રેક્ટિસ ચાલુ રાખો →"],
   "THREAT SCENARIOS": ["ठगी के तरीके", "ઠગાઈની રીતો"],
   "Choose a drill.": ["अभ्यास चुनिए।", "પ્રેક્ટિસ પસંદ કરો."],
-  "3 scenarios, 5 decisions each": ["3 अभ्यास, हर एक में 5 फ़ैसले", "3 પ્રેક્ટિસ, દરેકમાં 5 નિર્ણય"],
   Drill: ["अभ्यास", "પ્રેક્ટિસ"],
   "Start drill": ["शुरू करें", "શરૂ કરો"],
   "4–5 min": ["4–5 मिनट", "4–5 મિનિટ"],
@@ -106,10 +149,6 @@ export const ui = {
   ],
   // Drill
   "Drill not found.": ["अभ्यास नहीं मिला।", "પ્રેક્ટિસ મળી નહીં."],
-  "Pick one of the three practice scenarios to get started.": [
-    "शुरू करने के लिए तीन में से एक अभ्यास चुनिए।",
-    "શરૂ કરવા માટે ત્રણમાંથી એક પ્રેક્ટિસ પસંદ કરો.",
-  ],
   "Choose a drill": ["अभ्यास चुनें", "પ્રેક્ટિસ પસંદ કરો"],
   "Exit drill": ["बाहर निकलें", "બહાર નીકળો"],
   Decision: ["फ़ैसला", "નિર્ણય"],

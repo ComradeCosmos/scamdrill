@@ -52,10 +52,12 @@ function HighlightedMessage({ text, tactics }: { text: string; tactics: Tactic[]
 export function ReplayCard({
   node,
   chosen,
+  typed,
   points,
 }: {
   node: Decision;
   chosen: string;
+  typed?: string | undefined;
   points: number;
 }) {
   const { t } = useI18n();
@@ -80,9 +82,9 @@ export function ReplayCard({
       <div className="answer-review">
         <div>
           <strong className={points === 20 ? "ink-safe" : "muted"}>
-            {t("You chose")} · {points}/20
+            {t(typed ? "You wrote" : "You chose")} · {points}/20
           </strong>
-          <p>{chosen}</p>
+          <p>{typed ?? chosen}</p>
         </div>
         <div>
           <strong className="ink-safe">{t("Safer reply")}</strong>

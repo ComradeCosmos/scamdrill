@@ -1,12 +1,21 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { z } from "zod";
+import { maxReplyLength } from "@/lib/reply";
 import { getScenario } from "@/lib/scenarios";
 import { currentNode, type Run } from "@/lib/scoring";
 const key = "scamdrill-progress-v1";
 const runSchema = z.object({
   id: z.string(),
   scenarioId: z.string(),
-  answers: z.array(z.object({ nodeId: z.string(), choiceId: z.string() })).max(5),
+  answers: z
+    .array(
+      z.object({
+        nodeId: z.string(),
+        choiceId: z.string(),
+        text: z.string().max(maxReplyLength).optional(),
+      }),
+    )
+    .max(5),
   startedAt: z.string(),
   completedAt: z.string().nullable(),
 });
@@ -20,7 +29,7 @@ interface State {
   ready: boolean;
   storageError: boolean;
   start: (id: string) => void;
-  answer: (nodeId: string, choiceId: string) => void;
+  answer: (nodeId: string, choiceId: string, text?: string) => void;
   clear: () => void;
 }
 const AppContext = createContext<State | null>(null);
@@ -86,7 +95,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         },
       }));
   }
-  function answer(nodeId: string, choiceId: string) {
+  function answer(nodeId: string, choiceId: string, text?: string) {
     const completedAt = new Date().toISOString();
     setData((previous) => {
       const active = previous.active;
@@ -98,7 +107,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         !scenario.nodes[nodeId]?.choices.some((choice) => choice.id === choiceId)
       )
         return previous;
-      const answers = [...active.answers, { nodeId, choiceId }];
+      const answers = [...active.answers, text ? { nodeId, choiceId, text } : { nodeId, choiceId }];
       const done = currentNode(scenario, answers) === null;
       const run = { ...active, answers, completedAt: done ? completedAt : null };
       return {

@@ -1,6 +1,30 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const marathiText: TextLocale = {
+  "Ready-made replies": "तयार उत्तरे",
+  "Write your own": "स्वतः लिहा",
+  "Uses AI. Downloads about 55 MB once.": "AI वापरते. सुमारे 55 MB एकदाच डाउनलोड होईल.",
+  "Choose how to reply": "उत्तर कसे द्यायचे ते निवडा",
+  "Your reply": "तुमचे उत्तर",
+  "Type what you would really say. Never enter real codes or bank details.":
+    "तुम्ही खरोखर जे म्हणाल तेच लिहा. खरे कोड किंवा बँकेची माहिती कधीही लिहू नका.",
+  "Typed replies are read on your device and never sent anywhere.":
+    "लिहिलेली उत्तरे तुमच्या डिव्हाइसवरच वाचली जातात, कुठेही पाठवली जात नाहीत.",
+  "Send reply": "उत्तर पाठवा",
+  "Reading your reply…": "तुमचे उत्तर वाचले जात आहे…",
+  "Getting the AI ready: {percent}%": "AI तयार होत आहे: {percent}%",
+  "I’m not sure what you mean. Reword it or pick a ready-made reply.":
+    "अर्थ स्पष्ट झाला नाही. वेगळ्या शब्दांत लिहा किंवा तयार उत्तर निवडा.",
+  "The AI didn’t load, so simple rules will read your reply.":
+    "AI लोड झाले नाही, म्हणून तुमचे उत्तर सोप्या नियमांनी वाचले जाईल.",
+  "Read as: {outcome}": "असे समजले: {outcome}",
+  Safe: "सुरक्षित",
+  Hesitant: "द्विधा",
+  Risky: "धोकादायक",
+  "You wrote": "तुम्ही लिहिले",
+  "Random drill": "कोणताही सराव",
+  "{count} scenarios, 5 decisions each": "{count} सराव, प्रत्येकात 5 निर्णय",
+  "Pick a practice scenario to get started.": "सुरू करण्यासाठी एक सराव निवडा.",
   Drills: "सराव",
   "Check a message": "मेसेज तपासा",
   Progress: "प्रगती",
@@ -50,7 +74,6 @@ export const marathiText: TextLocale = {
   "Continue your drill →": "सराव पुढे सुरू ठेवा →",
   "THREAT SCENARIOS": "फसवणुकीचे प्रकार",
   "Choose a drill.": "एक सराव निवडा.",
-  "3 scenarios, 5 decisions each": "3 सराव, प्रत्येकात 5 निर्णय",
   Drill: "सराव",
   "Start drill": "सुरू करा",
   "4–5 min": "4–5 मिनिटे",
@@ -66,7 +89,6 @@ export const marathiText: TextLocale = {
   "See each manipulation tactic and a safer reply.":
     "जाळ्यात ओढण्याची प्रत्येक पद्धत आणि एक सुरक्षित उत्तर पाहा.",
   "Drill not found.": "सराव सापडला नाही.",
-  "Pick one of the three practice scenarios to get started.": "सुरू करण्यासाठी तीनपैकी एक सराव निवडा.",
   "Choose a drill": "सराव निवडा",
   "Exit drill": "बाहेर पडा",
   Decision: "निर्णय",
