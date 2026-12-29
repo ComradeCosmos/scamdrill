@@ -19,23 +19,16 @@ export function Shield({ className, check = false }: { className?: string; check
   const id = useId();
   return (
     <svg className={className} viewBox="0 0 64 72" aria-hidden="true">
-      {check && (
-        <g className="shield-rings">
-          <circle className="ink-secrecy" cx="32" cy="35" r="35" />
-          <circle className="ink-authority" cx="32" cy="35" r="35" />
-          <circle className="ink-safe" cx="32" cy="35" r="35" />
-        </g>
-      )}
       <clipPath id={id}>
         <path d={crest} />
       </clipPath>
-      <g className="shield-crest" clipPath={`url(#${id})`}>
+      <g clipPath={`url(#${id})`}>
         {bands.map((band, index) => {
           const top = bandEdges[index] ?? 0;
           return (
             <rect
               key={band}
-              className={`fill-${band}`}
+              className={`shield-band fill-${band}`}
               x="4"
               y={top}
               width="56"
@@ -44,7 +37,16 @@ export function Shield({ className, check = false }: { className?: string; check
           );
         })}
         {/* A shaded half gives the crest a folded edge. */}
-        <rect x="32" y="0" width="32" height="72" fill="#000" opacity="0.2" />
+        <rect
+          className="shield-fold"
+          x="32"
+          y="0"
+          width="32"
+          height="72"
+          fill="#000"
+          opacity="0.2"
+        />
+        {check && <rect className="shield-scan" x="0" y="0" width="64" height="2.5" />}
       </g>
       {check && (
         <path
