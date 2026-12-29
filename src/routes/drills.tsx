@@ -33,7 +33,7 @@ function useSeen<T extends Element>() {
         setSeen(true);
         observer.disconnect();
       },
-      { threshold: 0.5 },
+      { threshold: 0.35 },
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
