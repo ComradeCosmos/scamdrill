@@ -44,7 +44,7 @@ To add a rule today, add it to `src/lib/scanner.ts`, its Indian-language wording
 
 ## Future plans: where AI could help
 
-None of this is built yet. Today the app uses no AI while it runs.
+None of this is built yet. Today the drills are pre-written and the checker uses fixed rules.
 
 - **New checker rules:** AI suggests rules from scams people choose to report, and a person approves each one.
 - **New drills and translations:** AI writes first drafts, and people review them before they are published.
