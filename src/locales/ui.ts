@@ -48,7 +48,6 @@ export const ui = {
   "SCAMDRILL / THREAT TRAINING": ["SCAMDRILL / सुरक्षा अभ्यास", "SCAMDRILL / સુરક્ષા તાલીમ"],
   "Train the human firewall.": ["खुद को ढाल बनाइए।", "પોતાને ઢાલ બનાવો."],
   "PAUSE. QUESTION. PROTECT.": ["रुकिए। पूछिए। बचिए।", "થોભો. પૂછો. બચો."],
-  "THE SCAM RESISTANCE SIMULATOR": ["ठगी से बचने का सिम्युलेटर", "ઠગાઈથી બચવાનું સિમ્યુલેટર"],
   "Spot the scam.": ["ठगी पहचानिए।", "ઠગાઈ ઓળખો."],
   "Hold the line.": ["डटे रहिए।", "અડગ રહો."],
   "A safe place to practise resisting scams.": [

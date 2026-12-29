@@ -56,10 +56,6 @@ function Home() {
     <div className="page-content home-page">
       <section className="hero">
         <div>
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
-            {t("THE SCAM RESISTANCE SIMULATOR")}
-          </div>
           <h1>
             {t("Spot the scam.")}
             <br />
