@@ -19,10 +19,17 @@ export function Shield({ className, check = false }: { className?: string; check
   const id = useId();
   return (
     <svg className={className} viewBox="0 0 64 72" aria-hidden="true">
+      {check && (
+        <g className="shield-rings">
+          <circle className="ink-secrecy" cx="32" cy="35" r="35" />
+          <circle className="ink-authority" cx="32" cy="35" r="35" />
+          <circle className="ink-safe" cx="32" cy="35" r="35" />
+        </g>
+      )}
       <clipPath id={id}>
         <path d={crest} />
       </clipPath>
-      <g clipPath={`url(#${id})`}>
+      <g className="shield-crest" clipPath={`url(#${id})`}>
         {bands.map((band, index) => {
           const top = bandEdges[index] ?? 0;
           return (
@@ -41,6 +48,8 @@ export function Shield({ className, check = false }: { className?: string; check
       </g>
       {check && (
         <path
+          className="shield-tick"
+          pathLength="1"
           d="M21 35.5L29 43.5L44 27"
           fill="none"
           stroke="var(--foreground)"

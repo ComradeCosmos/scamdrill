@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -20,11 +21,32 @@ export const Route = createFileRoute("/drills")({
     ),
   component: Home,
 });
+/** True once the element has been on screen, so its animation is not missed below the fold. */
+function useSeen<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, seen] as const;
+}
 function PosterShield() {
   const { t } = useI18n();
+  const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <div
-      className="hero-art"
+      ref={ref}
+      className={`hero-art ${seen ? "seen" : ""}`}
       aria-label={t("An original six-colour striped shield. Train the human firewall.")}
       role="img"
     >
