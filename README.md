@@ -28,7 +28,7 @@ npm run build
 - `ocr-assets.ts`: hosts the Tesseract files with the app, so nothing loads from another site
 - `src/lib/indic-rules.ts`: Hindi and Gujarati wording for the message checks
 - `src/locales/`: Hindi and Gujarati text for the screens, drills and scanner results
-- `src/routes/`: one file per screen
+- `src/routes/`: one file per screen, starting with the language front page (`index.tsx`)
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.
 

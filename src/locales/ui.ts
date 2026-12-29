@@ -37,6 +37,9 @@ export const ui = {
   "Your debrief": ["आपकी समीक्षा", "તમારી સમીક્ષા"],
   "Your progress": ["आपकी प्रगति", "તમારી પ્રગતિ"],
   "Get help now": ["अभी मदद लें", "હમણાં મદદ મેળવો"],
+  // Front page
+  "Choose your language": ["अपनी भाषा चुनिए", "તમારી ભાષા પસંદ કરો"],
+  Enter: ["अंदर आइए", "અંદર આવો"],
   // Home
   "An original six-colour striped shield. Train the human firewall.": [
     "छह रंगों की धारियों वाली ढाल।",

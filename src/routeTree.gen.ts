@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckRouteImport } from './routes/check'
 import { Route as DebriefRouteImport } from './routes/debrief'
 import { Route as DrillRouteImport } from './routes/drill'
+import { Route as DrillsRouteImport } from './routes/drills'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as ProgressRouteImport } from './routes/progress'
 
@@ -36,6 +37,11 @@ const DrillRoute = DrillRouteImport.update({
   path: '/drill',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DrillsRoute = DrillsRouteImport.update({
+  id: '/drills',
+  path: '/drills',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/check': typeof CheckRoute
   '/debrief': typeof DebriefRoute
   '/drill': typeof DrillRoute
+  '/drills': typeof DrillsRoute
   '/help': typeof HelpRoute
   '/progress': typeof ProgressRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/check': typeof CheckRoute
   '/debrief': typeof DebriefRoute
   '/drill': typeof DrillRoute
+  '/drills': typeof DrillsRoute
   '/help': typeof HelpRoute
   '/progress': typeof ProgressRoute
 }
@@ -69,16 +77,25 @@ export interface FileRoutesById {
   '/check': typeof CheckRoute
   '/debrief': typeof DebriefRoute
   '/drill': typeof DrillRoute
+  '/drills': typeof DrillsRoute
   '/help': typeof HelpRoute
   '/progress': typeof ProgressRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/check' | '/debrief' | '/drill' | '/help' | '/progress'
+  fullPaths:
+    '/' | '/check' | '/debrief' | '/drill' | '/drills' | '/help' | '/progress'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/check' | '/debrief' | '/drill' | '/help' | '/progress'
+  to: '/' | '/check' | '/debrief' | '/drill' | '/drills' | '/help' | '/progress'
   id:
-    '__root__' | '/' | '/check' | '/debrief' | '/drill' | '/help' | '/progress'
+    | '__root__'
+    | '/'
+    | '/check'
+    | '/debrief'
+    | '/drill'
+    | '/drills'
+    | '/help'
+    | '/progress'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -86,6 +103,7 @@ export interface RootRouteChildren {
   CheckRoute: typeof CheckRoute
   DebriefRoute: typeof DebriefRoute
   DrillRoute: typeof DrillRoute
+  DrillsRoute: typeof DrillsRoute
   HelpRoute: typeof HelpRoute
   ProgressRoute: typeof ProgressRoute
 }
@@ -120,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrillRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/drills': {
+      id: '/drills'
+      path: '/drills'
+      fullPath: '/drills'
+      preLoaderRoute: typeof DrillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help': {
       id: '/help'
       path: '/help'
@@ -142,6 +167,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckRoute: CheckRoute,
   DebriefRoute: DebriefRoute,
   DrillRoute: DrillRoute,
+  DrillsRoute: DrillsRoute,
   HelpRoute: HelpRoute,
   ProgressRoute: ProgressRoute,
 }

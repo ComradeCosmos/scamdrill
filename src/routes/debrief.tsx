@@ -44,7 +44,7 @@ function Debrief() {
                 "Finish a drill to see your score, the tactics at play, and what you can do differently.",
               )}
         </p>
-        <Link className="btn" to="/">
+        <Link className="btn" to="/drills">
           {t("Choose a drill")} <ArrowRight size={16} />
         </Link>
       </div>
@@ -110,7 +110,7 @@ function Debrief() {
         <Link className="btn btn-secondary" to="/progress">
           {t("Your progress")}
         </Link>
-        <Link className="btn btn-secondary" to="/">
+        <Link className="btn btn-secondary" to="/drills">
           {t("Other drills")}
         </Link>
       </div>

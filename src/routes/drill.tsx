@@ -106,7 +106,7 @@ function Drill() {
       <div className="empty-state">
         <h1>{t("Drill not found.")}</h1>
         <p>{t("Pick one of the three practice scenarios to get started.")}</p>
-        <Link className="btn" to="/">
+        <Link className="btn" to="/drills">
           {t("Choose a drill")} <ArrowRight size={16} />
         </Link>
       </div>
@@ -122,7 +122,7 @@ function Drill() {
           <span className="eyebrow-dot" />
           {t("Simulation")}
         </span>
-        <Link className="exit-btn" to="/">
+        <Link className="exit-btn" to="/drills">
           {t("Exit drill")} <X size={15} />
         </Link>
       </div>

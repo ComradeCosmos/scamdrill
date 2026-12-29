@@ -50,7 +50,7 @@ function Progress() {
                   "Try one to discover which tactics you resist and where a little practice could help.",
                 )}
               </p>
-              <Link className="btn" to="/">
+              <Link className="btn" to="/drills">
                 {t("Choose your first drill")} <ArrowRight size={16} />
               </Link>
             </div>

@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Link, Outlet } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { ChartNoAxesColumnIncreasing, LifeBuoy, ScanSearch } from "lucide-react";
 import { AppProvider } from "@/components/app-state";
 import { LanguagePicker, useI18n } from "@/components/i18n";
@@ -16,7 +16,7 @@ function NotFound() {
     <div className="empty-state">
       <h1>{t("Page not found.")}</h1>
       <p>{t("This page doesn’t exist or has moved.")}</p>
-      <Link className="btn" to="/">
+      <Link className="btn" to="/drills">
         {t("Back to the drills")}
       </Link>
     </div>
@@ -38,6 +38,16 @@ function ErrorPage({ reset }: { reset: () => void }) {
 
 function RootComponent() {
   const { t } = useI18n();
+  const isFrontPage = useLocation({ select: (location) => location.pathname === "/" });
+  if (isFrontPage)
+    return (
+      <AppProvider>
+        <HeadContent />
+        <main id="main">
+          <Outlet />
+        </main>
+      </AppProvider>
+    );
   return (
     <AppProvider>
       <HeadContent />
@@ -50,7 +60,7 @@ function RootComponent() {
             <Logo />
           </Link>
           <nav className="site-nav" aria-label={t("Main navigation")}>
-            <Link to="/" activeOptions={{ exact: true }}>
+            <Link to="/drills" activeOptions={{ exact: true }}>
               {t("Drills")}
             </Link>
             <Link to="/check">
