@@ -63,6 +63,11 @@ const brands: Brand[] = [
   { name: "UIDAI (Aadhaar)", tokens: ["uidai", "aadhaar", "aadhar"], domains: [] },
   { name: "Income Tax Department", tokens: ["incometax"], domains: [] },
   { name: "WhatsApp", tokens: ["whatsapp"], domains: ["whatsapp.com", "whatsapp.net"] },
+  { name: "Airtel", tokens: ["airtel"], domains: ["airtel.in", "airtel.com"] },
+  { name: "Blue Dart", tokens: ["bluedart"], domains: ["bluedart.com"] },
+  { name: "Netflix", tokens: ["netflix"], domains: ["netflix.com"] },
+  { name: "Instagram", tokens: ["instagram"], domains: ["instagram.com"] },
+  { name: "Facebook", tokens: ["facebook"], domains: ["facebook.com", "facebookmail.com"] },
   { name: "Google", tokens: ["google"], domains: ["google.com", "google.co.in"] },
 ];
 /** Suffixes that only verified Indian banks or government bodies can register under. */
@@ -327,6 +332,51 @@ const rules: Rule[] = [
     why: "No bank or agency asks you to transfer money to protect or verify it.",
   },
   {
+    id: "mistaken-payment",
+    category: "greed",
+    weight: 4,
+    pattern:
+      /\b(?:sent|transferred|paid|credited|deposited)\b[^\n]{0,60}\b(?:by\s+mistake|mistakenly|accidentally|wrongly)\b[^\n]{0,80}\b(?:return|refund|send\s+(?:it\s+|the\s+money\s+)?back|give\s+(?:it\s+)?back)\b|\b(?:by\s+mistake|mistakenly|accidentally|wrongly)\b[^\n]{0,30}\b(?:sent|transferred|paid|credited|deposited)\b[^\n]{0,80}\b(?:return|refund|send\s+(?:it\s+|the\s+money\s+)?back|give\s+(?:it\s+)?back)\b|\bgalti\s+se\b[^\n]{0,80}\b(?:wapas|vapas|return)\b/i,
+    title: "Asks you to return a “mistaken” payment",
+    why: "Check your own bank statement first. If money really arrived, let your bank reverse it.",
+  },
+  {
+    id: "too-good",
+    category: "greed",
+    weight: 4,
+    pattern:
+      /\b(?:won|lottery)\b[^\n]{0,60}(?:₹|\b(?:rs|inr|lakhs?|crores?)\b)|\b(?:earn|paid|pay|income|₹|rs)\b[^\n]{0,60}\b(?:lik(?:e|ing)|rating|reviewing|subscribing)\b[^\n]{0,30}\b(?:videos?|youtube|channels?|hotels?|posts?|products?)\b|\b(?:lik(?:e|ing)|subscrib(?:e|ing)|rat(?:e|ing))\b[^\n]{0,40}\b(?:videos?|youtube|channels?|hotels?)\b[^\n]{0,40}\bearn\b|\b\d{3,}\s?%\s*(?:profit|returns?|gains?)\b|\binvest\b[^\n]{0,40}\b(?:get|become|receive|earn)\b[^\n]{0,40}\bin\s+\d+\s+(?:days?|hours?|weeks?)\b|\bdouble\s+your\s+(?:money|investment)\b/i,
+    title: "Promises money that is too good to be true",
+    why: "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.",
+  },
+  {
+    id: "family-emergency",
+    category: "fear",
+    weight: 4,
+    pattern:
+      /\bnaya\s+(?:number|phone)\b[^\n]{0,120}\bbhej\w*|\bnew\s+(?:number|phone)\b[^\n]{0,120}\b(?:send|transfer|pay|lend)\b[^\n]{0,40}(?:₹|\d{3,}|\b(?:rs|money|cash)\b)|\b(?:accident|hospital|kidnapped|police\s+custody)\b[^\n]{0,80}\b(?:send|transfer|pay)\b[^\n]{0,30}(?:₹|\d{3,}|\b(?:rs|money|cash)\b)/i,
+    title: "Says a relative urgently needs money",
+    why: "Scammers pretend to be family in trouble. Call the person on the number you already have.",
+  },
+  {
+    id: "stay-on-call",
+    category: "secrecy",
+    weight: 2,
+    pattern:
+      /\b(?:stay|remain|be)\s+on\s+(?:the\s+|this\s+)?(?:video\s+|phone\s+|whatsapp\s+|skype\s+)?(?:call|line)\b|\b(?:do\s*n(?:o|’|')?t|never)\s+(?:disconnect|cut|end|hang\s+up)\b|\bcall\s+mat\s+kaat\w*/i,
+    title: "Tells you to stay on the call",
+    why: "Keeping you on the line stops you from checking with anyone. You can always hang up.",
+  },
+  {
+    id: "card-details",
+    category: "technical",
+    weight: 2,
+    pattern:
+      /\b(?:update|enter|confirm|verify|share|send|provide|submit)\b[^.!?\n]{0,30}\b(?:card|payment|billing|bank(?:\s+account)?|account)\s+(?:details?|info(?:rmation)?|numbers?)\b/i,
+    title: "Asks for card or bank details",
+    why: "Open the company’s own app to check. Do not enter details from a message.",
+  },
+  {
     id: "prize",
     category: "greed",
     weight: 2,
@@ -349,7 +399,7 @@ const rules: Rule[] = [
     category: "urgency",
     weight: 2,
     pattern:
-      /\b(?:immediately|urgent(?:ly)?|turant|jaldi|act\s+now|last\s+chance|final\s+(?:warning|notice|reminder)|expir(?:es|ing)\s+(?:today|soon|tonight)|within\s+(?:\d+|a\s+few|two|three|five)\s*(?:minutes?|mins?|hours?|hrs?)|by\s+tonight|before\s+midnight)\b/i,
+      /\b(?:immediately|urgent(?:ly)?|turant|jaldi|act\s+now|last\s+chance|final\s+(?:warning|notice|reminder)|expir(?:es?|ing)\s+(?:today|soon|tonight)|within\s+(?:\d+|a\s+few|two|three|five)\s*(?:minutes?|mins?|hours?|hrs?)|(?:stop|expire)\w*\b[^.!?\n]{0,20}\bin\s+\d+\s*(?:minutes?|mins?|hours?|hrs?)|by\s+tonight|before\s+midnight)\b/i,
     title: "Creates a rush",
     why: "A short deadline is there to stop you from checking with someone.",
   },
@@ -358,7 +408,7 @@ const rules: Rule[] = [
     category: "fear",
     weight: 2,
     pattern:
-      /\b(?:account|card|sim|number|kyc|electricity|power|connection|services?|parcel)\b[^.!?\n]{0,50}\b(?:blocked|suspended|deactivated|disconnected|frozen|terminated|seized|band\s+ho)\b/i,
+      /\b(?:account|khata|card|sim|number|kyc|electricity|bijli|power|connection|services?|parcel)\b[^.!?\n]{0,50}\b(?:blocked|suspended|deactivated|disconnected|frozen|terminated|seized|inactive|stop\s+working|band\s+ho|kat\s+ja\w*)\b/i,
     title: "Threatens to cut something off",
     why: "Fear of losing an account or service pushes people to act before verifying.",
   },
@@ -367,7 +417,7 @@ const rules: Rule[] = [
     category: "fear",
     weight: 2,
     pattern:
-      /\b(?:legal\s+action|arrest\s+warrant|fir\s+(?:has\s+been\s+)?(?:registered|filed)|will\s+be\s+arrested|money\s+laundering|court\s+(?:notice|case)|illegal\s+(?:items|parcel)|prohibited\s+items)\b/i,
+      /\b(?:legal\s+action|case\s+(?:has\s+been\s+)?(?:registered\s+|filed\s+)?against\s+you|arrest\s+warrant|fir\s+(?:has\s+been\s+)?(?:registered|filed)|will\s+be\s+arrested|money\s+laundering|court\s+(?:notice|case)|illegal\s+(?:items|parcel)|prohibited\s+items|(?:parcel|package|courier)\b[^.!?\n]{0,40}\b(?:drugs|narcotics|mdma|contraband))\b/i,
     title: "Threatens legal trouble",
     why: "Police and courts do not settle cases over chat. Verify at a station or on an official number.",
   },
@@ -401,20 +451,32 @@ const rules: Rule[] = [
 ];
 
 const secretWord =
-  /\b(?:otp|one[- ]time\s+(?:password|code|pin)|upi\s*pin|atm\s*pin|m?pin|cvv|password|passcode|verification\s+code)\b/i;
+  /\b(?:otp|one[- ]time\s+(?:password|code|pin)|upi\s*pin|atm\s*pin|m?pin|cvv|password(?!\s+(?:file|manager|policy|field|page|protected))|passcode|(?:verification|login|whatsapp)\s+code|\d[- ]?digit\s+(?:code|pin)|code\s+(?:that\s+)?(?:you|u)(?:(?:’|')ve|\s+have)?\s+(?:just\s+)?(?:received|got|get))\b/i;
 const askVerb =
   /\b(?:share|send|tell|give|forward|provide|reply\s+with|enter|confirm|submit|read\s+out|bata\w*|bhej\w*)\b/i;
 const refusal =
   /\b(?:do\s*n(?:o|’|')t|never|not\s+to|nobody|no\s+one|will\s+not|won(?:’|')t|mat)\b/i;
 
+/** "Enter OTP 482913 to log in" delivers a code. Only these verbs also ask for one to be handed over. */
+const handOver =
+  /\b(?:share|send|tell|give|forward|provide|reply\s+with|read\s+out|bata\w*|bhej\w*)\b/i;
+
 const sentencePattern = /[^.!?।\n]+/g;
 const mentionsSecret = (text: string) =>
   secretWord.test(text) || languageRules.some(({ secret }) => secret.test(text));
+const isRefusal = (sentence: string) =>
+  refusal.test(sentence) || languageRules.some((rules) => rules.refusal.test(sentence));
+/** Ride and delivery codes really are shared, face to face. */
+const inPerson = /\b(?:driver|rider|delivery\s+(?:partner|agent|executive))\b/i;
+const deliversCode = (sentence: string) =>
+  otpCodes(sentence).length > 0 &&
+  (inPerson.test(sentence) || !handOver.test(sentence)) &&
+  !languageRules.some(({ ask }) => ask.test(sentence));
 const isSecretRequest = (sentence: string) =>
   mentionsSecret(sentence) &&
+  !deliversCode(sentence) &&
   (askVerb.test(sentence) || languageRules.some(({ ask }) => ask.test(sentence))) &&
-  !refusal.test(sentence) &&
-  !languageRules.some((rules) => rules.refusal.test(sentence));
+  !isRefusal(sentence);
 
 /** Finds a sentence that asks for a secret, skipping genuine "do not share your OTP" advice. */
 function secretRequest(text: string): Finding | null {
@@ -449,6 +511,12 @@ export function otpCodes(text: string): { start: number; end: number }[] {
   ].map((match) => ({ start: match.index, end: match.index + match[0].length }));
 }
 
+function sentenceAt(text: string, index: number): string {
+  for (const sentence of text.matchAll(sentencePattern))
+    if (index < sentence.index + sentence[0].length) return sentence[0];
+  return "";
+}
+
 /** The sentence at a position plus the one before it, for reading a match in context. */
 function contextAt(text: string, index: number): string {
   let previous = "";
@@ -477,6 +545,8 @@ export function scanMessage(message: string): ScanResult {
     for (const { patterns } of languageRules) match ??= patterns[rule.id]?.exec(text) ?? null;
     // "Never tell anyone your OTP" is genuine safety advice, not a demand for secrecy.
     if (match && rule.id === "secrecy" && mentionsSecret(contextAt(text, match.index))) continue;
+    // "Never share your card details" is advice too.
+    if (match && rule.id === "card-details" && isRefusal(sentenceAt(text, match.index))) continue;
     if (match) findings.push({ ...rule, start: match.index, end: match.index + match[0].length });
   }
   findings.sort((a, b) => b.weight - a.weight);

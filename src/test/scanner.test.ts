@@ -105,3 +105,40 @@ describe("OTP privacy", () => {
     expect(otpCodes("The room number is 4821")).toHaveLength(0);
   });
 });
+
+describe("scams found while testing", () => {
+  it.each([
+    ["Sir I sent 20000 by mistake to your phonepe please return the money", "mistaken-payment"],
+    ["Earn Rs 3000-8000 daily by liking YouTube videos. Message us on Telegram", "too-good"],
+    ["Join our VIP stock tips WhatsApp group for 300% profit", "too-good"],
+    ["Your number has won Rs 25,00,000 in KBC lottery. Call to claim", "too-good"],
+    ["Please send me the 6 digit code you just received by mistake", "secret-request"],
+    ["Your Netflix payment failed. Update card details at netflix-billing.support", "lookalike"],
+    ["This is my new number. Can you send me 5000 urgently", "family-emergency"],
+    ["Your son has met with an accident send money to hospital account", "family-emergency"],
+    ["Papa ye mera naya number hai, 10000 bhej do", "family-emergency"],
+    [
+      "Your Airtel SIM will stop working in 2 hours. Verify at http://airtel-kyc.online",
+      "lookalike",
+    ],
+    ["ED has registered a case against you. Do not disconnect the call", "legal-threat"],
+    ["Share the OTP you received with our delivery agent", "secret-request"],
+    ["This is CBI officer. Stay on video call or you will be arrested", "stay-on-call"],
+  ])("gives a strong warning for %s", (text, id) => {
+    expect(ids(text)).toContain(id);
+    expect(scanMessage(text).verdict).toBe("strong");
+  });
+
+  it.each([
+    "Please share the project password file location with the team",
+    "Enter OTP 482913 to complete your login. Do not share it with anyone.",
+    "Never share your card details or bank account number with anyone.",
+    "This is my new number, please save it",
+    "I took your notebook by mistake, will return it tomorrow",
+    "Your Flipkart refund of Rs 499 has been credited to your account.",
+    "Your Netflix plan renews on 5 January. https://www.netflix.com/account",
+    "We won the match by 40 runs!",
+    "Your cab is arriving. Share OTP 4821 with the driver to start the ride",
+    "The sale will end in 2 hours",
+  ])("leaves genuine message alone: %s", (text) => expect(scanMessage(text).verdict).toBe("none"));
+});

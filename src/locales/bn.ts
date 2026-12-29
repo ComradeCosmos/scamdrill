@@ -248,6 +248,21 @@ export const bengaliText: TextLocale = {
   "Fear of losing an account or service pushes people to act before verifying.":
     "অ্যাকাউন্ট বা পরিষেবা হারানোর ভয়ে মানুষ যাচাই না করেই কাজ করে ফেলেন।",
   "Threatens legal trouble": "আইনি ঝামেলার হুমকি",
+  "Asks you to return a “mistaken” payment": "ভুল করে পাঠানো টাকা ফেরত চাইছে",
+  "Check your own bank statement first. If money really arrived, let your bank reverse it.":
+    "আগে নিজের ব্যাঙ্ক স্টেটমেন্ট দেখুন। টাকা সত্যিই এসে থাকলে ব্যাঙ্কের মাধ্যমেই ফেরত দিন।",
+  "Promises money that is too good to be true": "অবিশ্বাস্য আয় বা পুরস্কারের প্রতিশ্রুতি",
+  "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.":
+    "অচেনা লোকেরা পুরস্কার, নিশ্চিত লাভ বা লাইকের জন্য টাকা দেয় না। আপনি আগে যা দেন, সেটাই তারা নিয়ে যায়।",
+  "Says a relative urgently needs money": "বলছে কোনো আত্মীয়ের জরুরি টাকা দরকার",
+  "Scammers pretend to be family in trouble. Call the person on the number you already have.":
+    "প্রতারকরা বিপদে পড়া আত্মীয় সাজে। আপনার কাছে আগে থেকে থাকা নম্বরে সেই ব্যক্তিকে ফোন করুন।",
+  "Tells you to stay on the call": "কল না কাটতে বলছে",
+  "Keeping you on the line stops you from checking with anyone. You can always hang up.":
+    "কলে আটকে রাখলে আপনি কারও সঙ্গে যাচাই করতে পারেন না। আপনি যেকোনো সময় কল কেটে দিতে পারেন।",
+  "Asks for card or bank details": "কার্ড বা ব্যাঙ্কের তথ্য চাইছে",
+  "Open the company’s own app to check. Do not enter details from a message.":
+    "যাচাই করতে কোম্পানির নিজস্ব অ্যাপ খুলুন। মেসেজ থেকে গিয়ে তথ্য দেবেন না।",
   "Uses an official name": "সরকারি নাম ব্যবহার করছে",
   "Anyone can type an official title. Contact the agency yourself to check.":
     "সরকারি পদ যে কেউ লিখতে পারে। নিজে ওই দপ্তরে যোগাযোগ করে যাচাই করুন।",

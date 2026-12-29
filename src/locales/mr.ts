@@ -245,6 +245,21 @@ export const marathiText: TextLocale = {
   "Fear of losing an account or service pushes people to act before verifying.":
     "खाते किंवा सेवा गमावण्याच्या भीतीने लोक न तपासता पाऊल उचलतात.",
   "Threatens legal trouble": "कायदेशीर कारवाईची धमकी",
+  "Asks you to return a “mistaken” payment": "चुकून पाठवलेले पैसे परत मागतो",
+  "Check your own bank statement first. If money really arrived, let your bank reverse it.":
+    "आधी तुमचे बँक स्टेटमेंट तपासा. पैसे खरंच आले असतील, तर बँकेमार्फतच परत करा.",
+  "Promises money that is too good to be true": "विश्वास बसणार नाही अशा कमाईचे किंवा बक्षिसाचे आमिष",
+  "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.":
+    "अनोळखी लोक बक्षीस, खात्रीचा नफा किंवा लाइकसाठी पैसे देत नाहीत. तुम्ही आधी जे भरता, तेच ते घेऊन जातात.",
+  "Says a relative urgently needs money": "नातेवाईकाला तातडीने पैसे हवेत असे सांगतो",
+  "Scammers pretend to be family in trouble. Call the person on the number you already have.":
+    "फसवणारे अडचणीतले नातेवाईक असल्याचे भासवतात. तुमच्याकडे आधीपासून असलेल्या नंबरवर त्या व्यक्तीला फोन करा.",
+  "Tells you to stay on the call": "कॉल सुरू ठेवायला सांगतो",
+  "Keeping you on the line stops you from checking with anyone. You can always hang up.":
+    "तुम्हाला कॉलवर अडकवून ते कोणाला विचारू देत नाहीत. तुम्ही कधीही कॉल बंद करू शकता.",
+  "Asks for card or bank details": "कार्ड किंवा बँकेची माहिती मागतो",
+  "Open the company’s own app to check. Do not enter details from a message.":
+    "तपासण्यासाठी कंपनीचे स्वतःचे ॲप उघडा. मेसेजमधून जाऊन माहिती भरू नका.",
   "Uses an official name": "सरकारी नावाचा वापर",
   "Anyone can type an official title. Contact the agency yourself to check.":
     "सरकारी पद कोणीही लिहू शकते. स्वतः त्या विभागाशी संपर्क साधून तपासा.",

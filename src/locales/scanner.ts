@@ -117,6 +117,41 @@ export const scannerText: Record<string, readonly [string, string]> = {
       "पुलिस और अदालत चैट पर मामले नहीं निपटाते। थाने में या आधिकारिक नंबर पर पुष्टि कीजिए।",
       "પોલીસ અને કોર્ટ ચેટ પર કેસ પતાવતા નથી. પોલીસ સ્ટેશનમાં કે સત્તાવાર નંબર પર ખાતરી કરો.",
     ],
+  "Asks you to return a “mistaken” payment": [
+    "गलती से भेजे पैसे लौटाने को कहता है",
+    "ભૂલથી મોકલેલા પૈસા પાછા માંગે છે",
+  ],
+  "Check your own bank statement first. If money really arrived, let your bank reverse it.": [
+    "पहले अपना बैंक स्टेटमेंट देखें। पैसे सच में आए हों, तो वापसी बैंक के ज़रिए ही करें।",
+    "પહેલા તમારું બેંક સ્ટેટમેન્ટ જુઓ. પૈસા ખરેખર આવ્યા હોય, તો બેંક મારફતે જ પાછા કરો.",
+  ],
+  "Promises money that is too good to be true": [
+    "यकीन से परे कमाई या इनाम का वादा",
+    "માની ન શકાય એવી કમાણી કે ઇનામનું વચન",
+  ],
+  "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.":
+    [
+      "अनजान लोग इनाम, पक्का मुनाफा या लाइक के पैसे नहीं देते। आप पहले जो देते हैं, वही वे ले जाते हैं।",
+      "અજાણ્યા લોકો ઇનામ, પાકો નફો કે લાઇકના પૈસા આપતા નથી. તમે પહેલા જે ચૂકવો છો, તે જ તેઓ લઈ જાય છે.",
+    ],
+  "Says a relative urgently needs money": [
+    "कहता है कि किसी अपने को तुरंत पैसे चाहिए",
+    "કહે છે કે કોઈ સ્વજનને તાત્કાલિક પૈસા જોઈએ છે",
+  ],
+  "Scammers pretend to be family in trouble. Call the person on the number you already have.": [
+    "ठग मुसीबत में फंसे रिश्तेदार बन जाते हैं। उस व्यक्ति को उसी नंबर पर कॉल करें जो आपके पास पहले से है।",
+    "ઠગો મુશ્કેલીમાં ફસાયેલા સ્વજન બને છે. તમારી પાસે પહેલેથી છે એ નંબર પર તે વ્યક્તિને કોલ કરો.",
+  ],
+  "Tells you to stay on the call": ["कॉल पर बने रहने को कहता है", "કોલ પર જ રહેવા કહે છે"],
+  "Keeping you on the line stops you from checking with anyone. You can always hang up.": [
+    "आपको कॉल पर रोककर वे किसी से पूछने नहीं देते। आप कभी भी कॉल काट सकते हैं।",
+    "તમને કોલ પર રોકી રાખીને તેઓ કોઈને પૂછવા દેતા નથી. તમે ગમે ત્યારે કોલ કાપી શકો છો.",
+  ],
+  "Asks for card or bank details": ["कार्ड या बैंक की जानकारी मांगता है", "કાર્ડ કે બેંકની વિગતો માંગે છે"],
+  "Open the company’s own app to check. Do not enter details from a message.": [
+    "जांचने के लिए कंपनी का अपना ऐप खोलें। मैसेज से जाकर जानकारी न भरें।",
+    "તપાસવા માટે કંપનીની પોતાની એપ ખોલો. મેસેજમાંથી જઈને વિગતો ન ભરો.",
+  ],
   "Uses an official name": ["सरकारी नाम का इस्तेमाल", "સરકારી નામનો ઉપયોગ"],
   "Anyone can type an official title. Contact the agency yourself to check.": [
     "सरकारी पद कोई भी लिख सकता है। खुद उस विभाग से संपर्क करके जाँचिए।",

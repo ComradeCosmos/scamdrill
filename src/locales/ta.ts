@@ -31,7 +31,7 @@ export const tamilText: TextLocale = {
   "Your progress": "உங்கள் முன்னேற்றம்",
   "Get help now": "இப்போதே உதவி பெறுங்கள்",
   "Choose your language": "உங்கள் மொழியைத் தேர்ந்தெடுங்கள்",
-  Enter: "தொடங்குங்கள்",
+  Enter: "தொடங்குக",
   "An original six-colour striped shield. Train the human firewall.": "ஆறு வண்ணக் கோடுகள் கொண்ட கேடயம்.",
   "SCAMDRILL / THREAT TRAINING": "SCAMDRILL / பாதுகாப்புப் பயிற்சி",
   "Train the human firewall.": "நீங்களே கேடயமாக மாறுங்கள்.",
@@ -252,6 +252,21 @@ export const tamilText: TextLocale = {
   "Fear of losing an account or service pushes people to act before verifying.":
     "கணக்கு அல்லது சேவையை இழக்கும் பயத்தில் மக்கள் சரிபார்க்காமலே செயல்படுகிறார்கள்.",
   "Threatens legal trouble": "சட்ட நடவடிக்கை என்று மிரட்டுகிறது",
+  "Asks you to return a “mistaken” payment": "தவறுதலாக அனுப்பிய பணத்தைத் திருப்பிக் கேட்கிறது",
+  "Check your own bank statement first. If money really arrived, let your bank reverse it.":
+    "முதலில் உங்கள் வங்கிக் கணக்கு விவரத்தைப் பாருங்கள். பணம் உண்மையில் வந்திருந்தால், வங்கி மூலமே திருப்பிக் கொடுங்கள்.",
+  "Promises money that is too good to be true": "நம்ப முடியாத வருமானம் அல்லது பரிசு என்று வாக்களிக்கிறது",
+  "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.":
+    "அந்நியர்கள் பரிசு, உறுதியான லாபம் அல்லது லைக் செய்வதற்குப் பணம் தருவதில்லை. நீங்கள் முதலில் கட்டுவதையே அவர்கள் எடுத்துக்கொள்கிறார்கள்.",
+  "Says a relative urgently needs money": "உறவினருக்கு அவசரமாகப் பணம் தேவை என்று சொல்கிறது",
+  "Scammers pretend to be family in trouble. Call the person on the number you already have.":
+    "மோசடிக்காரர்கள் சிக்கலில் உள்ள உறவினர் போல நடிப்பார்கள். உங்களிடம் ஏற்கெனவே உள்ள எண்ணில் அந்த நபரை அழையுங்கள்.",
+  "Tells you to stay on the call": "அழைப்பைத் துண்டிக்க வேண்டாம் என்கிறது",
+  "Keeping you on the line stops you from checking with anyone. You can always hang up.":
+    "உங்களை அழைப்பிலேயே வைத்து, யாரிடமும் கேட்க விடாமல் தடுக்கிறார்கள். நீங்கள் எப்போது வேண்டுமானாலும் துண்டிக்கலாம்.",
+  "Asks for card or bank details": "கார்டு அல்லது வங்கி விவரங்களைக் கேட்கிறது",
+  "Open the company’s own app to check. Do not enter details from a message.":
+    "சரிபார்க்க நிறுவனத்தின் சொந்தச் செயலியைத் திறங்கள். மெசேஜிலிருந்து சென்று விவரங்களைத் தராதீர்கள்.",
   "Uses an official name": "அரசுப் பெயரைப் பயன்படுத்துகிறது",
   "Anyone can type an official title. Contact the agency yourself to check.":
     "அரசுப் பதவியை யார் வேண்டுமானாலும் எழுதலாம். அந்தத் துறையை நீங்களே தொடர்புகொண்டு சரிபாருங்கள்.",

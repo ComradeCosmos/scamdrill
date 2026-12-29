@@ -34,7 +34,7 @@ function Debrief() {
     return (
       <div className="empty-state">
         <ShieldCheck size={38} />
-        <h2>{t("No debrief yet.")}</h2>
+        <h1>{t("No debrief yet.")}</h1>
         <p>
           {runId
             ? t(

@@ -244,6 +244,21 @@ export const teluguText: TextLocale = {
   "Fear of losing an account or service pushes people to act before verifying.":
     "ఖాతా లేదా సేవ పోతుందన్న భయంతో ప్రజలు పరిశీలించకుండానే స్పందిస్తారు.",
   "Threatens legal trouble": "చట్టపరమైన చర్యల బెదిరింపు",
+  "Asks you to return a “mistaken” payment": "పొరపాటున పంపిన డబ్బు తిరిగి అడుగుతోంది",
+  "Check your own bank statement first. If money really arrived, let your bank reverse it.":
+    "ముందు మీ బ్యాంక్ స్టేట్‌మెంట్ చూడండి. డబ్బు నిజంగా వచ్చి ఉంటే, బ్యాంక్ ద్వారానే తిరిగి ఇవ్వండి.",
+  "Promises money that is too good to be true": "నమ్మశక్యం కాని సంపాదన లేదా బహుమతి వాగ్దానం",
+  "Strangers do not give away prizes, sure profits or pay for likes. What you pay first is what they take.":
+    "అపరిచితులు బహుమతులు, ఖచ్చితమైన లాభాలు లేదా లైక్‌లకు డబ్బు ఇవ్వరు. మీరు ముందు కట్టేదే వారు తీసుకుంటారు.",
+  "Says a relative urgently needs money": "బంధువుకు అత్యవసరంగా డబ్బు కావాలని చెబుతోంది",
+  "Scammers pretend to be family in trouble. Call the person on the number you already have.":
+    "మోసగాళ్లు కష్టాల్లో ఉన్న బంధువులుగా నటిస్తారు. మీ దగ్గర ఇప్పటికే ఉన్న నంబర్‌కు ఆ వ్యక్తికి కాల్ చేయండి.",
+  "Tells you to stay on the call": "కాల్ కట్ చేయవద్దని చెబుతోంది",
+  "Keeping you on the line stops you from checking with anyone. You can always hang up.":
+    "మిమ్మల్ని కాల్‌లో ఉంచి ఎవరినీ అడగనివ్వరు. మీరు ఎప్పుడైనా కాల్ కట్ చేయవచ్చు.",
+  "Asks for card or bank details": "కార్డ్ లేదా బ్యాంక్ వివరాలు అడుగుతోంది",
+  "Open the company’s own app to check. Do not enter details from a message.":
+    "తనిఖీ చేయడానికి కంపెనీ సొంత యాప్ తెరవండి. మెసేజ్ నుంచి వెళ్లి వివరాలు ఇవ్వకండి.",
   "Uses an official name": "ప్రభుత్వ పేరు వాడుతోంది",
   "Anyone can type an official title. Contact the agency yourself to check.":
     "ప్రభుత్వ హోదాను ఎవరైనా రాయగలరు. ఆ శాఖను మీరే సంప్రదించి నిర్ధారించుకోండి.",
