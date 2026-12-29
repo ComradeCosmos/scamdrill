@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Wallet,
 } from "lucide-react";
-import { bands } from "@/lib/scenarios";
+import { Shield } from "@/components/brand";
 import { pageHead } from "@/lib/meta";
 import { useI18n, usePageTitle } from "@/components/i18n";
 import { useApp } from "@/components/app-state";
@@ -39,39 +39,7 @@ function PosterShield() {
       <div className="art-top">
         <span>{t("SCAMDRILL / THREAT TRAINING")}</span>
       </div>
-      <svg className="hero-shield" viewBox="0 0 340 310" aria-hidden="true">
-        <defs>
-          <clipPath id="poster-shield">
-            <path d="M40 33L170 7L300 33V142C300 209 246 264 170 300C94 264 40 209 40 142Z" />
-          </clipPath>
-        </defs>
-        <path
-          d="M24 22L170 0L316 22V143C316 217 249 282 170 309C91 282 24 217 24 143Z"
-          fill="none"
-          stroke="var(--border)"
-          strokeWidth="1"
-        />
-        <g clipPath="url(#poster-shield)">
-          {bands.map((band, index) => (
-            <rect
-              key={band}
-              className={`fill-${band}`}
-              x="40"
-              y={7 + index * 49}
-              width="260"
-              height="49"
-            />
-          ))}
-        </g>
-        <path
-          d="M101 149L150 191L237 104"
-          fill="none"
-          stroke="var(--background)"
-          strokeWidth="24"
-          strokeLinecap="square"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Shield className="hero-shield" check />
       <div className="art-caption">
         <strong>{t("Train the human firewall.")}</strong>
         <span>{t("PAUSE. QUESTION. PROTECT.")}</span>

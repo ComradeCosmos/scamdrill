@@ -180,8 +180,8 @@ h3 {
   white-space: nowrap;
 }
 .logo svg {
-  width: 31px;
-  height: 39px;
+  width: 36px;
+  height: 40px;
 }
 .logo-dot {
   font-family: var(--font-sans);
@@ -1202,8 +1202,8 @@ main {
     font-size: 25px;
   }
   .logo svg {
-    width: 26px;
-    height: 32px;
+    width: 31px;
+    height: 35px;
   }
   .site-nav {
     order: 3;
