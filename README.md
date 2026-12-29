@@ -4,6 +4,7 @@ A safe simulator for practising how to resist scams. You face a realistic, ficti
 
 - **Drills:** three branching scenarios (digital arrest, UPI refund, fake job offer)
 - **Debrief:** a score out of 100 and a replay with each tactic highlighted
+- **Check a message:** paste a suspicious message to see warning signs in its links and wording. It runs on your device and hides OTP codes. It cannot prove that a message is safe.
 - **Progress:** resistance by tactic, saved only on your device
 - **Get help:** steps for a real scam in India, including 1930 and cybercrime.gov.in
 
@@ -22,6 +23,7 @@ npm run build
 
 - `src/lib/scenarios.ts`: all scenario content
 - `src/lib/scoring.ts`: scoring, pressure and tactic totals (pure functions)
+- `src/lib/scanner.ts`: on-device message and link checks (pure functions)
 - `src/routes/`: one file per screen
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.

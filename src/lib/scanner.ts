@@ -1,0 +1,501 @@
+import type { Tactic } from "./scenarios";
+
+/**
+ * On-device message checker. Pure functions, no network calls and nothing stored.
+ * It reports known warning signs. It can never prove that a message is safe.
+ */
+export type Category = Tactic | "technical";
+export type Verdict = "strong" | "some" | "none";
+export interface Finding {
+  id: string;
+  category: Category;
+  title: string;
+  why: string;
+  weight: 1 | 2 | 4;
+  /** Position of the matched text in the message, when there is one. */
+  start?: number;
+  end?: number;
+}
+export interface LinkReport {
+  raw: string;
+  host: string;
+  registeredDomain: string;
+  start: number;
+  end: number;
+  official: string | null;
+  findings: Finding[];
+}
+export interface ScanResult {
+  verdict: Verdict;
+  findings: Finding[];
+  links: LinkReport[];
+  hasOtp: boolean;
+}
+
+interface Brand {
+  name: string;
+  tokens: string[];
+  domains: string[];
+}
+const brands: Brand[] = [
+  {
+    name: "SBI",
+    tokens: ["sbi", "onlinesbi"],
+    domains: ["sbi.co.in", "onlinesbi.sbi", "bank.sbi", "onlinesbi.com"],
+  },
+  {
+    name: "HDFC Bank",
+    tokens: ["hdfc", "hdfcbank"],
+    domains: ["hdfcbank.com", "hdfcbank.net", "hdfc.com"],
+  },
+  { name: "ICICI Bank", tokens: ["icici", "icicibank"], domains: ["icicibank.com"] },
+  { name: "Axis Bank", tokens: ["axisbank"], domains: ["axisbank.com"] },
+  { name: "Paytm", tokens: ["paytm"], domains: ["paytm.com", "paytm.in"] },
+  { name: "PhonePe", tokens: ["phonepe"], domains: ["phonepe.com"] },
+  { name: "Amazon", tokens: ["amazon"], domains: ["amazon.in", "amazon.com", "amazonaws.com"] },
+  { name: "Flipkart", tokens: ["flipkart"], domains: ["flipkart.com"] },
+  { name: "IRCTC", tokens: ["irctc"], domains: ["irctc.co.in", "irctc.com"] },
+  { name: "India Post", tokens: ["indiapost"], domains: [] },
+  { name: "UIDAI (Aadhaar)", tokens: ["uidai", "aadhaar", "aadhar"], domains: [] },
+  { name: "Income Tax Department", tokens: ["incometax"], domains: [] },
+  { name: "WhatsApp", tokens: ["whatsapp"], domains: ["whatsapp.com", "whatsapp.net"] },
+  { name: "Google", tokens: ["google"], domains: ["google.com", "google.co.in"] },
+];
+/** Suffixes that only verified Indian banks or government bodies can register under. */
+const restrictedSuffixes = ["bank.in", "gov.in", "nic.in"];
+const twoPartSuffixes = new Set([
+  ...restrictedSuffixes,
+  "co.in",
+  "org.in",
+  "net.in",
+  "ac.in",
+  "edu.in",
+  "firm.in",
+  "gen.in",
+  "ind.in",
+  "co.uk",
+  "org.uk",
+  "com.au",
+]);
+const shorteners = new Set([
+  "bit.ly",
+  "tinyurl.com",
+  "t.co",
+  "goo.gl",
+  "is.gd",
+  "cutt.ly",
+  "rb.gy",
+  "ow.ly",
+  "shorturl.at",
+  "t.ly",
+  "tiny.cc",
+  "rebrand.ly",
+]);
+const riskyEndings = new Set([
+  "xyz",
+  "top",
+  "click",
+  "buzz",
+  "icu",
+  "cyou",
+  "live",
+  "loan",
+  "win",
+  "vip",
+  "rest",
+  "monster",
+  "sbs",
+  "cfd",
+  "zip",
+  "tk",
+  "ml",
+  "ga",
+  "cf",
+  "gq",
+]);
+const urlPattern =
+  /\bhttps?:\/\/[^\s<>"'’”]+|\b(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:com|in|net|org|info|biz|co|io|me|ly|gl|gd|cc|at|app|dev|online|site|shop|store|tech|link|support|sbi|xyz|top|click|buzz|icu|cyou|live|loan|win|vip|rest|monster|sbs|cfd|zip|tk|ml|ga|cf|gq)\b(?:[:/?#][^\s<>"'’”]*)?/giu;
+
+export function registeredDomain(host: string): string {
+  const labels = host.toLowerCase().split(".").filter(Boolean);
+  if (labels.length <= 2) return labels.join(".");
+  return labels.slice(twoPartSuffixes.has(labels.slice(-2).join(".")) ? -3 : -2).join(".");
+}
+
+/** Edit distance, counting a swap of two neighbouring letters as one edit. */
+export function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)),
+  );
+  const at = (i: number, j: number) => d[i]?.[j] ?? 0;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      let best = Math.min(
+        at(i - 1, j) + 1,
+        at(i, j - 1) + 1,
+        at(i - 1, j - 1) + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        best = Math.min(best, at(i - 2, j - 2) + 1);
+      const row = d[i];
+      if (row) row[j] = best;
+    }
+  }
+  return at(a.length, b.length);
+}
+
+const undoDigits = (word: string) =>
+  word
+    .replaceAll("0", "o")
+    .replaceAll("1", "l")
+    .replaceAll("3", "e")
+    .replaceAll("4", "a")
+    .replaceAll("5", "s")
+    .replaceAll("rn", "m");
+
+function lookalike(host: string): { brand: Brand; exact: boolean } | null {
+  const words = host.toLowerCase().split(/[.-]/).filter(Boolean);
+  for (const brand of brands) {
+    for (const token of brand.tokens) {
+      for (const word of words) {
+        if (word === token || (token.length >= 5 && word.includes(token)))
+          return { brand, exact: true };
+        if (token.length >= 5 && (undoDigits(word) === token || editDistance(word, token) === 1))
+          return { brand, exact: false };
+      }
+    }
+  }
+  return null;
+}
+
+function inspectLink(raw: string, start: number): LinkReport | null {
+  const hasScheme = /^https?:\/\//i.test(raw);
+  let url: URL;
+  try {
+    url = new URL(hasScheme ? raw : `https://${raw}`);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.replace(/\.$/, "");
+  const domain = registeredDomain(host);
+  const end = start + raw.length;
+  const findings: Finding[] = [];
+  const add = (id: string, weight: Finding["weight"], title: string, why: string) =>
+    findings.push({ id, category: "technical", weight, title, why, start, end });
+
+  const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.startsWith("[");
+  const restricted = restrictedSuffixes.some((suffix) => host.endsWith(`.${suffix}`));
+  const owner = brands.find((brand) => brand.domains.includes(domain));
+  if (isIp)
+    add(
+      "ip-link",
+      4,
+      "Link goes to a raw number address",
+      "Real companies use named websites. A numeric address hides who runs the site.",
+    );
+  if (url.username)
+    add(
+      "at-link",
+      4,
+      "Link hides its real destination",
+      `Everything before the @ is decoration. This link really opens ${host}.`,
+    );
+  if (host.split(".").some((label) => label.startsWith("xn--")))
+    add(
+      "unicode-link",
+      4,
+      "Link uses look-alike characters",
+      "Letters from other alphabets can imitate a familiar name. Type the address yourself instead.",
+    );
+  if (!isIp && !restricted && !owner) {
+    const match = lookalike(host);
+    if (match)
+      add(
+        "lookalike",
+        4,
+        `Link imitates ${match.brand.name}`,
+        `${match.exact ? "It uses the name" : "It uses a misspelling of the name"}, but ${domain} is not on our list of ${match.brand.name} websites. Open the official app or type the address yourself.`,
+      );
+  }
+  if (shorteners.has(domain))
+    add("short-link", 2, "Shortened link", "A short link hides where it leads until you open it.");
+  if (riskyEndings.has(domain.split(".").at(-1) ?? ""))
+    add(
+      "risky-ending",
+      2,
+      `Unusual web ending (.${domain.split(".").at(-1)})`,
+      "Cheap endings like this are often used for short-lived scam sites.",
+    );
+  if (/\.apk(?:$|[?#])/i.test(url.pathname + url.search))
+    add(
+      "apk-link",
+      4,
+      "Link downloads an Android app",
+      "Apps from messages can read your SMS and OTPs. Install only from the Play Store.",
+    );
+  if (hasScheme && url.protocol === "http:")
+    add(
+      "no-https",
+      1,
+      "Link is not encrypted",
+      "The address starts with http, not https. Do not enter details on it.",
+    );
+  return {
+    raw,
+    host,
+    registeredDomain: domain,
+    start,
+    end,
+    official: restricted ? domain : owner ? owner.name : null,
+    findings,
+  };
+}
+
+interface Rule {
+  id: string;
+  category: Category;
+  weight: Finding["weight"];
+  pattern: RegExp;
+  title: string;
+  why: string;
+}
+const rules: Rule[] = [
+  {
+    id: "digital-arrest",
+    category: "authority",
+    weight: 4,
+    pattern: /\bdigital(?:ly)?\s+arrest(?:ed)?\b/i,
+    title: "Claims a “digital arrest”",
+    why: "No Indian police force arrests people over a call or chat. This is always a scam.",
+  },
+  {
+    id: "pay-to-receive",
+    category: "greed",
+    weight: 4,
+    pattern:
+      /\b(?:approve|accept|enter|scan)\b[^.!?\n]{0,50}\b(?:to|and)\s+(?:receive|get|claim|credit)\b/i,
+    title: "Asks you to approve something to receive money",
+    why: "You never need a UPI PIN, QR scan or approval to receive money. Those only send it.",
+  },
+  {
+    id: "remote-app",
+    category: "technical",
+    weight: 4,
+    pattern:
+      /\b(?:any\s?desk|team\s?viewer|quick\s?support|rust\s?desk|screen[- ]?shar(?:e|ing))\b/i,
+    title: "Mentions a screen-sharing app",
+    why: "Screen sharing lets a stranger see your OTPs and control your phone.",
+  },
+  {
+    id: "install-app",
+    category: "technical",
+    weight: 2,
+    pattern: /\b(?:install|download)\b[^.!?\n]{0,30}\b(?:apk|app|application)\b/i,
+    title: "Asks you to install an app",
+    why: "Install apps only from the official store, after searching for them yourself.",
+  },
+  {
+    id: "fee-first",
+    category: "greed",
+    weight: 4,
+    pattern:
+      /\b(?:pay|send|deposit|transfer)\b[^.!?\n]{0,40}\b(?:registration|processing|refundable|clearance|security|customs|verification)\s+(?:fee|charge|charges|deposit|amount)\b/i,
+    title: "Asks for a fee up front",
+    why: "Paying first to unlock a job, prize, loan or parcel is a classic scam pattern.",
+  },
+  {
+    id: "safe-account",
+    category: "authority",
+    weight: 4,
+    pattern:
+      /\b(?:move|transfer|send)\b[^.!?\n]{0,50}\b(?:safe|verification|rbi|government|secure)\s+account\b/i,
+    title: "Asks you to move money to a “safe” account",
+    why: "No bank or agency asks you to transfer money to protect or verify it.",
+  },
+  {
+    id: "prize",
+    category: "greed",
+    weight: 2,
+    pattern:
+      /\b(?:you(?:'|’)?(?:ve| have)?\s+(?:won|been selected)|lottery|lucky\s+(?:draw|winner)|claim\s+your\s+(?:prize|reward|refund|gift|cashback)|unclaimed\s+(?:refund|reward|prize))\b/i,
+    title: "Offers unexpected money or a prize",
+    why: "A surprise reward is bait to stop you from checking.",
+  },
+  {
+    id: "easy-income",
+    category: "greed",
+    weight: 2,
+    pattern:
+      /\b(?:earn|salary|income|paying|pays?)\b[^.!?\n]{0,30}(?:₹|rs\.?|inr)\s?[\d,]+\s*(?:\/|per|a|every|-)?\s*(?:day|daily|hour)\b|\bwork\s+from\s+home\b[^.!?\n]{0,60}\b(?:earn|daily)\b|\bguaranteed\s+(?:returns?|profit|income)\b/i,
+    title: "Promises easy or guaranteed income",
+    why: "High pay for little work, or guaranteed returns, is how job and investment scams start.",
+  },
+  {
+    id: "deadline",
+    category: "urgency",
+    weight: 2,
+    pattern:
+      /\b(?:immediately|urgent(?:ly)?|turant|jaldi|act\s+now|last\s+chance|final\s+(?:warning|notice|reminder)|expir(?:es|ing)\s+(?:today|soon|tonight)|within\s+(?:\d+|a\s+few|two|three|five)\s*(?:minutes?|mins?|hours?|hrs?)|by\s+tonight|before\s+midnight)\b/i,
+    title: "Creates a rush",
+    why: "A short deadline is there to stop you from checking with someone.",
+  },
+  {
+    id: "account-threat",
+    category: "fear",
+    weight: 2,
+    pattern:
+      /\b(?:account|card|sim|number|kyc|electricity|power|connection|services?|parcel)\b[^.!?\n]{0,50}\b(?:blocked|suspended|deactivated|disconnected|frozen|terminated|seized|band\s+ho)\b/i,
+    title: "Threatens to cut something off",
+    why: "Fear of losing an account or service pushes people to act before verifying.",
+  },
+  {
+    id: "legal-threat",
+    category: "fear",
+    weight: 2,
+    pattern:
+      /\b(?:legal\s+action|arrest\s+warrant|fir\s+(?:has\s+been\s+)?(?:registered|filed)|will\s+be\s+arrested|money\s+laundering|court\s+(?:notice|case)|illegal\s+(?:items|parcel)|prohibited\s+items)\b/i,
+    title: "Threatens legal trouble",
+    why: "Police and courts do not settle cases over chat. Verify at a station or on an official number.",
+  },
+  {
+    id: "agency",
+    category: "authority",
+    weight: 1,
+    pattern:
+      /\b(?:cbi|narcotics|customs\s+(?:officer|department)|enforcement\s+directorate|cyber\s*crime\s+(?:officer|department|branch)|trai|police\s+(?:officer|station|department)|inspector|income\s+tax\s+department|reserve\s+bank|rbi)\b/i,
+    title: "Uses an official name",
+    why: "Anyone can type an official title. Contact the agency yourself to check.",
+  },
+  {
+    id: "secrecy",
+    category: "secrecy",
+    weight: 4,
+    pattern:
+      /\b(?:do\s*n(?:o|’|')?t|never|kisi\s+ko\s+mat)\b[^.!?\n]{0,20}\b(?:tell|inform|discuss|speak\s+to|talk\s+to|bata\w*)\b(?:[^.!?\n]{0,40}\b(?:anyone|anybody|family|friends|parents|bank|police|others?)\b)?|\bkeep\s+(?:this|it)\b[^.!?\n]{0,20}\b(?:secret|private|confidential|between\s+us)\b/i,
+    title: "Tells you to keep it secret",
+    why: "Secrecy cuts you off from people who would spot the scam. Tell someone you trust.",
+  },
+  {
+    id: "kyc",
+    category: "authority",
+    weight: 2,
+    pattern:
+      /\b(?:update|complete|verify|submit|pending|expired?)\b[^.!?\n]{0,25}\b(?:kyc|pan|aadhaar|aadhar)\b|\bkyc\b[^.!?\n]{0,25}\b(?:update|pending|expired?|verify|incomplete)\b/i,
+    title: "Asks you to update KYC or ID",
+    why: "Do KYC only inside your bank’s app or at a branch, never through a message.",
+  },
+];
+
+const secretWord =
+  /\b(?:otp|one[- ]time\s+(?:password|code|pin)|upi\s*pin|atm\s*pin|m?pin|cvv|password|passcode|verification\s+code)\b/i;
+const askVerb =
+  /\b(?:share|send|tell|give|forward|provide|reply\s+with|enter|confirm|submit|read\s+out|bata\w*|bhej\w*)\b/i;
+const refusal =
+  /\b(?:do\s*n(?:o|’|')t|never|not\s+to|nobody|no\s+one|will\s+not|won(?:’|')t|mat)\b/i;
+
+/** Finds a sentence that asks for a secret, skipping genuine "do not share your OTP" advice. */
+function secretRequest(text: string): Finding | null {
+  for (const sentence of text.matchAll(/[^.!?\n]+/g)) {
+    if (secretWord.test(sentence[0]) && askVerb.test(sentence[0]) && !refusal.test(sentence[0])) {
+      const lead = sentence[0].length - sentence[0].trimStart().length;
+      return {
+        id: "secret-request",
+        category: "technical",
+        weight: 4,
+        title: "Asks for an OTP, PIN or password",
+        why: "Nobody genuine needs these from you. Sharing one can empty your account.",
+        start: sentence.index + lead,
+        end: sentence.index + sentence[0].trimEnd().length,
+      };
+    }
+  }
+  return null;
+}
+
+/** Positions of code numbers that sit near an OTP word, so the page can hide them. */
+export function otpCodes(text: string): { start: number; end: number }[] {
+  if (!/\b(?:otp|one[- ]time|verification\s+code|passcode|login\s+code)\b/i.test(text)) return [];
+  return [
+    ...text.matchAll(
+      /(?<![\d₹.,-])(?<!(?:rs\.?|inr)\s?)(?:\d{4,8}|\d{3}[ -]\d{3})(?![\d]|[,.]\d)/gi,
+    ),
+  ].map((match) => ({ start: match.index, end: match.index + match[0].length }));
+}
+
+function sentenceAt(text: string, index: number): string {
+  for (const sentence of text.matchAll(/[^.!?\n]+/g)) {
+    if (index < sentence.index + sentence[0].length) return sentence[0];
+  }
+  return "";
+}
+
+export function scanMessage(text: string): ScanResult {
+  const links: LinkReport[] = [];
+  for (const match of text.matchAll(urlPattern)) {
+    // An email address is not a link.
+    if (text[match.index - 1] === "@") continue;
+    const report = inspectLink(match[0].replace(/[.,;:!?)\]]+$/, ""), match.index);
+    if (report) links.push(report);
+  }
+  const findings: Finding[] = [];
+  const secret = secretRequest(text);
+  if (secret) findings.push(secret);
+  for (const link of links) findings.push(...link.findings);
+  for (const { pattern, ...rule } of rules) {
+    const match = pattern.exec(text);
+    // "Never tell anyone your OTP" is genuine safety advice, not a demand for secrecy.
+    if (match && rule.id === "secrecy" && secretWord.test(sentenceAt(text, match.index))) continue;
+    if (match) findings.push({ ...rule, start: match.index, end: match.index + match[0].length });
+  }
+  findings.sort((a, b) => b.weight - a.weight);
+  const total = findings.reduce((sum, finding) => sum + finding.weight, 0);
+  return {
+    verdict: total >= 4 ? "strong" : total >= 2 ? "some" : "none",
+    findings,
+    links,
+    hasOtp: otpCodes(text).length > 0,
+  };
+}
+
+export interface Segment {
+  text: string;
+  category: Category | null;
+}
+/** Splits a message into plain and highlighted parts, hiding OTP codes. */
+export function highlight(text: string, result: ScanResult): Segment[] {
+  let safe = text;
+  for (const code of otpCodes(text))
+    safe = safe.slice(0, code.start) + "•".repeat(code.end - code.start) + safe.slice(code.end);
+  const marks = result.findings
+    .filter(
+      (item): item is Finding & { start: number; end: number } =>
+        item.start !== undefined && item.end !== undefined,
+    )
+    .toSorted((a, b) => a.start - b.start || b.end - a.end);
+  const segments: Segment[] = [];
+  let position = 0;
+  for (const mark of marks) {
+    if (mark.start < position) continue;
+    if (mark.start > position)
+      segments.push({ text: safe.slice(position, mark.start), category: null });
+    segments.push({ text: safe.slice(mark.start, mark.end), category: mark.category });
+    position = mark.end;
+  }
+  if (position < safe.length) segments.push({ text: safe.slice(position), category: null });
+  return segments;
+}
+
+export const sampleMessages = [
+  {
+    label: "Fake KYC alert",
+    text: "Dear customer, your SBI account will be blocked today. Update KYC immediately at http://sbi-kyc-update.example/login and share the OTP with our officer.",
+  },
+  {
+    label: "Genuine-style OTP",
+    text: "482913 is your OTP to log in to CloudCart. It is valid for 10 minutes. Do not share it with anyone.",
+  },
+  {
+    label: "Job offer",
+    text: "Congratulations! You have been selected for a work from home job paying ₹6,000 per day. Pay a refundable registration fee of ₹900 within 30 minutes to confirm. Keep this offer private.",
+  },
+];

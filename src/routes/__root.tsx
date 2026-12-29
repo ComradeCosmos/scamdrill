@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Link, Outlet } from "@tanstack/react-router";
-import { ChartNoAxesColumnIncreasing, LifeBuoy } from "lucide-react";
+import { ChartNoAxesColumnIncreasing, LifeBuoy, ScanSearch } from "lucide-react";
 import { AppProvider } from "@/components/app-state";
 import { ColourRule, Logo } from "@/components/brand";
 
@@ -40,6 +40,10 @@ function RootComponent() {
           <nav className="site-nav" aria-label="Main navigation">
             <Link to="/" activeOptions={{ exact: true }}>
               Drills
+            </Link>
+            <Link to="/check">
+              <ScanSearch size={15} />
+              Check a message
             </Link>
             <Link to="/progress">
               <ChartNoAxesColumnIncreasing size={15} />

@@ -92,9 +92,7 @@ function Home() {
           <h1>
             Spot the scam.
             <br />
-            Hold
-            <br />
-            <span>the line.</span>
+            <span>Hold the line.</span>
           </h1>
           <p className="hero-description">
             A safe place to practise resisting scams.
@@ -179,6 +177,18 @@ function Home() {
             );
           })}
         </div>
+      </section>
+      <section className="check-promo" aria-labelledby="check-heading">
+        <div>
+          <div className="eyebrow muted">MESSAGE CHECK</div>
+          <h2 id="check-heading">Got a suspicious message?</h2>
+          <p>
+            Paste it to see warning signs in its links and wording. It is checked on your device.
+          </p>
+        </div>
+        <Link className="btn btn-secondary" to="/check">
+          Check a message <ArrowRight size={16} />
+        </Link>
       </section>
       <section className="how-section" aria-labelledby="how-heading">
         <div className="eyebrow muted" id="how-heading">
