@@ -1,5 +1,5 @@
 import type { Lang } from "@/locales/types";
-import { indicAsk, indicOtp, indicPatterns, indicRefusal, indicSecret } from "./indic-rules";
+import { languageRules } from "./language-rules";
 import type { Tactic } from "./scenarios";
 
 /**
@@ -408,12 +408,13 @@ const refusal =
   /\b(?:do\s*n(?:o|’|')t|never|not\s+to|nobody|no\s+one|will\s+not|won(?:’|')t|mat)\b/i;
 
 const sentencePattern = /[^.!?।\n]+/g;
-const mentionsSecret = (text: string) => secretWord.test(text) || indicSecret.test(text);
+const mentionsSecret = (text: string) =>
+  secretWord.test(text) || languageRules.some(({ secret }) => secret.test(text));
 const isSecretRequest = (sentence: string) =>
   mentionsSecret(sentence) &&
-  (askVerb.test(sentence) || indicAsk.test(sentence)) &&
+  (askVerb.test(sentence) || languageRules.some(({ ask }) => ask.test(sentence))) &&
   !refusal.test(sentence) &&
-  !indicRefusal.test(sentence);
+  !languageRules.some((rules) => rules.refusal.test(sentence));
 
 /** Finds a sentence that asks for a secret, skipping genuine "do not share your OTP" advice. */
 function secretRequest(text: string): Finding | null {
@@ -438,7 +439,7 @@ function secretRequest(text: string): Finding | null {
 export function otpCodes(text: string): { start: number; end: number }[] {
   if (
     !/\b(?:otp|one[- ]time|verification\s+code|passcode|login\s+code)\b/i.test(text) &&
-    !indicOtp.test(text)
+    !languageRules.some(({ otp }) => otp.test(text))
   )
     return [];
   return [
@@ -472,7 +473,8 @@ export function scanMessage(message: string): ScanResult {
   if (secret) findings.push(secret);
   for (const link of links) findings.push(...link.findings);
   for (const { pattern, ...rule } of rules) {
-    const match = pattern.exec(text) ?? indicPatterns[rule.id]?.exec(text);
+    let match = pattern.exec(text);
+    for (const { patterns } of languageRules) match ??= patterns[rule.id]?.exec(text) ?? null;
     // "Never tell anyone your OTP" is genuine safety advice, not a demand for secrecy.
     if (match && rule.id === "secrecy" && mentionsSecret(contextAt(text, match.index))) continue;
     if (match) findings.push({ ...rule, start: match.index, end: match.index + match[0].length });
@@ -547,6 +549,62 @@ export const sampleMessages: Record<Lang, Sample[]> = {
     {
       label: "Job offer",
       text: "बधाई हो! आप घर से काम करने वाली नौकरी के लिए चुने गए हैं। रोज़ ₹6,000 कमाएं। 30 मिनट के अंदर ₹900 रजिस्ट्रेशन फीस जमा करें। इस ऑफर के बारे में किसी को मत बताइए।",
+    },
+  ],
+  bn: [
+    {
+      label: "Fake KYC alert",
+      text: "প্রিয় গ্রাহক, আপনার SBI অ্যাকাউন্ট আজ বন্ধ হয়ে যাবে। অবিলম্বে http://sbi-kyc-update.example/login এ KYC আপডেট করুন এবং আমাদের অফিসারকে OTP বলুন।",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCart এ লগইনের জন্য আপনার OTP হল 482913। এটি 10 মিনিট পর্যন্ত বৈধ। এটি কারও সঙ্গে শেয়ার করবেন না।",
+    },
+    {
+      label: "Job offer",
+      text: "অভিনন্দন! বাড়ি থেকে কাজের চাকরির জন্য আপনি নির্বাচিত হয়েছেন। প্রতিদিন ₹6,000 আয় করুন। 30 মিনিটের মধ্যে ₹900 রেজিস্ট্রেশন ফি জমা দিন। এই অফারের কথা কাউকে বলবেন না।",
+    },
+  ],
+  mr: [
+    {
+      label: "Fake KYC alert",
+      text: "प्रिय ग्राहक, तुमचे SBI खाते आज बंद होईल. ताबडतोब http://sbi-kyc-update.example/login वर KYC अपडेट करा आणि आमच्या अधिकाऱ्याला OTP सांगा.",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCart मध्ये लॉगिन करण्यासाठी तुमचा OTP 482913 आहे. तो 10 मिनिटांपर्यंत वैध आहे. तो कोणाशीही शेअर करू नका.",
+    },
+    {
+      label: "Job offer",
+      text: "अभिनंदन! घरून काम करण्याच्या नोकरीसाठी तुमची निवड झाली आहे. रोज ₹6,000 कमवा. 30 मिनिटांच्या आत ₹900 रजिस्ट्रेशन फी भरा. या ऑफरबद्दल कोणालाही सांगू नका.",
+    },
+  ],
+  te: [
+    {
+      label: "Fake KYC alert",
+      text: "ప్రియమైన కస్టమర్, మీ SBI ఖాతా ఈరోజు బ్లాక్ అవుతుంది. వెంటనే http://sbi-kyc-update.example/login లో KYC అప్‌డేట్ చేసి, మా అధికారికి OTP చెప్పండి.",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCart లో లాగిన్ కోసం మీ OTP 482913. ఇది 10 నిమిషాల వరకు చెల్లుతుంది. దీన్ని ఎవరితోనూ పంచుకోకండి.",
+    },
+    {
+      label: "Job offer",
+      text: "అభినందనలు! ఇంటి నుంచి పనిచేసే ఉద్యోగానికి మీరు ఎంపికయ్యారు. రోజుకు ₹6,000 సంపాదించండి. 30 నిమిషాల్లో ₹900 రిజిస్ట్రేషన్ ఫీజు చెల్లించండి. ఈ ఆఫర్ గురించి ఎవరికీ చెప్పకండి.",
+    },
+  ],
+  ta: [
+    {
+      label: "Fake KYC alert",
+      text: "அன்புள்ள வாடிக்கையாளரே, உங்கள் SBI கணக்கு இன்று முடக்கப்படும். உடனடியாக http://sbi-kyc-update.example/login இல் KYC புதுப்பித்து, எங்கள் அதிகாரியிடம் OTP சொல்லுங்கள்.",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCart உள்நுழைவுக்கான உங்கள் OTP 482913. இது 10 நிமிடங்கள் வரை செல்லுபடியாகும். இதை யாருடனும் பகிர வேண்டாம்.",
+    },
+    {
+      label: "Job offer",
+      text: "வாழ்த்துகள்! வீட்டிலிருந்து செய்யும் வேலைக்கு நீங்கள் தேர்வு செய்யப்பட்டுள்ளீர்கள். தினமும் ₹6,000 சம்பாதியுங்கள். 30 நிமிடங்களுக்குள் ₹900 பதிவுக் கட்டணம் செலுத்துங்கள். இந்த வாய்ப்பைப் பற்றி யாரிடமும் சொல்லாதீர்கள்.",
     },
   ],
   gu: [

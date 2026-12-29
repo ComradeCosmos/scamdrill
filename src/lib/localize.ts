@@ -1,11 +1,19 @@
+import { bengali } from "@/locales/bn";
+import { marathi } from "@/locales/mr";
 import { gujarati } from "@/locales/scenarios.gu";
 import { hindi } from "@/locales/scenarios.hi";
+import { tamil } from "@/locales/ta";
+import { telugu } from "@/locales/te";
 import type { Lang, ScenarioLocale } from "@/locales/types";
 import { getScenario, scenarios, type Decision, type Scenario } from "./scenarios";
 import { translate } from "./translate";
 
 export const scenarioLocales: Record<Exclude<Lang, "en">, ScenarioLocale> = {
   hi: hindi,
+  bn: bengali,
+  mr: marathi,
+  te: telugu,
+  ta: tamil,
   gu: gujarati,
 };
 

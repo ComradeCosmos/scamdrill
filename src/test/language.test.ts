@@ -7,21 +7,32 @@ import { scannerText } from "@/locales/scanner";
 import { ui } from "@/locales/ui";
 
 const ids = (text: string) => scanMessage(text).findings.map((finding) => finding.id);
-const script = { hi: /\p{Script=Devanagari}/u, gu: /\p{Script=Gujarati}/u };
-const other = { hi: script.gu, gu: script.hi };
+const scripts = {
+  hi: /\p{Script=Devanagari}/u,
+  bn: /\p{Script=Bengali}/u,
+  mr: /\p{Script=Devanagari}/u,
+  te: /\p{Script=Telugu}/u,
+  ta: /\p{Script=Tamil}/u,
+  gu: /\p{Script=Gujarati}/u,
+};
+const translated = ["hi", "bn", "mr", "te", "ta", "gu"] as const;
+const keys = [...Object.keys(ui), ...Object.keys(scannerText)];
 const placeholders = (text: string) => [...new Set(text.match(/\{\w+\}/g))].toSorted();
 
-describe.each(["hi", "gu"] as const)("%s text", (lang) => {
-  const position = lang === "hi" ? 0 : 1;
+describe.each(translated)("%s text", (lang) => {
+  const script = scripts[lang];
+  /** True if a line contains letters from another Indian script. */
+  const mixed = (line: string) =>
+    Object.values(scripts).some(
+      (item) => item.source !== script.source && item.test(line.replaceAll("।", "")),
+    );
 
-  it.each([...Object.entries(ui), ...Object.entries(scannerText)])(
-    "translates %s",
-    (key, entry) => {
-      expect(entry[position]).toMatch(script[lang]);
-      expect(entry[position].replaceAll("।", "")).not.toMatch(other[lang]);
-      expect(placeholders(entry[position])).toEqual(placeholders(key));
-    },
-  );
+  it.each(keys)("translates %s", (key) => {
+    const text = translate(lang, key);
+    expect(text).toMatch(script);
+    expect(mixed(text), text).toBe(false);
+    expect(placeholders(text)).toEqual(placeholders(key));
+  });
 
   it.each(scenarios.map((scenario) => scenario.id))("translates every line of %s", (id) => {
     const english = scenarios.find((scenario) => scenario.id === id);
@@ -33,8 +44,8 @@ describe.each(["hi", "gu"] as const)("%s text", (lang) => {
       expect(node.messages).toHaveLength(source?.messages.length ?? 0);
       const lines = [...node.messages, node.explanation, ...node.choices.map((item) => item.text)];
       for (const line of lines) {
-        expect(line).toMatch(script[lang]);
-        expect(line.replaceAll("।", "")).not.toMatch(other[lang]);
+        expect(line).toMatch(script);
+        expect(mixed(line), line).toBe(false);
         expect(line).not.toMatch(/https?:|www\.|\d{6,}/);
       }
       // Choice ids and points must match, so saved scores mean the same in every language.
@@ -56,7 +67,7 @@ describe.each(["hi", "gu"] as const)("%s text", (lang) => {
       local.difficulty,
       local.duration,
     ])
-      expect(line).toMatch(script[lang]);
+      expect(line).toMatch(script);
   });
 
   it("gives the sample messages the right verdicts", () => {
@@ -100,7 +111,7 @@ describe("scanner findings", () => {
   });
 });
 
-describe("Hindi and Gujarati scams", () => {
+describe("scams in Indian languages", () => {
   it.each([
     ["आप डिजिटल अरेस्ट में हैं।", "digital-arrest"],
     ["તમે ડિજિટલ અરેસ્ટમાં છો.", "digital-arrest"],
@@ -124,6 +135,49 @@ describe("Hindi and Gujarati scams", () => {
     ["આ એપ ડાઉનલોડ કરો.", "install-app"],
     ["30 मिनट के अंदर जवाब दें।", "deadline"],
     ["30 મિનિટની અંદર જવાબ આપો.", "deadline"],
+    ["আপনি ডিজিটাল অ্যারেস্টে আছেন।", "digital-arrest"],
+    ["तुम्ही डिजिटल अटकेत आहात. ही डिजिटल अटक आहे.", "digital-arrest"],
+    ["మీరు డిజిటల్ అరెస్ట్‌లో ఉన్నారు.", "digital-arrest"],
+    ["நீங்கள் டிஜிட்டல் அரெஸ்டில் இருக்கிறீர்கள்.", "digital-arrest"],
+    ["রিফান্ড পেতে আপনার UPI পিন দিন।", "pay-to-receive"],
+    ["पैसे मिळवण्यासाठी QR स्कॅन करा.", "pay-to-receive"],
+    ["డబ్బు పొందడానికి QR స్కాన్ చేయండి.", "pay-to-receive"],
+    ["பணம் பெற QR ஸ்கேன் செய்யுங்கள்.", "pay-to-receive"],
+    ["দয়া করে আপনার ওটিপি বলুন।", "secret-request"],
+    ["আপনার ওটিপি দিন।", "secret-request"],
+    ["कृपया तुमचा ओटीपी पाठवा.", "secret-request"],
+    ["దయచేసి మీ ఓటీపీ చెప్పండి.", "secret-request"],
+    ["మీ పాస్‌వర్డ్ పంపండి.", "secret-request"],
+    ["உங்கள் ஓடிபி எண்ணைச் சொல்லுங்கள்.", "secret-request"],
+    ["உங்கள் UPI பின் அனுப்பவும்.", "secret-request"],
+    ["আজ রাতে আপনার বিদ্যুৎ সংযোগ কেটে দেওয়া হবে।", "account-threat"],
+    ["आज रात्री तुमची वीज कापली जाईल.", "account-threat"],
+    ["ఈ రాత్రి మీ విద్యుత్ కనెక్షన్ కట్ చేస్తాం.", "account-threat"],
+    ["இன்று இரவு உங்கள் மின்சார இணைப்பு துண்டிக்கப்படும்.", "account-threat"],
+    ["₹500 প্রসেসিং ফি জমা দিন।", "fee-first"],
+    ["₹500 प्रोसेसिंग फी भरा.", "fee-first"],
+    ["₹500 ప్రాసెసింగ్ ఫీజు చెల్లించండి.", "fee-first"],
+    ["₹500 பதிவுக் கட்டணம் செலுத்துங்கள்.", "fee-first"],
+    ["টাকা নিরাপদ অ্যাকাউন্টে পাঠান।", "safe-account"],
+    ["पैसे सुरक्षित खात्यात पाठवा.", "safe-account"],
+    ["డబ్బును సురక్షిత ఖాతాకు పంపండి.", "safe-account"],
+    ["பணத்தைப் பாதுகாப்பான கணக்கிற்கு அனுப்புங்கள்.", "safe-account"],
+    ["আপনার বিরুদ্ধে আইনি ব্যবস্থা নেওয়া হবে।", "legal-threat"],
+    ["तुमच्यावर कायदेशीर कारवाई होईल.", "legal-threat"],
+    ["మీపై చట్టపరమైన చర్యలు తీసుకుంటాం.", "legal-threat"],
+    ["உங்கள் மீது சட்ட நடவடிக்கை எடுக்கப்படும்.", "legal-threat"],
+    ["এই কথা কাউকে বলবেন না।", "secrecy"],
+    ["हे कोणालाही सांगू नका.", "secrecy"],
+    ["ఈ విషయం ఎవరికీ చెప్పకండి.", "secrecy"],
+    ["இதை யாரிடமும் சொல்லாதீர்கள்.", "secrecy"],
+    ["এই অ্যাপ ডাউনলোড করুন।", "install-app"],
+    ["हे ॲप डाउनलोड करा.", "install-app"],
+    ["ఈ యాప్ డౌన్‌లోడ్ చేయండి.", "install-app"],
+    ["இந்தச் செயலியை நிறுவுங்கள்.", "install-app"],
+    ["30 মিনিটের মধ্যে উত্তর দিন।", "deadline"],
+    ["30 मिनिटांच्या आत उत्तर द्या.", "deadline"],
+    ["30 నిమిషాల్లో జవాబు ఇవ్వండి.", "deadline"],
+    ["30 நிமிடங்களுக்குள் பதிலளியுங்கள்.", "deadline"],
   ])("flags %s", (text, id) => expect(ids(text)).toContain(id));
 
   it.each([
@@ -137,6 +191,22 @@ describe("Hindi and Gujarati scams", () => {
     "आपका ऑर्डर कल पहुँच जाएगा।",
     "તમારો ઓર્ડર કાલે પહોંચી જશે.",
     "हमारे इलाके का पिन कोड 380001 है, पार्सल यहीं भेजें।",
+    "আপনার ওটিপি 482913। এটি কাউকে বলবেন না।",
+    "আপনার নম্বরে OTP পাঠানো হয়েছে।",
+    "মা, আজ সন্ধ্যায় তাড়াতাড়ি বাড়ি এসো।",
+    "আমাদের পিন কোড 700001, পার্সেল এখানে পাঠান।",
+    "तुमचा OTP कोणालाही सांगू नका.",
+    "तुमच्या नंबरवर OTP पाठवला आहे.",
+    "आई, आज संध्याकाळी लवकर घरी ये.",
+    "आमचा पिन कोड 411001 आहे, पार्सल इथे पाठवा.",
+    "మీ OTP ఎవరికీ చెప్పకండి.",
+    "మీ నంబర్‌కు OTP పంపించాం.",
+    "అమ్మా, ఈరోజు సాయంత్రం త్వరగా ఇంటికి రా.",
+    "మా పిన్ కోడ్ 500001, పార్సెల్ ఇక్కడికి పంపండి.",
+    "உங்கள் OTPஐ யாரிடமும் சொல்லாதீர்கள்.",
+    "உங்கள் எண்ணுக்கு OTP அனுப்பப்பட்டுள்ளது.",
+    "அம்மா, இன்று மாலை சீக்கிரம் வீட்டுக்கு வா.",
+    "சாப்பிட்ட பின் எனக்குச் செய்தி அனுப்புங்கள்.",
   ])("does not flag %s", (text) => expect(ids(text)).toEqual([]));
 
   it("reads both ways of encoding a dotted letter", () => {

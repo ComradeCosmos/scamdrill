@@ -13,7 +13,7 @@ const files: Record<string, string> = {
     ]),
   ),
   ...Object.fromEntries(
-    ["eng", "hin", "guj"].map((lang) => [
+    ["eng", "hin", "ben", "mar", "tel", "tam", "guj"].map((lang) => [
       `${lang}.traineddata.gz`,
       `@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`,
     ]),

@@ -6,8 +6,8 @@ export function joinLines(text: string): string {
   return (
     text
       .normalize("NFC")
-      // The reader often sees the Hindi full stop as a vertical bar.
-      .replaceAll(/(?<=\p{Script=Devanagari}\s?)[|](?=\s|$)/gu, "।")
+      // The reader often sees the Hindi or Bengali full stop as a vertical bar.
+      .replaceAll(/(?<=[\p{Script=Devanagari}\p{Script=Bengali}]\s?)[|](?=\s|$)/gu, "।")
       .split(/\n\s*\n/)
       .map((block) =>
         block
@@ -71,7 +71,7 @@ export async function readScreenshot(
   const { createWorker } = await import("tesseract.js");
   signal.throwIfAborted();
   const path = new URL(`${import.meta.env.BASE_URL}ocr`, window.location.origin).href;
-  const worker = await createWorker(["eng", "hin", "guj"], 1, {
+  const worker = await createWorker(["eng", "hin", "ben", "mar", "tel", "tam", "guj"], 1, {
     workerPath: `${path}/worker.min.js`,
     corePath: path,
     langPath: path,

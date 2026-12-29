@@ -1,8 +1,21 @@
 import type { Tactic } from "@/lib/scenarios";
+import type { scannerText } from "./scanner";
+import type { UiKey } from "./ui";
 
-export const languages = ["en", "hi", "gu"] as const;
+export const languages = ["en", "hi", "bn", "mr", "te", "ta", "gu"] as const;
 export type Lang = (typeof languages)[number];
-export const languageNames: Record<Lang, string> = { en: "English", hi: "हिन्दी", gu: "ગુજરાતી" };
+export const languageNames: Record<Lang, string> = {
+  en: "English",
+  hi: "हिन्दी",
+  bn: "বাংলা",
+  mr: "मराठी",
+  te: "తెలుగు",
+  ta: "தமிழ்",
+  gu: "ગુજરાતી",
+};
+
+/** Interface and scanner text, keyed by the English wording. */
+export type TextLocale = Record<UiKey | keyof typeof scannerText, string>;
 
 /** Translated text for one decision, in the same order as the English stages. */
 export interface StageText {

@@ -9,13 +9,20 @@ import type { UiKey } from "@/locales/ui";
 
 export const Route = createFileRoute("/")({
   head: () =>
-    pageHead("Choose your language", "Practise resisting scams in English, Hindi or Gujarati."),
+    pageHead(
+      "Choose your language",
+      "Practise resisting scams in seven Indian languages, including English.",
+    ),
   component: Welcome,
 });
 
 const panels: { lang: Lang; letter: string }[] = [
   { lang: "en", letter: "A" },
   { lang: "hi", letter: "अ" },
+  { lang: "bn", letter: "অ" },
+  { lang: "mr", letter: "म" },
+  { lang: "te", letter: "అ" },
+  { lang: "ta", letter: "அ" },
   { lang: "gu", letter: "અ" },
 ];
 
@@ -48,7 +55,7 @@ function Welcome() {
               <span className="gate-text">
                 <strong>{languageNames[lang]}</strong>
                 <span>
-                  {say("Spot the scam.")} {say("Hold the line.")}
+                  {say("Spot the scam.")} <span>{say("Hold the line.")}</span>
                 </span>
               </span>
               <span className="gate-go">

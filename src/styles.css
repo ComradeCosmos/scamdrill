@@ -18,11 +18,14 @@
   --color-input: var(--border);
   --color-destructive: var(--fear);
   --font-sans:
-    "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+    "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu",
+    "Noto Sans Tamil", "Noto Sans Gujarati", system-ui, sans-serif;
   --font-display:
-    "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+    "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu",
+    "Noto Sans Tamil", "Noto Sans Gujarati", system-ui, sans-serif;
   --font-mono:
-    "IBM Plex Mono", "IBM Plex Sans Devanagari", "Noto Sans Gujarati", ui-monospace, monospace;
+    "IBM Plex Mono", "IBM Plex Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu",
+    "Noto Sans Tamil", "Noto Sans Gujarati", ui-monospace, monospace;
 }
 :root {
   color-scheme: dark;
@@ -1427,7 +1430,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  padding: clamp(24px, 3.5vw, 48px);
+  padding: clamp(20px, 2vw, 36px) clamp(14px, 1.4vw, 28px);
   overflow: hidden;
   transition:
     flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1439,7 +1442,7 @@ main {
 .gate-letter {
   align-self: start;
   padding: 0.05em 0.08em 0.05em 0;
-  font-size: clamp(150px, 21vw, 340px);
+  font-size: clamp(88px, 9.5vw, 190px);
   font-weight: 700;
   line-height: 1.25;
   color: transparent;
@@ -1457,10 +1460,22 @@ main {
   animation: gate-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 .gate-panel:nth-child(2) .gate-letter {
-  animation-delay: 0.08s;
+  animation-delay: 0.05s;
 }
 .gate-panel:nth-child(3) .gate-letter {
-  animation-delay: 0.16s;
+  animation-delay: 0.1s;
+}
+.gate-panel:nth-child(4) .gate-letter {
+  animation-delay: 0.15s;
+}
+.gate-panel:nth-child(5) .gate-letter {
+  animation-delay: 0.2s;
+}
+.gate-panel:nth-child(6) .gate-letter {
+  animation-delay: 0.25s;
+}
+.gate-panel:nth-child(7) .gate-letter {
+  animation-delay: 0.3s;
 }
 @keyframes gate-rise {
   from {
@@ -1468,9 +1483,13 @@ main {
     transform: translateY(32px);
   }
 }
+/* Room for the longest tagline, so every language name sits on one line. */
+.gate-text {
+  min-height: 165px;
+}
 .gate-text strong {
   display: block;
-  font-size: clamp(32px, 3.6vw, 54px);
+  font-size: clamp(22px, 2.1vw, 38px);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1478,7 +1497,7 @@ main {
   display: block;
   margin-top: 6px;
   color: var(--muted-foreground);
-  font-size: 16px;
+  font-size: 14px;
 }
 .gate-go {
   display: flex;
@@ -1527,9 +1546,10 @@ main {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (max-width: 700px) {
+/* Seven columns need width. Below that, each language is a row. */
+@media (max-width: 1000px) {
   .gate-top {
-    padding-block: 16px;
+    padding-block: 14px;
   }
   .gate-top h1 {
     font-size: 14px;
@@ -1538,11 +1558,12 @@ main {
     flex-direction: column;
   }
   .gate-panel {
+    flex: 1 0 auto;
     display: grid;
-    grid-template-columns: 112px 1fr auto;
+    grid-template-columns: 72px 1fr auto;
     align-items: center;
-    gap: 16px;
-    padding: 12px 20px;
+    gap: 14px;
+    padding: 4px 20px;
   }
   .gate-panel + .gate-panel {
     border-left: 0;
@@ -1550,42 +1571,73 @@ main {
   }
   .gate-letter {
     align-self: center;
-    font-size: 108px;
+    font-size: 56px;
+  }
+  .gate-text {
+    min-height: 0;
   }
   .gate-text strong {
-    font-size: 30px;
+    font-size: 22px;
   }
   .gate-text > span {
-    margin-top: 2px;
-    font-size: 14px;
+    margin-top: 0;
+    font-size: 13px;
+  }
+  .gate-text > span > span {
+    display: none;
   }
   .gate-go {
     padding: 0;
     border: 0;
     font-size: 0;
   }
-}
-@media (max-width: 360px) {
-  .gate-panel {
-    grid-template-columns: 84px 1fr auto;
-    padding-block: 6px;
-  }
-  .gate-letter {
-    font-size: 80px;
+  .gate-foot {
+    padding-block: 12px;
   }
 }
 /* Letter spacing breaks joined letters, and vowel signs need taller lines. */
-html:is([lang="hi"], [lang="gu"]) body * {
+html:not([lang="en"]) body * {
   letter-spacing: 0;
 }
-html:is([lang="hi"], [lang="gu"]) :is(.eyebrow, .art-top, .art-caption span) {
+html:not([lang="en"]) :is(.eyebrow, .art-top, .art-caption span) {
   font-family: var(--font-sans);
 }
-html:is([lang="hi"], [lang="gu"]) :is(h1, h2, h3) {
+html:not([lang="en"]) :is(h1, h2, h3) {
   line-height: 1.3;
 }
-html:is([lang="hi"], [lang="gu"]) .hero h1 {
+html:not([lang="en"]) .hero h1 {
   font-size: clamp(40px, 6vw, 68px);
+}
+/* Tamil words are long, so they need smaller headings and may break as a last resort. */
+.gate-panel[lang="ta"] .gate-letter {
+  font-size: clamp(72px, 7.6vw, 152px);
+  /* Same box height as the other letters, so the names below line up. */
+  line-height: 1.5875;
+}
+html[lang="ta"] :is(h1, h2, h3, strong) {
+  overflow-wrap: anywhere;
+}
+html[lang="ta"] .btn {
+  height: auto;
+  white-space: normal;
+}
+@media (max-width: 1000px) {
+  .gate-panel[lang="ta"] .gate-letter {
+    font-size: 48px;
+  }
+}
+@media (max-width: 600px) {
+  html[lang="ta"] main h1:not(.gate-top h1),
+  html[lang="ta"] .hero h1 {
+    font-size: clamp(26px, 8.4vw, 36px);
+  }
+  html[lang="ta"] main h2 {
+    font-size: 22px;
+  }
+  .gate-foot a {
+    flex-shrink: 1;
+    text-align: right;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

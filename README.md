@@ -26,12 +26,12 @@ npm run build
 - `src/lib/scanner.ts`: on-device message and link checks (pure functions)
 - `src/lib/screenshot.ts`: reads text from a screenshot in the browser, using Tesseract.js
 - `ocr-assets.ts`: hosts the Tesseract files with the app, so nothing loads from another site
-- `src/lib/indic-rules.ts`: Hindi and Gujarati wording for the message checks
-- `src/locales/`: Hindi and Gujarati text for the screens, drills and scanner results
+- `src/lib/language-rules.ts`, `src/lib/indic-rules.ts`: Indian-language wording for the message checks
+- `src/locales/`: translated text for the screens, drills and scanner results
 - `src/routes/`: one file per screen, starting with the language front page (`index.tsx`)
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.
 
 ## Languages
 
-The whole app works in English, Hindi and Gujarati. The message checker reads all three, whichever language the app is set to. The translations have not yet been reviewed by a native speaker.
+The whole app works in English, Hindi, Bengali, Marathi, Telugu, Tamil and Gujarati. The message checker reads all seven, in pasted text and screenshots, whichever language the app is set to. The translations have not yet been reviewed by a native speaker.
