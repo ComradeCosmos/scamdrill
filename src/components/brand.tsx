@@ -12,8 +12,8 @@ export function ColourRule({ className = "" }: { className?: string }) {
 }
 const crest =
   "M32 2C24.5 7.5 15 10.5 4 11V34C4 51.5 15 63.5 32 70C49 63.5 60 51.5 60 34V11C49 10.5 39.5 7.5 32 2Z";
-/** The lower bands are deeper because the shield narrows towards its point. */
-const bandEdges = [2, 18, 26, 34, 42, 51, 70];
+/** Each band covers a sixth of the crest, so the end bands are taller where it narrows. */
+const bandEdges = [2, 16.8, 25.4, 34.1, 43, 52.6, 70];
 
 export function Shield({ className, check = false }: { className?: string; check?: boolean }) {
   const id = useId();
@@ -36,16 +36,6 @@ export function Shield({ className, check = false }: { className?: string; check
             />
           );
         })}
-        {/* A shaded half gives the crest a folded edge. */}
-        <rect
-          className="shield-fold"
-          x="32"
-          y="0"
-          width="32"
-          height="72"
-          fill="#000"
-          opacity="0.2"
-        />
         {check && <rect className="shield-scan" x="0" y="0" width="64" height="2.5" />}
       </g>
       {check && (

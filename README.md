@@ -42,6 +42,15 @@ The checker uses fixed rules. It can miss new scams, so it never calls a message
 
 To add a rule today, add it to `src/lib/scanner.ts`, its Indian-language wording to `language-rules.ts` and `indic-rules.ts`, its translated warning to `src/locales/`, and test messages to `src/test/`.
 
+## Future plans: where AI could help
+
+None of this is built yet. Today the app uses no AI while it runs.
+
+- **New checker rules:** AI suggests rules from scams people choose to report, and a person approves each one.
+- **New drills and translations:** AI writes first drafts, and people review them before they are published.
+- **More realistic practice:** AI powers voice-call drills, or a scammer that replies to whatever you type.
+- **Optional second opinion:** AI looks at messages the fixed rules can't judge. This could add running costs, and messages might leave the device, so it would be off by default and ask first.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org).

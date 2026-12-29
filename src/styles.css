@@ -183,8 +183,8 @@ h3 {
   white-space: nowrap;
 }
 .logo svg {
-  width: 28px;
-  height: 31px;
+  width: 24px;
+  height: 27px;
 }
 .logo-dot {
   font-family: var(--font-sans);
@@ -376,7 +376,7 @@ main {
   flex: 1;
   min-height: 0;
   width: 76%;
-  transform: scale(0.65);
+  transform: scale(0.55);
   overflow: visible;
 }
 
@@ -403,29 +403,21 @@ main {
 .hero-shield .shield-band:nth-child(1) {
   animation-delay: 0.7s;
 }
-.hero-shield .shield-fold {
-  animation: fold-in 0.3s ease-out 1.1s backwards;
-}
 .shield-scan {
   fill: var(--foreground);
   opacity: 0;
-  animation: scan-down 0.75s ease-in-out 1.25s;
+  animation: scan-down 0.75s ease-in-out 1.15s;
 }
 .shield-tick {
   stroke-dasharray: 1;
-  animation: tick-draw 0.4s ease-out 1.95s both;
+  animation: tick-draw 0.4s ease-out 1.85s both;
 }
-.hero-art:not(.seen) :is(.shield-band, .shield-fold, .shield-scan, .shield-tick) {
+.hero-art:not(.seen) :is(.shield-band, .shield-scan, .shield-tick) {
   animation-play-state: paused;
 }
 @keyframes band-lock {
   from {
     transform: translateX(var(--from));
-  }
-}
-@keyframes fold-in {
-  from {
-    opacity: 0;
   }
 }
 @keyframes scan-down {
@@ -1270,8 +1262,8 @@ main {
     font-size: 25px;
   }
   .logo svg {
-    width: 25px;
-    height: 28px;
+    width: 22px;
+    height: 25px;
   }
   .site-nav {
     order: 3;
