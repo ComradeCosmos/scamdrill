@@ -1,3 +1,5 @@
+import type { Lang } from "@/locales/types";
+import { indicAsk, indicOtp, indicPatterns, indicRefusal, indicSecret } from "./indic-rules";
 import type { Tactic } from "./scenarios";
 
 /**
@@ -12,6 +14,8 @@ export interface Finding {
   title: string;
   why: string;
   weight: 1 | 2 | 4;
+  /** Values for the {placeholders} in the title and explanation. */
+  params?: Record<string, string>;
   /** Position of the matched text in the message, when there is one. */
   start?: number;
   end?: number;
@@ -180,8 +184,13 @@ function inspectLink(raw: string, start: number): LinkReport | null {
   const domain = registeredDomain(host);
   const end = start + raw.length;
   const findings: Finding[] = [];
-  const add = (id: string, weight: Finding["weight"], title: string, why: string) =>
-    findings.push({ id, category: "technical", weight, title, why, start, end });
+  const add = (
+    id: string,
+    weight: Finding["weight"],
+    title: string,
+    why: string,
+    params: Record<string, string> = {},
+  ) => findings.push({ id, category: "technical", weight, title, why, params, start, end });
 
   const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.startsWith("[");
   const restricted = restrictedSuffixes.some((suffix) => host.endsWith(`.${suffix}`));
@@ -198,7 +207,8 @@ function inspectLink(raw: string, start: number): LinkReport | null {
       "at-link",
       4,
       "Link hides its real destination",
-      `Everything before the @ is decoration. This link really opens ${host}.`,
+      "Everything before the @ is decoration. This link really opens {host}.",
+      { host },
     );
   if (host.split(".").some((label) => label.startsWith("xn--")))
     add(
@@ -213,8 +223,11 @@ function inspectLink(raw: string, start: number): LinkReport | null {
       add(
         "lookalike",
         4,
-        `Link imitates ${match.brand.name}`,
-        `${match.exact ? "It uses the name" : "It uses a misspelling of the name"}, but ${domain} is not on our list of ${match.brand.name} websites. Open the official app or type the address yourself.`,
+        "Link imitates {brand}",
+        match.exact
+          ? "It uses the name, but {domain} is not on our list of {brand} websites. Open the official app or type the address yourself."
+          : "It uses a misspelling of the name, but {domain} is not on our list of {brand} websites. Open the official app or type the address yourself.",
+        { domain, brand: match.brand.name },
       );
   }
   if (shorteners.has(domain))
@@ -223,8 +236,9 @@ function inspectLink(raw: string, start: number): LinkReport | null {
     add(
       "risky-ending",
       2,
-      `Unusual web ending (.${domain.split(".").at(-1)})`,
+      "Unusual web ending ({ending})",
       "Cheap endings like this are often used for short-lived scam sites.",
+      { ending: `.${domain.split(".").at(-1)}` },
     );
   if (/\.apk(?:$|[?#])/i.test(url.pathname + url.search))
     add(
@@ -393,10 +407,18 @@ const askVerb =
 const refusal =
   /\b(?:do\s*n(?:o|’|')t|never|not\s+to|nobody|no\s+one|will\s+not|won(?:’|')t|mat)\b/i;
 
+const sentencePattern = /[^.!?।\n]+/g;
+const mentionsSecret = (text: string) => secretWord.test(text) || indicSecret.test(text);
+const isSecretRequest = (sentence: string) =>
+  mentionsSecret(sentence) &&
+  (askVerb.test(sentence) || indicAsk.test(sentence)) &&
+  !refusal.test(sentence) &&
+  !indicRefusal.test(sentence);
+
 /** Finds a sentence that asks for a secret, skipping genuine "do not share your OTP" advice. */
 function secretRequest(text: string): Finding | null {
-  for (const sentence of text.matchAll(/[^.!?\n]+/g)) {
-    if (secretWord.test(sentence[0]) && askVerb.test(sentence[0]) && !refusal.test(sentence[0])) {
+  for (const sentence of text.matchAll(sentencePattern)) {
+    if (isSecretRequest(sentence[0])) {
       const lead = sentence[0].length - sentence[0].trimStart().length;
       return {
         id: "secret-request",
@@ -414,7 +436,11 @@ function secretRequest(text: string): Finding | null {
 
 /** Positions of code numbers that sit near an OTP word, so the page can hide them. */
 export function otpCodes(text: string): { start: number; end: number }[] {
-  if (!/\b(?:otp|one[- ]time|verification\s+code|passcode|login\s+code)\b/i.test(text)) return [];
+  if (
+    !/\b(?:otp|one[- ]time|verification\s+code|passcode|login\s+code)\b/i.test(text) &&
+    !indicOtp.test(text)
+  )
+    return [];
   return [
     ...text.matchAll(
       /(?<![\d₹.,-])(?<!(?:rs\.?|inr)\s?)(?:\d{4,8}|\d{3}[ -]\d{3})(?![\d]|[,.]\d)/gi,
@@ -422,14 +448,18 @@ export function otpCodes(text: string): { start: number; end: number }[] {
   ].map((match) => ({ start: match.index, end: match.index + match[0].length }));
 }
 
-function sentenceAt(text: string, index: number): string {
-  for (const sentence of text.matchAll(/[^.!?\n]+/g)) {
-    if (index < sentence.index + sentence[0].length) return sentence[0];
+/** The sentence at a position plus the one before it, for reading a match in context. */
+function contextAt(text: string, index: number): string {
+  let previous = "";
+  for (const sentence of text.matchAll(sentencePattern)) {
+    if (index < sentence.index + sentence[0].length) return `${previous} ${sentence[0]}`;
+    previous = sentence[0];
   }
-  return "";
+  return previous;
 }
 
-export function scanMessage(text: string): ScanResult {
+export function scanMessage(message: string): ScanResult {
+  const text = message.normalize("NFC");
   const links: LinkReport[] = [];
   for (const match of text.matchAll(urlPattern)) {
     // An email address is not a link.
@@ -442,9 +472,9 @@ export function scanMessage(text: string): ScanResult {
   if (secret) findings.push(secret);
   for (const link of links) findings.push(...link.findings);
   for (const { pattern, ...rule } of rules) {
-    const match = pattern.exec(text);
+    const match = pattern.exec(text) ?? indicPatterns[rule.id]?.exec(text);
     // "Never tell anyone your OTP" is genuine safety advice, not a demand for secrecy.
-    if (match && rule.id === "secrecy" && secretWord.test(sentenceAt(text, match.index))) continue;
+    if (match && rule.id === "secrecy" && mentionsSecret(contextAt(text, match.index))) continue;
     if (match) findings.push({ ...rule, start: match.index, end: match.index + match[0].length });
   }
   findings.sort((a, b) => b.weight - a.weight);
@@ -462,7 +492,8 @@ export interface Segment {
   category: Category | null;
 }
 /** Splits a message into plain and highlighted parts, hiding OTP codes. */
-export function highlight(text: string, result: ScanResult): Segment[] {
+export function highlight(message: string, result: ScanResult): Segment[] {
+  const text = message.normalize("NFC");
   let safe = text;
   for (const code of otpCodes(text))
     safe = safe.slice(0, code.start) + "•".repeat(code.end - code.start) + safe.slice(code.end);
@@ -485,17 +516,51 @@ export function highlight(text: string, result: ScanResult): Segment[] {
   return segments;
 }
 
-export const sampleMessages = [
-  {
-    label: "Fake KYC alert",
-    text: "Dear customer, your SBI account will be blocked today. Update KYC immediately at http://sbi-kyc-update.example/login and share the OTP with our officer.",
-  },
-  {
-    label: "Genuine-style OTP",
-    text: "482913 is your OTP to log in to CloudCart. It is valid for 10 minutes. Do not share it with anyone.",
-  },
-  {
-    label: "Job offer",
-    text: "Congratulations! You have been selected for a work from home job paying ₹6,000 per day. Pay a refundable registration fee of ₹900 within 30 minutes to confirm. Keep this offer private.",
-  },
-];
+interface Sample {
+  label: "Fake KYC alert" | "Genuine-style OTP" | "Job offer";
+  text: string;
+}
+export const sampleMessages: Record<Lang, Sample[]> = {
+  en: [
+    {
+      label: "Fake KYC alert",
+      text: "Dear customer, your SBI account will be blocked today. Update KYC immediately at http://sbi-kyc-update.example/login and share the OTP with our officer.",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "482913 is your OTP to log in to CloudCart. It is valid for 10 minutes. Do not share it with anyone.",
+    },
+    {
+      label: "Job offer",
+      text: "Congratulations! You have been selected for a work from home job paying ₹6,000 per day. Pay a refundable registration fee of ₹900 within 30 minutes to confirm. Keep this offer private.",
+    },
+  ],
+  hi: [
+    {
+      label: "Fake KYC alert",
+      text: "प्रिय ग्राहक, आपका SBI खाता आज बंद हो जाएगा। तुरंत http://sbi-kyc-update.example/login पर KYC अपडेट करें और हमारे अधिकारी को OTP बताएं।",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCart में लॉगिन के लिए आपका OTP 482913 है। यह 10 मिनट तक मान्य है। इसे किसी के साथ साझा न करें।",
+    },
+    {
+      label: "Job offer",
+      text: "बधाई हो! आप घर से काम करने वाली नौकरी के लिए चुने गए हैं। रोज़ ₹6,000 कमाएं। 30 मिनट के अंदर ₹900 रजिस्ट्रेशन फीस जमा करें। इस ऑफर के बारे में किसी को मत बताइए।",
+    },
+  ],
+  gu: [
+    {
+      label: "Fake KYC alert",
+      text: "પ્રિય ગ્રાહક, તમારું SBI ખાતું આજે બંધ થઈ જશે. તરત http://sbi-kyc-update.example/login પર KYC અપડેટ કરો અને અમારા અધિકારીને OTP જણાવો.",
+    },
+    {
+      label: "Genuine-style OTP",
+      text: "CloudCartમાં લોગિન માટે તમારો OTP 482913 છે. તે 10 મિનિટ સુધી માન્ય છે. તેને કોઈની સાથે શેર કરશો નહીં.",
+    },
+    {
+      label: "Job offer",
+      text: "અભિનંદન! ઘરેથી કામ કરવાની નોકરી માટે તમારી પસંદગી થઈ છે. રોજ ₹6,000 કમાઓ. 30 મિનિટની અંદર ₹900 રજિસ્ટ્રેશન ફી ભરો. આ ઓફર વિશે કોઈને કહેશો નહીં.",
+    },
+  ],
+};

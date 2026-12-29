@@ -2,9 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useApp } from "@/components/app-state";
 import { ReplayCard } from "@/components/replay";
-import { bands, getScenario } from "@/lib/scenarios";
+import { bands } from "@/lib/scenarios";
 import { endingFor, scoreRun } from "@/lib/scoring";
 import { pageHead } from "@/lib/meta";
+import { useI18n, usePageTitle } from "@/components/i18n";
 import { TacticLabel } from "@/components/brand";
 export const Route = createFileRoute("/debrief")({
   validateSearch: (search: Record<string, unknown>): { run?: string } =>
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/debrief")({
   component: Debrief,
 });
 function Debrief() {
+  usePageTitle("Your debrief");
+  const { t, lang, getScenario } = useI18n();
   const { run: runId } = Route.useSearch();
   const { history, ready, start, storageError } = useApp();
   const run = runId ? history.find((item) => item.id === runId) : history[0];
@@ -24,21 +27,25 @@ function Debrief() {
   if (!ready)
     return (
       <div className="page-heading">
-        <p role="status">Loading your debrief…</p>
+        <p role="status">{t("Loading your debrief…")}</p>
       </div>
     );
   if (!run || !scenario)
     return (
       <div className="empty-state">
         <ShieldCheck size={38} />
-        <h2>No debrief yet.</h2>
+        <h2>{t("No debrief yet.")}</h2>
         <p>
           {runId
-            ? "That drill isn’t saved on this device. Complete a new drill to see your decisions and safer replies."
-            : "Finish a drill to see your score, the tactics at play, and what you can do differently."}
+            ? t(
+                "That drill isn’t saved on this device. Complete a new drill to see your decisions and safer replies.",
+              )
+            : t(
+                "Finish a drill to see your score, the tactics at play, and what you can do differently.",
+              )}
         </p>
         <Link className="btn" to="/">
-          Choose a drill <ArrowRight size={16} />
+          {t("Choose a drill")} <ArrowRight size={16} />
         </Link>
       </div>
     );
@@ -47,11 +54,11 @@ function Debrief() {
   return (
     <div className="page-content">
       <div className="page-heading">
-        <div className="eyebrow muted">POST-INCIDENT REVIEW</div>
-        <h1>Debrief</h1>
+        <div className="eyebrow muted">{t("POST-INCIDENT REVIEW")}</div>
+        <h1>{t("Debrief")}</h1>
         <p>
-          {scenario.shortTitle} · 5 decisions ·{" "}
-          {new Date(run.completedAt ?? run.startedAt).toLocaleDateString("en-IN", {
+          {scenario.shortTitle} · {t("5 decisions")} ·{" "}
+          {new Date(run.completedAt ?? run.startedAt).toLocaleDateString(`${lang}-IN`, {
             day: "numeric",
             month: "short",
             year: "numeric",
@@ -67,27 +74,28 @@ function Debrief() {
           >
             {score}
           </span>
-          <span className="score-total">out of 100</span>
+          <span className="score-total">{t("out of 100")}</span>
         </div>
         <div>
-          <div className="eyebrow muted">RESISTANCE SCORE</div>
+          <div className="eyebrow muted">{t("RESISTANCE SCORE")}</div>
           <h2>
             {ending === "safe"
-              ? "You held the line."
+              ? t("You held the line.")
               : ending === "mixed"
-                ? "Partly resisted."
-                : "You were manipulated."}
+                ? t("Partly resisted.")
+                : t("You were manipulated.")}
           </h2>
           <p>{scenario.endings[ending]}</p>
         </div>
       </div>
       <p className="muted text-sm">
-        A practice score, not a judgment. Each reply earns 0, 10, or 20 points. No real contact or
-        payment occurred.
+        {t(
+          "A practice score, not a judgment. Each reply earns 0, 10, or 20 points. No real contact or payment occurred.",
+        )}
       </p>
       {storageError && (
         <div className="notice" role="status">
-          This debrief may not survive a reload because your browser isn’t saving progress.
+          {t("This debrief may not survive a reload because your browser isn’t saving progress.")}
         </div>
       )}
       <div className="page-actions">
@@ -97,24 +105,25 @@ function Debrief() {
           search={{ scenario: scenario.id }}
           onClick={() => start(scenario.id)}
         >
-          Try this drill again <ArrowRight size={16} />
+          {t("Try this drill again")} <ArrowRight size={16} />
         </Link>
         <Link className="btn btn-secondary" to="/progress">
-          Your progress
+          {t("Your progress")}
         </Link>
         <Link className="btn btn-secondary" to="/">
-          Other drills
+          {t("Other drills")}
         </Link>
       </div>
       <div className="section-head">
         <div>
-          <div className="eyebrow muted">ATTACK ANALYSIS</div>
-          <h2>The conversation, decoded</h2>
+          <div className="eyebrow muted">{t("ATTACK ANALYSIS")}</div>
+          <h2>{t("The conversation, decoded")}</h2>
         </div>
       </div>
       <p className="muted text-sm">
-        Underlined phrases reveal manipulation tactics. Review your reply beside a safer
-        alternative.
+        {t(
+          "Underlined phrases reveal manipulation tactics. Review your reply beside a safer alternative.",
+        )}
       </p>
       <div className="legend">
         {bands.map((band) => (
@@ -131,9 +140,9 @@ function Debrief() {
         })}
       </div>
       <div className="notice">
-        Does this conversation feel familiar?{" "}
+        {t("Does this conversation feel familiar?")}{" "}
         <Link className="text-button" to="/help">
-          Get calm, practical help →
+          {t("Get calm, practical help →")}
         </Link>
       </div>
     </div>

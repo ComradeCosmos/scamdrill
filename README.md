@@ -24,6 +24,12 @@ npm run build
 - `src/lib/scenarios.ts`: all scenario content
 - `src/lib/scoring.ts`: scoring, pressure and tactic totals (pure functions)
 - `src/lib/scanner.ts`: on-device message and link checks (pure functions)
+- `src/lib/indic-rules.ts`: Hindi and Gujarati wording for the message checks
+- `src/locales/`: Hindi and Gujarati text for the screens, drills and scanner results
 - `src/routes/`: one file per screen
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.
+
+## Languages
+
+The whole app works in English, Hindi and Gujarati. The message checker reads all three, whichever language the app is set to. The translations have not yet been reviewed by a native speaker.

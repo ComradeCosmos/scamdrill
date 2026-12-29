@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, X } from "lucide-react";
-import { bands, bandLabels, getScenario } from "@/lib/scenarios";
+import { bands, bandLabels } from "@/lib/scenarios";
 import { currentNode, pressureFor } from "@/lib/scoring";
 import { pageHead } from "@/lib/meta";
+import { useI18n, usePageTitle } from "@/components/i18n";
 import { useApp } from "@/components/app-state";
 import { TacticLabel } from "@/components/brand";
 export const Route = createFileRoute("/drill")({
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/drill")({
   component: Drill,
 });
 function Drill() {
+  usePageTitle("The drill");
+  const { t, getScenario } = useI18n();
   const { scenario: scenarioId = "digital-arrest" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { active, ready, start, answer, storageError } = useApp();
@@ -101,37 +104,44 @@ function Drill() {
   if (!scenario)
     return (
       <div className="empty-state">
-        <h1>Drill not found.</h1>
-        <p>Pick one of the three practice scenarios to get started.</p>
+        <h1>{t("Drill not found.")}</h1>
+        <p>{t("Pick one of the three practice scenarios to get started.")}</p>
         <Link className="btn" to="/">
-          Choose a drill <ArrowRight size={16} />
+          {t("Choose a drill")} <ArrowRight size={16} />
         </Link>
       </div>
     );
   const pressure = run ? pressureFor(scenario, run.answers) : 1;
+  const pressureText = t(
+    pressure <= 2 ? "Room to think" : pressure <= 4 ? "Pressure building" : "High pressure — pause",
+  );
   return (
     <div className="drill-page">
       <div className="drill-toolbar">
         <span className="simulation">
           <span className="eyebrow-dot" />
-          Simulation
+          {t("Simulation")}
         </span>
         <Link className="exit-btn" to="/">
-          Exit drill <X size={15} />
+          {t("Exit drill")} <X size={15} />
         </Link>
       </div>
       <div className="drill-title">
         <h1>{scenario.shortTitle}</h1>
-        <span className="drill-count">Decision {node?.step ?? 1} / 5</span>
+        <span className="drill-count">
+          {t("Decision")} {node?.step ?? 1} / 5
+        </span>
       </div>
-      <p className="drill-intro">{scenario.intro} Choose a reply, not real information.</p>
+      <p className="drill-intro">
+        {scenario.intro} {t("Choose a reply, not real information.")}
+      </p>
       {storageError && (
         <div className="notice" role="status">
-          Your browser isn’t saving progress. You can still practise in this session.
+          {t("Your browser isn’t saving progress. You can still practise in this session.")}
         </div>
       )}
       {!ready || !run || !node ? (
-        <p role="status">Preparing your safe simulation…</p>
+        <p role="status">{t("Preparing your safe simulation…")}</p>
       ) : (
         <>
           <div className="chat-window">
@@ -139,7 +149,7 @@ function Drill() {
               <span className="avatar">
                 {scenario.sender
                   .split(" ")
-                  .filter(Boolean)
+                  .filter((word) => /^\p{L}/u.test(word))
                   .slice(0, 2)
                   .map((word) => word[0])
                   .join("")}
@@ -154,7 +164,7 @@ function Drill() {
               ref={transcript}
               role="log"
               aria-live="polite"
-              aria-label="Simulation conversation"
+              aria-label={t("Simulation conversation")}
             >
               {run.answers.map((entry, index) => {
                 const previousNode = scenario.nodes[entry.nodeId];
@@ -170,7 +180,7 @@ function Drill() {
                       </div>
                     ))}
                     <div className="chat-message user">
-                      <span className="message-who">You</span>
+                      <span className="message-who">{t("You")}</span>
                       {previousChoice?.text}
                     </div>
                   </div>
@@ -185,7 +195,7 @@ function Drill() {
               {!replying && (
                 <div className="typing" role="status">
                   {paused ? (
-                    "Messages paused."
+                    t("Messages paused.")
                   ) : (
                     <>
                       <span className="typing-dots" aria-hidden="true">
@@ -193,7 +203,7 @@ function Drill() {
                         <span />
                         <span />
                       </span>
-                      {scenario.sender} is typing…
+                      {t("{name} is typing…", { name: scenario.sender })}
                     </>
                   )}
                 </div>
@@ -201,29 +211,25 @@ function Drill() {
             </div>
             <div className="pressure-panel">
               <div className="pressure-title">
-                <span>Pressure meter · {pressure} / 6</span>
                 <span>
-                  {pressure <= 2
-                    ? "Room to think"
-                    : pressure <= 4
-                      ? "Pressure building"
-                      : "High pressure — pause"}
+                  {t("Pressure meter")} · {pressure} / 6
                 </span>
+                <span>{pressureText}</span>
               </div>
               <div
                 className="pressure-bands"
                 role="meter"
-                aria-label="Simulation pressure"
+                aria-label={t("Simulation pressure")}
                 aria-valuemin={0}
                 aria-valuemax={6}
                 aria-valuenow={pressure}
-                aria-valuetext={`${pressure} of 6, ${pressure <= 2 ? "room to think" : "pressure building"}`}
+                aria-valuetext={`${pressure} / 6, ${pressureText}`}
               >
                 {bands.map((band, index) => (
                   <span
                     className={`pressure-band ${index < pressure ? "active" : ""} ${band}`}
                     key={band}
-                    title={bandLabels[band]}
+                    title={t(bandLabels[band])}
                   />
                 ))}
               </div>
@@ -236,11 +242,13 @@ function Drill() {
           </div>
           <div className="reply-panel" ref={choicesRegion}>
             <div className="reply-title">
-              <strong>{replying ? "What do you say?" : "Take a breath. You’re in control."}</strong>
-              <span>Use keys 1–3 or choose a reply</span>
+              <strong>
+                {replying ? t("What do you say?") : t("Take a breath. You’re in control.")}
+              </strong>
+              <span>{t("Use keys 1–3 or choose a reply")}</span>
             </div>
             {replying && (
-              <div className="reply-choices" aria-label="Reply choices">
+              <div className="reply-choices" aria-label={t("Reply choices")}>
                 {node.choices.map((choice, index) => (
                   <button
                     className="reply-choice"
@@ -262,14 +270,14 @@ function Drill() {
                 ) : (
                   <Pause size={11} className="inline mr-1" />
                 )}
-                {paused ? "Resume timed messages" : "Pause timed messages"}
+                {paused ? t("Resume timed messages") : t("Pause timed messages")}
               </button>
               {!replying && (
                 <button className="text-button" onClick={() => setShown((value) => value + 1)}>
-                  Show next message
+                  {t("Show next message")}
                 </button>
               )}
-              <span>No real money or personal details involved.</span>
+              <span>{t("No real money or personal details involved.")}</span>
             </div>
           </div>
         </>

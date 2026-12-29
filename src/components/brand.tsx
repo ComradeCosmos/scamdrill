@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import { bands, bandLabels } from "@/lib/scenarios";
 export function ColourRule({ className = "" }: { className?: string }) {
   return (
@@ -35,10 +36,11 @@ export function Logo({ large = false }: { large?: boolean }) {
   );
 }
 export function TacticLabel({ tactic }: { tactic: (typeof bands)[number] }) {
+  const { t } = useI18n();
   return (
     <span className={`tactic-label ink-${tactic}`}>
       <span className={`tactic-dot fill-${tactic}`} />
-      {bandLabels[tactic]}
+      {t(bandLabels[tactic])}
     </span>
   );
 }

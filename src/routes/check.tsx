@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ScanSearch } from "lucide-react";
 import { TacticLabel } from "@/components/brand";
 import { pageHead } from "@/lib/meta";
+import { useI18n, usePageTitle } from "@/components/i18n";
 import {
   highlight,
   sampleMessages,
@@ -33,19 +34,22 @@ const verdicts = {
     title: "No known warning signs found",
     text: "This does not mean the message is safe. New scams may not match our checks. If it asks for money, a code or urgency, verify it yourself.",
   },
-};
+} as const;
 
 function CategoryLabel({ category }: { category: Category }) {
+  const { t } = useI18n();
   if (category !== "technical") return <TacticLabel tactic={category} />;
   return (
     <span className="tactic-label ink-technical">
       <span className="tactic-dot fill-technical" />
-      Link or data risk
+      {t("Link or data risk")}
     </span>
   );
 }
 
 function Check() {
+  usePageTitle("Check a message");
+  const { t, lang } = useI18n();
   const [text, setText] = useState("");
   const [scanned, setScanned] = useState<{ text: string; result: ScanResult } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -65,50 +69,52 @@ function Check() {
   return (
     <div className="page-content">
       <div className="page-heading">
-        <div className="eyebrow muted">MESSAGE CHECK</div>
-        <h1>Check a message</h1>
+        <div className="eyebrow muted">{t("MESSAGE CHECK")}</div>
+        <h1>{t("Check a message")}</h1>
         <p>
-          Paste a suspicious SMS, email or chat. ScamDrill looks for risky links, requests for codes
-          and pressure tactics.
+          {t(
+            "Paste a suspicious SMS, email or chat. ScamDrill looks for risky links, requests for codes and pressure tactics.",
+          )}
         </p>
       </div>
       <form className="check-form" onSubmit={submit}>
-        <label htmlFor="message">Message to check</label>
+        <label htmlFor="message">{t("Message to check")}</label>
         <textarea
           id="message"
           value={text}
           maxLength={5000}
           aria-describedby="message-hint"
-          placeholder="Paste the message here"
+          placeholder={t("Paste the message here")}
           onChange={(event) => {
             setText(event.target.value);
             setScanned(null);
           }}
         />
         <p className="check-hint" id="message-hint">
-          Checked on this device. Not sent or saved. Remove real OTPs, PINs and account numbers
-          before pasting.
+          {t(
+            "Checked on this device. Not sent or saved. Remove real OTPs, PINs and account numbers before pasting.",
+          )}
         </p>
         <div className="page-actions">
           <button className="btn" type="submit" disabled={!text.trim()}>
-            <ScanSearch size={17} /> Check message
+            <ScanSearch size={17} /> {t("Check message")}
           </button>
           {text && (
             <button className="btn btn-secondary" type="button" onClick={() => run("")}>
-              Clear
+              {t("Clear")}
             </button>
           )}
         </div>
         <div className="samples">
-          <span>Try an example:</span>
-          {sampleMessages.map((sample) => (
+          <span>{t("Try an example:")}</span>
+          {sampleMessages[lang].map((sample) => (
             <button
               className="text-button"
               type="button"
               key={sample.label}
               onClick={() => run(sample.text)}
             >
-              {sample.label}
+              {t(sample.label)}
             </button>
           ))}
         </div>
@@ -127,25 +133,27 @@ function Results({
   result: ScanResult;
   heading: RefObject<HTMLHeadingElement | null>;
 }) {
+  const { t, tx } = useI18n();
   const verdict = verdicts[result.verdict];
   return (
-    <section className="check-results" aria-label="Check results">
+    <section className="check-results" aria-label={t("Check results")}>
       <div className={`verdict ${result.verdict}`}>
         <div className="eyebrow muted">
-          {result.findings.length} {result.findings.length === 1 ? "SIGN" : "SIGNS"} FOUND
+          {t("Signs found: {count}", { count: result.findings.length })}
         </div>
         <h2 ref={heading} tabIndex={-1}>
-          {verdict.title}
+          {t(verdict.title)}
         </h2>
-        <p>{verdict.text}</p>
+        <p>{t(verdict.text)}</p>
       </div>
       {result.hasOtp && (
         <div className="notice">
-          This message seems to contain a one-time code, so it is hidden below. If anyone asks you
-          to read it out, they are trying to get into your account.
+          {t(
+            "This message seems to contain a one-time code, so it is hidden below. If anyone asks you to read it out, they are trying to get into your account.",
+          )}
         </div>
       )}
-      <h3>The message</h3>
+      <h3>{t("The message")}</h3>
       <div className="scanned">
         {highlight(text, result).map((part, index) =>
           part.category ? (
@@ -159,14 +167,14 @@ function Results({
       </div>
       {result.findings.length > 0 && (
         <>
-          <h3>Why it was flagged</h3>
+          <h3>{t("Why it was flagged")}</h3>
           <ul className="finding-list">
             {result.findings.map((finding, index) => (
               <li key={`${finding.id}-${index}`}>
                 <CategoryLabel category={finding.category} />
                 <div>
-                  <strong>{finding.title}</strong>
-                  <p>{finding.why}</p>
+                  <strong>{tx(finding.title, finding.params)}</strong>
+                  <p>{tx(finding.why, finding.params)}</p>
                 </div>
               </li>
             ))}
@@ -175,17 +183,21 @@ function Results({
       )}
       {result.links.length > 0 && (
         <>
-          <h3>Where the links go</h3>
+          <h3>{t("Where the links go")}</h3>
           <ul className="finding-list">
             {result.links.map((link) => (
               <li key={link.start}>
                 <span className="link-host">{link.registeredDomain.replaceAll(".", "[.]")}</span>
                 <p>
                   {link.official
-                    ? "This matches an official domain we know. Check the rest of the message too."
+                    ? t(
+                        "This matches an official domain we know. Check the rest of the message too.",
+                      )
                     : link.findings.length > 0
-                      ? `${link.findings.length} warning ${link.findings.length === 1 ? "sign" : "signs"} on this link. Do not open it.`
-                      : "We don’t recognise this site. Look it up yourself before opening it."}
+                      ? t("Warning signs on this link: {count}. Do not open it.", {
+                          count: link.findings.length,
+                        })
+                      : t("We don’t recognise this site. Look it up yourself before opening it.")}
                 </p>
               </li>
             ))}
@@ -194,7 +206,7 @@ function Results({
       )}
       <div className="page-actions">
         <Link className="btn btn-secondary" to="/help">
-          I already paid or shared a code <ArrowRight size={16} />
+          {t("I already paid or shared a code")} <ArrowRight size={16} />
         </Link>
       </div>
     </section>

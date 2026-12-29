@@ -8,8 +8,9 @@ import {
   ShieldCheck,
   Wallet,
 } from "lucide-react";
-import { scenarios, bands } from "@/lib/scenarios";
+import { bands } from "@/lib/scenarios";
 import { pageHead } from "@/lib/meta";
+import { useI18n, usePageTitle } from "@/components/i18n";
 import { useApp } from "@/components/app-state";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -20,10 +21,11 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 function PosterShield() {
+  const { t } = useI18n();
   return (
     <div
       className="hero-art"
-      aria-label="An original six-colour striped shield. Train the human firewall."
+      aria-label={t("An original six-colour striped shield. Train the human firewall.")}
       role="img"
     >
       <svg className="poster-grid" aria-hidden="true">
@@ -35,8 +37,7 @@ function PosterShield() {
         <rect width="100%" height="100%" fill="url(#poster-grid)" />
       </svg>
       <div className="art-top">
-        <span>SCAMDRILL / THREAT TRAINING</span>
-        <span>SD-001</span>
+        <span>{t("SCAMDRILL / THREAT TRAINING")}</span>
       </div>
       <svg className="hero-shield" viewBox="0 0 340 310" aria-hidden="true">
         <defs>
@@ -72,14 +73,16 @@ function PosterShield() {
         />
       </svg>
       <div className="art-caption">
-        <strong>Train the human firewall.</strong>
-        <span>PAUSE. QUESTION. PROTECT.</span>
+        <strong>{t("Train the human firewall.")}</strong>
+        <span>{t("PAUSE. QUESTION. PROTECT.")}</span>
       </div>
       <span className="art-corner" />
     </div>
   );
 }
 function Home() {
+  usePageTitle("Practise your instincts");
+  const { t, scenarios } = useI18n();
   const { ready, start, active } = useApp();
   return (
     <div className="page-content home-page">
@@ -87,17 +90,17 @@ function Home() {
         <div>
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            THE SCAM RESISTANCE SIMULATOR
+            {t("THE SCAM RESISTANCE SIMULATOR")}
           </div>
           <h1>
-            Spot the scam.
+            {t("Spot the scam.")}
             <br />
-            <span>Hold the line.</span>
+            <span>{t("Hold the line.")}</span>
           </h1>
           <p className="hero-description">
-            A safe place to practise resisting scams.
+            {t("A safe place to practise resisting scams.")}
             <br />
-            Face the pressure here first, before it is real.
+            {t("Face the pressure here first, before it is real.")}
           </p>
           <Link
             className="btn"
@@ -106,40 +109,40 @@ function Home() {
             onClick={() => start("digital-arrest")}
             aria-disabled={!ready}
           >
-            Start a drill <ArrowRight size={17} />
+            {t("Start a drill")} <ArrowRight size={17} />
           </Link>
           <p className="hero-fine">
-            <LockKeyhole size={12} /> No sign-up. No real money. Runs on your device.
+            <LockKeyhole size={12} /> {t("No sign-up. No real money. Runs on your device.")}
           </p>
         </div>
         <PosterShield />
       </section>
       <div className="safety-strip">
         <span>
-          <ShieldCheck size={17} /> A simulation, never a real scam.
+          <ShieldCheck size={17} /> {t("A simulation, never a real scam.")}
         </span>
         <span>
-          <BadgeCheck size={17} /> No personal or bank details. Ever.
+          <BadgeCheck size={17} /> {t("No personal or bank details. Ever.")}
         </span>
         <span>
-          <LockKeyhole size={16} /> Your progress stays on this device.
+          <LockKeyhole size={16} /> {t("Your progress stays on this device.")}
         </span>
       </div>
       {active && (
         <div className="notice">
-          You have a drill in progress.{" "}
+          {t("You have a drill in progress.")}{" "}
           <Link to="/drill" search={{ scenario: active.scenarioId }} className="text-button">
-            Continue your drill →
+            {t("Continue your drill →")}
           </Link>
         </div>
       )}
       <section aria-labelledby="drills-heading">
         <div className="section-head">
           <div>
-            <div className="eyebrow muted">THREAT SCENARIOS</div>
-            <h2 id="drills-heading">Choose a drill.</h2>
+            <div className="eyebrow muted">{t("THREAT SCENARIOS")}</div>
+            <h2 id="drills-heading">{t("Choose a drill.")}</h2>
           </div>
-          <p>3 scenarios, 5 decisions each</p>
+          <p>{t("3 scenarios, 5 decisions each")}</p>
         </div>
         <div className="scenario-grid">
           {scenarios.map((scenario, index) => {
@@ -155,7 +158,9 @@ function Home() {
                   <span className={`card-icon ink-${scenario.accent}`}>
                     <Icon size={22} strokeWidth={1.6} />
                   </span>
-                  <span className="card-num">DRILL / 0{index + 1}</span>
+                  <span className="card-num">
+                    {t("Drill")} / 0{index + 1}
+                  </span>
                 </div>
                 <div className="card-meta">
                   <span className={`difficulty ink-${scenario.accent}`}>{scenario.difficulty}</span>
@@ -171,7 +176,7 @@ function Home() {
                   search={{ scenario: scenario.id }}
                   onClick={() => start(scenario.id)}
                 >
-                  Start drill <ArrowRight size={16} />
+                  {t("Start drill")} <ArrowRight size={16} />
                 </Link>
               </article>
             );
@@ -180,31 +185,36 @@ function Home() {
       </section>
       <section className="check-promo" aria-labelledby="check-heading">
         <div>
-          <div className="eyebrow muted">MESSAGE CHECK</div>
-          <h2 id="check-heading">Got a suspicious message?</h2>
+          <div className="eyebrow muted">{t("MESSAGE CHECK")}</div>
+          <h2 id="check-heading">{t("Got a suspicious message?")}</h2>
           <p>
-            Paste it to see warning signs in its links and wording. It is checked on your device.
+            {t(
+              "Paste it to see warning signs in its links and wording. It is checked on your device.",
+            )}
           </p>
         </div>
         <Link className="btn btn-secondary" to="/check">
-          Check a message <ArrowRight size={16} />
+          {t("Check a message")} <ArrowRight size={16} />
         </Link>
       </section>
       <section className="how-section" aria-labelledby="how-heading">
         <div className="eyebrow muted" id="how-heading">
-          HOW IT WORKS
+          {t("HOW IT WORKS")}
         </div>
         <div className="how-grid">
           {[
             {
-              title: "Enter the conversation",
-              text: "Realistic scam messages from fictional people.",
+              title: t("Enter the conversation"),
+              text: t("Realistic scam messages from fictional people."),
             },
             {
-              title: "Respond under pressure",
-              text: "Each reply changes what the scammer says next.",
+              title: t("Respond under pressure"),
+              text: t("Each reply changes what the scammer says next."),
             },
-            { title: "Review the attack", text: "See each manipulation tactic and a safer reply." },
+            {
+              title: t("Review the attack"),
+              text: t("See each manipulation tactic and a safer reply."),
+            },
           ].map((step, index) => (
             <div className="how-item" key={step.title}>
               <span className="step-number">{index + 1}</span>

@@ -77,7 +77,7 @@ describe("message wording", () => {
   ])("does not raise a warning for %s", (text) => expect(scanMessage(text).verdict).toBe("none"));
 
   it("gives a strong verdict to the scam samples and none to the genuine one", () => {
-    expect(sampleMessages.map((sample) => scanMessage(sample.text).verdict)).toEqual([
+    expect(sampleMessages.en.map((sample) => scanMessage(sample.text).verdict)).toEqual([
       "strong",
       "none",
       "strong",

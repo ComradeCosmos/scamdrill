@@ -2,14 +2,14 @@ export const tactics = ["greed", "urgency", "fear", "secrecy", "authority"] as c
 export type Tactic = (typeof tactics)[number];
 export type Band = "safe" | Tactic;
 export const bands: Band[] = ["safe", ...tactics];
-export const bandLabels: Record<Band, string> = {
+export const bandLabels = {
   safe: "Safe reply",
   greed: "Greed",
   urgency: "Urgency",
   fear: "Fear",
   secrecy: "Secrecy",
   authority: "Authority",
-};
+} as const satisfies Record<Band, string>;
 export interface Choice {
   id: string;
   text: string;
