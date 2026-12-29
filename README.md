@@ -1,37 +1,64 @@
 # ScamDrill
 
-A safe simulator for practising how to resist scams. You face a realistic, fictional scam chat, choose your replies under pressure, then see which manipulation tactics were used and what a safer reply looks like.
+**Spot the scam. Hold the line.**
 
-- **Drills:** three branching scenarios (digital arrest, UPI refund, fake job offer)
-- **Debrief:** a score out of 100 and a replay with each tactic highlighted
-- **Check a message:** paste a suspicious message, or add a screenshot of one, to see warning signs in its links and wording. It runs on your device and hides OTP codes. It cannot prove that a message is safe.
-- **Progress:** resistance by tactic, saved only on your device
-- **Get help:** steps for a real scam in India, including 1930 and cybercrime.gov.in
+A safe simulator for practising how to resist scams. You face a realistic, fictional scam chat, choose your replies under pressure, then see which manipulation tactics were used and what a safer reply looks like.
 
 It runs entirely in the browser, with no login, server or paid API.
 
+## Features
+
+- **Drills:** three branching scenarios (digital arrest, UPI refund and fake job offer), each with five decisions and a live pressure meter
+- **Debrief:** a score out of 100 and a replay with each tactic highlighted: greed, urgency, fear, secrecy and authority
+- **Check a message:** paste a suspicious message, or add a screenshot of one, to see its warning signs and why each one matters
+- **Progress:** resistance by tactic, saved only on your device
+- **Get help:** steps for a real scam in India, including the 1930 helpline and cybercrime.gov.in
+- **Seven languages:** English, Hindi, Bengali, Marathi, Telugu, Tamil and Gujarati, chosen on the front page
+- **Phone, tablet and PC layouts**, with keyboard controls and reduced-motion support
+
+## What the message checker looks for
+
+- **Links:** lookalike and misspelled brand addresses, hidden destinations, raw number addresses, short links and app downloads
+- **Requests:** OTPs, PINs, passwords, card details, screen-sharing apps, upfront fees and "safe account" transfers
+- **Stories:** digital arrest, mistaken payments, lotteries, paid "like" tasks, huge profits and relatives who urgently need money
+- **Pressure:** deadlines, threats, secrecy and being told to stay on a call
+
+It reads all seven languages, in pasted text and screenshots, whichever language the app is set to.
+
+## Privacy
+
+Messages and screenshots are checked on your device. They are not sent anywhere or saved, and OTP codes are hidden in the results. The screenshot reader's files are hosted with the app and download the first time you use it.
+
+## Limits
+
+- The checker uses fixed rules. It can miss new scams, so it never calls a message safe.
+- The translations have not yet been reviewed by native speakers.
+
 ## Run it
+
+You need [Node.js](https://nodejs.org).
 
 ```sh
 npm install
-npm run dev
-npm test
-npm run build
+npm run dev      # start the app
+npm test         # run the tests
+npm run lint     # check the code
+npm run build    # build the site into dist/
+npm run preview  # open the built site
 ```
+
+There are 1,751 automated tests, covering scoring, translations, screenshot text and the message checker.
 
 ## Structure
 
-- `src/lib/scenarios.ts`: all scenario content
-- `src/lib/scoring.ts`: scoring, pressure and tactic totals (pure functions)
-- `src/lib/scanner.ts`: on-device message and link checks (pure functions)
-- `src/lib/screenshot.ts`: reads text from a screenshot in the browser, using Tesseract.js
-- `ocr-assets.ts`: hosts the Tesseract files with the app, so nothing loads from another site
-- `src/lib/language-rules.ts`, `src/lib/indic-rules.ts`: Indian-language wording for the message checks
-- `src/locales/`: translated text for the screens, drills and scanner results
 - `src/routes/`: one file per screen, starting with the language front page (`index.tsx`)
+- `src/lib/scenarios.ts`: all scenario content
+- `src/lib/scoring.ts`: scoring, pressure and tactic totals
+- `src/lib/scanner.ts`: message and link checks
+- `src/lib/language-rules.ts`, `src/lib/indic-rules.ts`: Indian-language wording for the message checks
+- `src/lib/screenshot.ts`: reads text from a screenshot, using Tesseract.js
+- `src/locales/`: translated text for the screens, drills and checker results
+- `src/test/`: automated tests
+- `ocr-assets.ts`: hosts the Tesseract files with the app, so nothing loads from another site
 
 Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.
-
-## Languages
-
-The whole app works in English, Hindi, Bengali, Marathi, Telugu, Tamil and Gujarati. The message checker reads all seven, in pasted text and screenshots, whichever language the app is set to. The translations have not yet been reviewed by a native speaker.
