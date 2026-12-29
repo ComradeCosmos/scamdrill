@@ -1,9 +1,12 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const tamilText: TextLocale = {
+  "Real scams don’t announce themselves. Face one without knowing which.":
+    "உண்மையான மோசடி சொல்லிவிட்டு வராது. எது எனத் தெரியாமலே ஒன்றை எதிர்கொள்ளுங்கள்.",
+  "Surprise me": "தொடங்குங்கள்",
   "Ready-made replies": "தயார் பதில்கள்",
   "Write your own": "நீங்களே எழுதுங்கள்",
-  "Uses AI. Downloads about 55 MB once.": "AI பயன்படுத்துகிறது. சுமார் 55 MB ஒருமுறை பதிவிறங்கும்.",
+  "Uses AI": "AI பயன்படுத்துகிறது",
   "Choose how to reply": "எப்படிப் பதிலளிப்பது எனத் தேர்ந்தெடுங்கள்",
   "Your reply": "உங்கள் பதில்",
   "Type what you would really say. Never enter real codes or bank details.":

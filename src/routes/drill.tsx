@@ -273,7 +273,7 @@ function Drill() {
                 }}
               >
                 {t("Write your own")}
-                <small>{t("Uses AI. Downloads about 55 MB once.")}</small>
+                <small>{t("Uses AI")}</small>
               </button>
             </div>
             {replying && writing && <ReplyWriter key={nodeId} onReply={choose} />}

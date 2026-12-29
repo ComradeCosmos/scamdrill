@@ -1,3 +1,5 @@
+import { en } from "@/locales/drills/en";
+import { parseDrills } from "./drill-text";
 export const tactics = ["greed", "urgency", "fear", "secrecy", "authority"] as const;
 export type Tactic = (typeof tactics)[number];
 export type Band = "safe" | Tactic;
@@ -16,6 +18,11 @@ export interface Choice {
   points: number;
   next: string | null;
 }
+/** Words that carry a tactic, to underline in the debrief. */
+export interface Mark {
+  tactic: Tactic;
+  text: string;
+}
 export interface Decision {
   id: string;
   step: number;
@@ -23,6 +30,7 @@ export interface Decision {
   tactics: Tactic[];
   explanation: string;
   saferReply: string;
+  marks?: Mark[] | undefined;
   choices: Choice[];
 }
 export interface Scenario {
@@ -33,13 +41,14 @@ export interface Scenario {
   duration: string;
   sender: string;
   role: string;
-  icon: "police" | "refund" | "job";
+  icon: "police" | "refund" | "job" | "bank" | "parcel" | "prize" | "family" | "invest";
   accent: Tactic;
   intro: string;
   nodes: Record<string, Decision>;
   endings: { safe: string; mixed: string; risky: string };
 }
 interface Stage {
+  marks?: Mark[] | undefined;
   message: string;
   cautious: string;
   compliant: string;
@@ -61,6 +70,7 @@ function makeNodes(stages: Stage[]): Record<string, Decision> {
           ...(index === 0 ? [] : [stage.message]),
         ],
         tactics: stage.tactics,
+        marks: stage.marks,
         explanation: stage.explanation,
         saferReply: stage.safe,
         choices: [
@@ -96,6 +106,7 @@ function makeNodes(stages: Stage[]): Record<string, Decision> {
   );
   return nodes;
 }
+const drills = parseDrills(en);
 export const scenarios: Scenario[] = [
   {
     id: "digital-arrest",
@@ -346,6 +357,28 @@ export const scenarios: Scenario[] = [
         "The promised salary pulled you toward a registration payment. No payment happened here. Practise refusing fees and rushed offers.",
     },
   },
+  ...(
+    [
+      ["fake-kyc", "bank", "fear", "4–5 min"],
+      ["parcel-fee", "parcel", "urgency", "3–4 min"],
+      ["lottery-win", "prize", "greed", "3–4 min"],
+      ["family-emergency", "family", "secrecy", "4–5 min"],
+      ["investment-tips", "invest", "greed", "4–5 min"],
+    ] as const
+  ).flatMap(([id, icon, accent, duration]) => {
+    const text = drills[id];
+    if (!text) return [];
+    const { stages, ...about } = text;
+    return {
+      ...about,
+      id,
+      icon,
+      accent,
+      duration,
+      role: "Unknown sender · fictional identity",
+      nodes: makeNodes(stages.map((stage) => ({ ...stage, tactics: stage.tactics ?? [] }))),
+    };
+  }),
 ];
 export function getScenario(id: string): Scenario | undefined {
   return scenarios.find((scenario) => scenario.id === id);

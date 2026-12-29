@@ -1,10 +1,17 @@
 import { bengali } from "@/locales/bn";
 import { marathi } from "@/locales/mr";
+import { bn } from "@/locales/drills/bn";
+import { gu } from "@/locales/drills/gu";
+import { hi } from "@/locales/drills/hi";
+import { mr } from "@/locales/drills/mr";
+import { ta } from "@/locales/drills/ta";
+import { te } from "@/locales/drills/te";
 import { gujarati } from "@/locales/scenarios.gu";
 import { hindi } from "@/locales/scenarios.hi";
 import { tamil } from "@/locales/ta";
 import { telugu } from "@/locales/te";
 import type { Lang, ScenarioLocale } from "@/locales/types";
+import { parseDrills } from "./drill-text";
 import { getScenario, scenarios, type Decision, type Scenario } from "./scenarios";
 import { translate } from "./translate";
 
@@ -17,10 +24,19 @@ export const scenarioLocales: Record<Exclude<Lang, "en">, ScenarioLocale> = {
   gu: gujarati,
 };
 
+const drills = {
+  hi: parseDrills(hi),
+  bn: parseDrills(bn),
+  mr: parseDrills(mr),
+  te: parseDrills(te),
+  ta: parseDrills(ta),
+  gu: parseDrills(gu),
+};
+
 /** Same decisions, ids and points as English, so scores carry across languages. */
 function localize(scenario: Scenario, lang: Exclude<Lang, "en">): Scenario {
   const locale = scenarioLocales[lang];
-  const text = locale.scenarios[scenario.id];
+  const text = locale.scenarios[scenario.id] ?? drills[lang][scenario.id];
   if (!text) return scenario;
   const nodes: Record<string, Decision> = {};
   for (const [id, node] of Object.entries(scenario.nodes)) {
@@ -37,6 +53,7 @@ function localize(scenario: Scenario, lang: Exclude<Lang, "en">): Scenario {
       messages: node.step === 1 ? [stage.message] : [lead, stage.message],
       explanation: stage.explanation,
       saferReply: stage.safe,
+      marks: stage.marks,
       choices: node.choices.map((choice) => ({
         ...choice,
         text: replies[choice.id] ?? choice.text,

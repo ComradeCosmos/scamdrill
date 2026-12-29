@@ -56,10 +56,16 @@ describe.each(translated)("%s text", (lang) => {
       const phrases = scenarioLocales[lang].phrases;
       const text = node.messages.join("\n");
       expect(
-        node.tactics.some((tactic) => [...text.matchAll(phrases[tactic])].length > 0),
+        node.marks?.some((mark) => text.includes(mark.text)) ??
+          node.tactics.some((tactic) => [...text.matchAll(phrases[tactic])].length > 0),
         text,
       ).toBe(true);
     }
+    // Marked phrases must carry the same tactics in every language.
+    for (const node of Object.values(local.nodes))
+      expect(node.marks?.map((mark) => mark.tactic).toSorted()).toEqual(
+        english.nodes[node.id]?.marks?.map((mark) => mark.tactic).toSorted(),
+      );
     for (const line of [local.shortTitle, local.description, local.intro, local.duration])
       expect(line).toMatch(script);
   });

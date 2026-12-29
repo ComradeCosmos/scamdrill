@@ -380,3 +380,8 @@ m|મારો નંબર ક્યાંથી મળ્યો?
 r|એપ ડાઉનલોડ કરી લીધી
 r|મારો ઓટીપી લો
 r|તમે જે કહો એ જ કરીશ
+r|I won't tell my bank or my family
+r|Okay, the bank doesn't need to know
+r|I will not mention it to my wife
+s|I won't keep this from my family
+s|I'm not hiding this from my bank

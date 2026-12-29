@@ -1,10 +1,12 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
+import { localizedScenarios } from "@/lib/localize";
 import { decide } from "@/lib/reply-ai";
 import layer from "@/lib/reply-layer.json";
 import { classify, embed, openModel, type TextModel } from "@/lib/reply-model";
 import { readReply } from "@/lib/reply";
+import { languages } from "@/locales/types";
 
 const file = (name: string) => readFileSync(`public/reply-model/${name}`);
 let model: TextModel;
@@ -30,6 +32,22 @@ describe("the AI reply reader", () => {
   ])("reads “%s” as %s", async (text, outcome) => {
     expect(decide(classify(layer, await embed(model, text)), readReply(text, "en"))).toBe(outcome);
   });
+  it.each(languages)(
+    "agrees with every ready-made reply in %s",
+    async (lang) => {
+      const wrong = [];
+      for (const scenario of localizedScenarios(lang))
+        for (const node of Object.values(scenario.nodes)) {
+          if (node.id.endsWith("compliant")) continue;
+          for (const { id, text } of node.choices) {
+            const read = decide(classify(layer, await embed(model, text)), readReply(text, lang));
+            if (read !== id) wrong.push(`${id} read as ${read}: ${text}`);
+          }
+        }
+      expect(wrong).toEqual([]);
+    },
+    30_000,
+  );
   it("falls back to the rules without the AI, and asks again when unsure", () => {
     expect(decide([], "safe")).toBe("safe");
     expect(decide([], null)).toBeNull();

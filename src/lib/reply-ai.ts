@@ -4,7 +4,7 @@ import { readReply, sharesCode, type Outcome } from "./reply";
 import type { WorkerMessage } from "./reply-worker";
 
 /** How much the fixed rules count beside the AI, and how sure the two must be together. */
-const ruleVote = 0.6;
+const ruleVote = 0.8;
 const minimum = 0.45;
 export function decide(chances: number[], rule: Outcome | null): Outcome | null {
   if (chances.length !== outcomes.length) return rule;

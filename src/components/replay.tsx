@@ -1,5 +1,5 @@
 import { scenarioLocales } from "@/lib/localize";
-import { bandLabels, type Decision, type Tactic } from "@/lib/scenarios";
+import { bandLabels, type Decision, type Mark, type Tactic } from "@/lib/scenarios";
 import { TacticLabel } from "./brand";
 import { useI18n } from "./i18n";
 const keywords: Record<Tactic, RegExp> = {
@@ -12,17 +12,29 @@ const keywords: Record<Tactic, RegExp> = {
     /confidential|do not speak|between us|private|keep quiet|don’t discuss|don't discuss|confidentiality|don’t tell|keep it private|keep this refund private/gi,
   greed: /₹[\d,]+|refund|salary|refundable|incredible|opportunity|unclaimed|returned|reward/gi,
 };
-function HighlightedMessage({ text, tactics }: { text: string; tactics: Tactic[] }) {
+function HighlightedMessage({
+  text,
+  tactics,
+  marks,
+}: {
+  text: string;
+  tactics: Tactic[];
+  marks: Mark[] | undefined;
+}) {
   const { t, lang } = useI18n();
   const phrases = lang === "en" ? keywords : scenarioLocales[lang].phrases;
-  const matches = tactics
-    .flatMap((tactic) =>
-      [...text.matchAll(phrases[tactic])].map((match) => ({
-        start: match.index,
-        end: match.index + match[0].length,
-        tactic,
-      })),
-    )
+  const found = marks
+    ? marks.map((mark) => ({ ...mark, start: text.indexOf(mark.text) }))
+    : tactics.flatMap((tactic) =>
+        [...text.matchAll(phrases[tactic])].map((match) => ({
+          tactic,
+          text: match[0],
+          start: match.index,
+        })),
+      );
+  const matches = found
+    .filter((match) => match.start >= 0)
+    .map(({ tactic, text: words, start }) => ({ tactic, start, end: start + words.length }))
     .toSorted((a, b) => a.start - b.start || b.end - a.end);
   const parts = [];
   let position = 0;
@@ -75,7 +87,7 @@ export function ReplayCard({
       </div>
       {node.messages.map((message) => (
         <blockquote className="replay-message" key={message}>
-          <HighlightedMessage text={message} tactics={node.tactics} />
+          <HighlightedMessage text={message} tactics={node.tactics} marks={node.marks} />
         </blockquote>
       ))}
       <p className="explanation">{node.explanation}</p>

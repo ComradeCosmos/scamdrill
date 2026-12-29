@@ -105,7 +105,7 @@ export async function run() {
         });
     });
   }
-  for (const vote of [0, 0.2, 0.4, 0.6]) {
+  for (const vote of [0, 0.8]) {
     let right = 0;
     let unclear = 0;
     for (const { chances, label, rule } of judged) {

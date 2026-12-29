@@ -562,6 +562,15 @@ main {
 .scenario-card.urgency {
   --card-accent: var(--urgency);
 }
+.scenario-card.fear {
+  --card-accent: var(--fear);
+}
+.scenario-card.secrecy {
+  --card-accent: var(--secrecy);
+}
+.scenario-card.random-card {
+  --card-accent: var(--safe);
+}
 .card-top {
   display: flex;
   justify-content: space-between;

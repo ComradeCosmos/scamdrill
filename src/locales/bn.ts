@@ -1,9 +1,12 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const bengaliText: TextLocale = {
+  "Real scams don’t announce themselves. Face one without knowing which.":
+    "আসল প্রতারণা বলে আসে না। না জেনেই একটির মুখোমুখি হন।",
+  "Surprise me": "শুরু করুন",
   "Ready-made replies": "তৈরি উত্তর",
   "Write your own": "নিজে লিখুন",
-  "Uses AI. Downloads about 55 MB once.": "AI ব্যবহার করে। একবার প্রায় 55 MB ডাউনলোড হবে।",
+  "Uses AI": "AI ব্যবহার করে",
   "Choose how to reply": "কীভাবে উত্তর দেবেন বেছে নিন",
   "Your reply": "আপনার উত্তর",
   "Type what you would really say. Never enter real codes or bank details.":

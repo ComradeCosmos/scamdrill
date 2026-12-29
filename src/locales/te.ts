@@ -1,9 +1,12 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const teluguText: TextLocale = {
+  "Real scams don’t announce themselves. Face one without knowing which.":
+    "నిజమైన మోసాలు చెప్పి రావు. ఏదో తెలియకుండానే ఒకదాన్ని ఎదుర్కోండి.",
+  "Surprise me": "ప్రారంభించండి",
   "Ready-made replies": "సిద్ధంగా ఉన్న జవాబులు",
   "Write your own": "మీరే రాయండి",
-  "Uses AI. Downloads about 55 MB once.": "AI వాడుతుంది. దాదాపు 55 MB ఒక్కసారి డౌన్‌లోడ్ అవుతుంది.",
+  "Uses AI": "AI వాడుతుంది",
   "Choose how to reply": "ఎలా జవాబివ్వాలో ఎంచుకోండి",
   "Your reply": "మీ జవాబు",
   "Type what you would really say. Never enter real codes or bank details.":

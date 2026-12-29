@@ -15,6 +15,7 @@ import {
   tacticResistance,
   type Answer,
   type Run,
+  randomScenario,
 } from "@/lib/scoring";
 function path(scenario: Scenario, choiceId: string): Answer[] {
   const answers: Answer[] = [];
@@ -99,5 +100,13 @@ describe("ScamDrill rules", () => {
     expect(stats.authority.encounters).toBe(6);
     expect(stats.greed.encounters).toBe(0);
     expect(stats.greed.score).toBe(0);
+  });
+});
+
+describe("random drills", () => {
+  const all = scenarios.map((scenario) => scenario.id);
+  it("offers unplayed drills first, then never repeats the last one", () => {
+    expect(randomScenario(all, all.slice(1))).toBe(all[0]);
+    for (let i = 0; i < 50; i++) expect(randomScenario(all, all)).not.toBe(all[0]);
   });
 });

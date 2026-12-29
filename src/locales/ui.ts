@@ -1,12 +1,14 @@
 /** Interface text. The English text is the key; each entry holds [Hindi, Gujarati]. */
 export const ui = {
   // Navigation and shared
+  "Real scams don’t announce themselves. Face one without knowing which.": [
+    "असली ठगी बताकर नहीं आती। बिना जाने किसी एक का सामना कीजिए।",
+    "સાચી છેતરપિંડી કહીને નથી આવતી. કઈ છે એ જાણ્યા વગર એકનો સામનો કરો.",
+  ],
+  "Surprise me": ["शुरू करें", "શરૂ કરો"],
   "Ready-made replies": ["तैयार जवाब", "તૈયાર જવાબો"],
   "Write your own": ["अपना जवाब लिखें", "જાતે લખો"],
-  "Uses AI. Downloads about 55 MB once.": [
-    "AI का उपयोग। करीब 55 MB एक बार डाउनलोड होगा।",
-    "AI વાપરે છે. લગભગ 55 MB એક વાર ડાઉનલોડ થશે.",
-  ],
+  "Uses AI": ["AI का उपयोग करता है", "AI વાપરે છે"],
   "Choose how to reply": ["जवाब देने का तरीका चुनें", "જવાબ કેવી રીતે આપવો તે પસંદ કરો"],
   "Your reply": ["आपका जवाब", "તમારો જવાબ"],
   "Type what you would really say. Never enter real codes or bank details.": [

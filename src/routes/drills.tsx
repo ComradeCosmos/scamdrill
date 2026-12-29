@@ -5,12 +5,19 @@ import {
   BadgeCheck,
   BriefcaseBusiness,
   Clock3,
+  Gift,
+  Landmark,
   LockKeyhole,
+  Package,
   ShieldCheck,
   Shuffle,
+  TrendingUp,
+  Users,
   Wallet,
+  type LucideIcon,
 } from "lucide-react";
 import { Shield } from "@/components/brand";
+import type { Scenario } from "@/lib/scenarios";
 import { randomScenario } from "@/lib/scoring";
 import { pageHead } from "@/lib/meta";
 import { useI18n, usePageTitle } from "@/components/i18n";
@@ -23,6 +30,16 @@ export const Route = createFileRoute("/drills")({
     ),
   component: Home,
 });
+const icons: Record<Scenario["icon"], LucideIcon> = {
+  police: ShieldCheck,
+  refund: Wallet,
+  job: BriefcaseBusiness,
+  bank: Landmark,
+  parcel: Package,
+  prize: Gift,
+  family: Users,
+  invest: TrendingUp,
+};
 /** True once the element has been on screen, so its animation is not missed below the fold. */
 function useSeen<T extends Element>() {
   const ref = useRef<T>(null);
@@ -145,12 +162,7 @@ function Home() {
         </div>
         <div className="scenario-grid">
           {scenarios.map((scenario, index) => {
-            const Icon =
-              scenario.icon === "police"
-                ? ShieldCheck
-                : scenario.icon === "refund"
-                  ? Wallet
-                  : BriefcaseBusiness;
+            const Icon = icons[scenario.icon];
             return (
               <article className={`scenario-card ${scenario.accent}`} key={scenario.id}>
                 <div className="card-top">
@@ -178,6 +190,18 @@ function Home() {
               </article>
             );
           })}
+          <article className="scenario-card random-card">
+            <div className="card-top">
+              <span className="card-icon">
+                <Shuffle size={22} strokeWidth={1.6} />
+              </span>
+            </div>
+            <h3>{t("Random drill")}</h3>
+            <p>{t("Real scams don’t announce themselves. Face one without knowing which.")}</p>
+            <button className="card-link" disabled={!ready} onClick={startRandom}>
+              {t("Surprise me")} <ArrowRight size={16} />
+            </button>
+          </article>
         </div>
       </section>
       <section className="check-promo" aria-labelledby="check-heading">

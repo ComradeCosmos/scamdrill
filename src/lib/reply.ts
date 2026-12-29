@@ -97,11 +97,7 @@ export function readReply(input: string, lang: Lang): Outcome | null {
   });
   for (const { words, asked } of clauses) {
     const has = (name: keyof ReplyRules) => rules[name].test(words);
-    if (has("orders")) {
-      risky = true;
-      agreed = true;
-      continue;
-    }
+    if (has("orders")) return "risky";
     if (asked) {
       unsure = true;
       continue;

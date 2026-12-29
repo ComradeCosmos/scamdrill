@@ -1,9 +1,12 @@
 import type { ScenarioLocale, TextLocale } from "./types";
 
 export const marathiText: TextLocale = {
+  "Real scams don’t announce themselves. Face one without knowing which.":
+    "खरी फसवणूक सांगून येत नाही. कोणती ते न कळता एकीला सामोरे जा.",
+  "Surprise me": "सुरू करा",
   "Ready-made replies": "तयार उत्तरे",
   "Write your own": "स्वतः लिहा",
-  "Uses AI. Downloads about 55 MB once.": "AI वापरते. सुमारे 55 MB एकदाच डाउनलोड होईल.",
+  "Uses AI": "AI वापरते",
   "Choose how to reply": "उत्तर कसे द्यायचे ते निवडा",
   "Your reply": "तुमचे उत्तर",
   "Type what you would really say. Never enter real codes or bank details.":

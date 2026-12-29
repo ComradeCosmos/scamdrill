@@ -1,4 +1,4 @@
-import type { Tactic } from "@/lib/scenarios";
+import type { Mark, Tactic } from "@/lib/scenarios";
 import type { scannerText } from "./scanner";
 import type { UiKey } from "./ui";
 
@@ -26,6 +26,9 @@ export interface StageText {
   safe: string;
   middle: string;
   risky: string;
+  /** Only in drills whose wording is marked line by line. */
+  tactics?: Tactic[];
+  marks?: Mark[];
 }
 export interface ScenarioText {
   title: string;
