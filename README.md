@@ -31,8 +31,16 @@ Messages and screenshots are checked on your device. They are not sent anywhere 
 
 ## Limits
 
-- The checker uses fixed rules. It can miss new scams, so it never calls a message safe.
-- The translations have not yet been reviewed by native speakers.
+The checker uses fixed rules. It can miss new scams, so it never calls a message safe.
+
+## Future plans: keeping the rules up to date
+
+1. **Collect:** let people choose to report a scam the checker missed, with personal details removed first.
+2. **Review:** a person confirms the pattern and writes the rule, with a clear reason to show users.
+3. **Test:** try each rule on scam and genuine messages in all seven languages, to avoid false alarms.
+4. **Publish:** move the rules into a separate file that the app can update without a full new release. Messages would still be checked on the device.
+
+To add a rule today, add it to `src/lib/scanner.ts`, its Indian-language wording to `language-rules.ts` and `indic-rules.ts`, its translated warning to `src/locales/`, and test messages to `src/test/`.
 
 ## Run it
 
