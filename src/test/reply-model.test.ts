@@ -32,6 +32,12 @@ describe("the AI reply reader", () => {
   ])("reads “%s” as %s", async (text, outcome) => {
     expect(decide(classify(layer, await embed(model, text)), readReply(text, "en"))).toBe(outcome);
   });
+  it.each(["purple banana cloud", "zxcv bnm", "do you like ice cream", "मेरा कुत्ता प्यारा है"])(
+    "asks again after “%s”",
+    async (text) => {
+      expect(decide(classify(layer, await embed(model, text)), readReply(text, "en"))).toBeNull();
+    },
+  );
   it.each(languages)(
     "agrees with every ready-made reply in %s",
     async (lang) => {
@@ -51,6 +57,6 @@ describe("the AI reply reader", () => {
   it("falls back to the rules without the AI, and asks again when unsure", () => {
     expect(decide([], "safe")).toBe("safe");
     expect(decide([], null)).toBeNull();
-    expect(decide([0.34, 0.33, 0.33], null)).toBeNull();
+    expect(decide([0.34, 0.33, 0.33, 0], null)).toBeNull();
   });
 });

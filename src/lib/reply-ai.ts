@@ -10,7 +10,8 @@ export function decide(chances: number[], rule: Outcome | null): Outcome | null 
   if (chances.length !== outcomes.length) return rule;
   const votes = outcomes.map((outcome, i) => (chances[i] ?? 0) + (outcome === rule ? ruleVote : 0));
   const best = Math.max(...votes);
-  return best < minimum ? null : (outcomes[votes.indexOf(best)] ?? null);
+  const outcome = outcomes[votes.indexOf(best)];
+  return best < minimum || !outcome || outcome === "unclear" ? null : outcome;
 }
 
 export type AiStatus =

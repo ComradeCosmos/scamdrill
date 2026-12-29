@@ -1,8 +1,8 @@
 import { Tokenizer } from "@huggingface/tokenizers";
 import * as ort from "onnxruntime-web/wasm";
 
-/** Order of the scores the trained layer gives. */
-export const outcomes = ["safe", "middle", "risky"] as const;
+/** Order of the scores the trained layer gives. "unclear" is anything that is not an answer. */
+export const outcomes = ["safe", "middle", "risky", "unclear"] as const;
 export interface Layer {
   weights: number[][];
   bias: number[];
@@ -48,7 +48,7 @@ export async function embed({ session, tokenizer }: TextModel, text: string): Pr
   return mean.map((value) => value / norm);
 }
 
-/** Chance that a reply is safe, hesitant or risky. The three add up to 1. */
+/** Chance that a reply is safe, hesitant, risky or unclear. They add up to 1. */
 export function classify({ weights, bias }: Layer, vector: number[]): number[] {
   const scores = weights.map((row, index) =>
     row.reduce((sum, weight, i) => sum + weight * (vector[i] ?? 0), bias[index] ?? 0),

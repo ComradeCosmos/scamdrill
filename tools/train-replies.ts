@@ -19,7 +19,7 @@ const read = (file: string): Example[] =>
   readFileSync(file, "utf8")
     .trim()
     .split(/\r?\n/)
-    .map((line) => [line.slice(2), "smr".indexOf(line[0] ?? "")]);
+    .map((line) => [line.slice(2), "smrx".indexOf(line[0] ?? "")]);
 
 function train(vectors: number[][], labels: number[], decay: number): Layer {
   const count = vectors.length;
@@ -108,13 +108,20 @@ export async function run() {
   for (const vote of [0, 0.8]) {
     let right = 0;
     let unclear = 0;
+    let caught = 0;
+    const offTopic = judged.filter(({ label }) => label === 3).length;
     for (const { chances, label, rule } of judged) {
       const votes = chances.map((chance, k) => chance + (outcomes[k] === rule ? vote : 0));
       const best = Math.max(...votes);
-      if (best < 0.45) unclear++;
-      else if (votes.indexOf(best) === label) right++;
+      const reading = best < 0.45 ? 3 : votes.indexOf(best);
+      if (label === 3) caught += Number(reading === 3);
+      else if (reading === 3) unclear++;
+      else if (reading === label) right++;
     }
-    console.log(`vote ${vote}: ${right}/${typed.length} right, ${unclear} unclear`);
+    console.log(
+      `vote ${vote}: ${right}/${typed.length - offTopic} replies right, ${unclear} unclear, ` +
+        `${caught}/${offTopic} off-topic lines caught`,
+    );
   }
   const layer = train(
     [...readyVectors, ...typedVectors],
