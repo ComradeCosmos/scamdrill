@@ -30,7 +30,6 @@ export interface Scenario {
   title: string;
   shortTitle: string;
   description: string;
-  difficulty: string;
   duration: string;
   sender: string;
   role: string;
@@ -104,7 +103,6 @@ export const scenarios: Scenario[] = [
     shortTitle: "Digital arrest",
     description:
       "An officer. A serious accusation. A demand to stay on the line. Can you spot the act?",
-    difficulty: "Hard",
     duration: "4–5 min",
     sender: "Inspector Vikram Rao",
     role: "Unknown sender · fictional identity",
@@ -190,7 +188,6 @@ export const scenarios: Scenario[] = [
     title: "The UPI refund trap",
     shortTitle: "UPI refund",
     description: "A refund you weren’t expecting. One quick approval. What’s really going on?",
-    difficulty: "Medium",
     duration: "3–4 min",
     sender: "Neha · Refund desk",
     role: "Unknown sender · fictional identity",
@@ -272,7 +269,6 @@ export const scenarios: Scenario[] = [
     title: "The too-good job offer",
     shortTitle: "Fake job offer",
     description: "Big pay. No interview. A small fee to get started. Would you take the offer?",
-    difficulty: "Easy",
     duration: "3–4 min",
     sender: "Arjun · Talent team",
     role: "Unknown sender · fictional identity",

@@ -60,13 +60,7 @@ describe.each(translated)("%s text", (lang) => {
         text,
       ).toBe(true);
     }
-    for (const line of [
-      local.shortTitle,
-      local.description,
-      local.intro,
-      local.difficulty,
-      local.duration,
-    ])
+    for (const line of [local.shortTitle, local.description, local.intro, local.duration])
       expect(line).toMatch(script);
   });
 

@@ -48,7 +48,6 @@ function localize(scenario: Scenario, lang: Exclude<Lang, "en">): Scenario {
     title: text.title,
     shortTitle: text.shortTitle,
     description: text.description,
-    difficulty: translate(lang, scenario.difficulty),
     duration: translate(lang, scenario.duration),
     sender: text.sender,
     role: locale.role,

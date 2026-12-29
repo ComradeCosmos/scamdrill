@@ -127,8 +127,6 @@ function Home() {
                   </span>
                 </div>
                 <div className="card-meta">
-                  <span className={`difficulty ink-${scenario.accent}`}>{scenario.difficulty}</span>
-                  <span className="muted">·</span>
                   <Clock3 size={11} className="muted" />
                   <span className="muted">{scenario.duration}</span>
                 </div>

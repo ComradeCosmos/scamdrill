@@ -38,9 +38,6 @@ export function Shield({ className, check = false }: { className?: string; check
         })}
         {/* A shaded half gives the crest a folded edge. */}
         <rect x="32" y="0" width="32" height="72" fill="#000" opacity="0.2" />
-        {/* Only the inner half of each stroke shows: a 2-unit rim, then a dark gap. */}
-        <path d={crest} fill="none" stroke="var(--background)" strokeWidth="6.4" />
-        <path d={crest} fill="none" stroke="var(--foreground)" strokeWidth="4" />
       </g>
       {check && (
         <path

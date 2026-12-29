@@ -55,7 +55,7 @@ npm run build    # build the site into dist/
 npm run preview  # open the built site
 ```
 
-There are 1,751 automated tests, covering scoring, translations, screenshot text and the message checker.
+There are 1,733 automated tests, covering scoring, translations, screenshot text and the message checker.
 
 ## Structure
 
