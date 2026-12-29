@@ -1,0 +1,27 @@
+# ScamDrill
+
+A safe simulator for practising how to resist scams. You face a realistic, fictional scam chat, choose your replies under pressure, then see which manipulation tactics were used and what a safer reply looks like.
+
+- **Drills:** three branching scenarios (digital arrest, UPI refund, fake job offer)
+- **Debrief:** a score out of 100 and a replay with each tactic highlighted
+- **Progress:** resistance by tactic, saved only on your device
+- **Get help:** steps for a real scam in India, including 1930 and cybercrime.gov.in
+
+It runs entirely in the browser, with no login, server or paid API.
+
+## Run it
+
+```sh
+npm install
+npm run dev
+npm test
+npm run build
+```
+
+## Structure
+
+- `src/lib/scenarios.ts`: all scenario content
+- `src/lib/scoring.ts`: scoring, pressure and tactic totals (pure functions)
+- `src/routes/`: one file per screen
+
+Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS. The first version of the interface was generated with Lovable.
