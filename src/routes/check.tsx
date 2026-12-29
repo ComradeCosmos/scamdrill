@@ -1,8 +1,18 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type DragEvent,
+  type FormEvent,
+  type RefObject,
+} from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ScanSearch } from "lucide-react";
+import { ArrowRight, ImageUp, ScanSearch } from "lucide-react";
 import { TacticLabel } from "@/components/brand";
 import { pageHead } from "@/lib/meta";
+import { maxImageBytes, readScreenshot } from "@/lib/screenshot";
+import type { UiKey } from "@/locales/ui";
 import { useI18n, usePageTitle } from "@/components/i18n";
 import {
   highlight,
@@ -52,11 +62,59 @@ function Check() {
   const { t, lang } = useI18n();
   const [text, setText] = useState("");
   const [scanned, setScanned] = useState<{ text: string; result: ScanResult } | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [reading, setReading] = useState<number | null>(null);
+  const [imageError, setImageError] = useState<UiKey | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const task = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => () => task.current?.abort(), []);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
   useEffect(() => {
     if (scanned) heading.current?.focus();
   }, [scanned]);
 
+  function closeImage() {
+    task.current?.abort();
+    task.current = null;
+    setPreview(null);
+    setReading(null);
+    setImageError(null);
+  }
+  async function readImage(file: File) {
+    closeImage();
+    setText("");
+    setScanned(null);
+    if (!file.type.startsWith("image/")) return setImageError("Choose an image file.");
+    if (file.size > maxImageBytes)
+      return setImageError("That image is too large. Choose one under 15 MB.");
+    const controller = new AbortController();
+    task.current = controller;
+    setPreview(URL.createObjectURL(file));
+    setReading(0);
+    try {
+      const found = (await readScreenshot(file, setReading, controller.signal)).slice(0, 5000);
+      if (controller.signal.aborted) return;
+      if (found.trim()) run(found);
+      else setImageError("No text found. Try a sharper screenshot, or paste the message as text.");
+    } catch {
+      if (!controller.signal.aborted)
+        setImageError("We couldn’t read that image. Try another, or paste the message as text.");
+    } finally {
+      if (task.current === controller) setReading(null);
+    }
+  }
+  function takeImage(event: ClipboardEvent | DragEvent, data: DataTransfer) {
+    const file = [...data.files].find((item) => item.type.startsWith("image/")) ?? data.files[0];
+    if (!file) return;
+    event.preventDefault();
+    void readImage(file);
+  }
   function run(message: string) {
     setText(message);
     setScanned(message.trim() ? { text: message, result: scanMessage(message) } : null);
@@ -73,18 +131,30 @@ function Check() {
         <h1>{t("Check a message")}</h1>
         <p>
           {t(
-            "Paste a suspicious SMS, email or chat. ScamDrill looks for risky links, requests for codes and pressure tactics.",
+            "Paste a suspicious SMS, email or chat, or add a screenshot. ScamDrill looks for risky links, requests for codes and pressure tactics.",
           )}
         </p>
       </div>
-      <form className="check-form" onSubmit={submit}>
+      <form
+        className="check-form"
+        onSubmit={submit}
+        onPaste={(event) => {
+          // Apps such as Word copy a picture alongside the text. Prefer the text.
+          if (!event.clipboardData.getData("text/plain")) takeImage(event, event.clipboardData);
+        }}
+        onDragOver={(event) => {
+          if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+        }}
+        onDrop={(event) => takeImage(event, event.dataTransfer)}
+      >
         <label htmlFor="message">{t("Message to check")}</label>
         <textarea
           id="message"
           value={text}
           maxLength={5000}
+          readOnly={reading !== null}
           aria-describedby="message-hint"
-          placeholder={t("Paste the message here")}
+          placeholder={t("Paste the message or a screenshot here")}
           onChange={(event) => {
             setText(event.target.value);
             setScanned(null);
@@ -92,19 +162,65 @@ function Check() {
         />
         <p className="check-hint" id="message-hint">
           {t(
-            "Checked on this device. Not sent or saved. Remove real OTPs, PINs and account numbers before pasting.",
+            "Checked on this device. Messages and screenshots are not sent or saved. Remove real OTPs, PINs and account numbers before pasting.",
           )}
         </p>
         <div className="page-actions">
           <button className="btn" type="submit" disabled={!text.trim()}>
             <ScanSearch size={17} /> {t("Check message")}
           </button>
-          {text && (
-            <button className="btn btn-secondary" type="button" onClick={() => run("")}>
+          <button
+            className="btn btn-secondary"
+            type="button"
+            disabled={reading !== null}
+            onClick={() => picker.current?.click()}
+          >
+            <ImageUp size={17} /> {t("Read a screenshot")}
+          </button>
+          <input
+            ref={picker}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void readImage(file);
+            }}
+          />
+          {(text || preview || imageError) && (
+            <button
+              className="btn btn-secondary"
+              type="button"
+              onClick={() => {
+                closeImage();
+                run("");
+              }}
+            >
               {t("Clear")}
             </button>
           )}
         </div>
+        {imageError && (
+          <p className="notice" role="alert">
+            {t(imageError)}
+          </p>
+        )}
+        {preview && (
+          <div className="screenshot">
+            <img src={preview} alt={t("Your screenshot")} />
+            <p role="status">
+              {reading !== null
+                ? reading === 0
+                  ? t("Preparing the text reader. The first time can take a little longer.")
+                  : t("Reading the screenshot… {percent}%", { percent: reading })
+                : text &&
+                  t(
+                    "Read from your screenshot on this device. Compare the text, especially links, fix any mistakes and check again.",
+                  )}
+            </p>
+          </div>
+        )}
         <div className="samples">
           <span>{t("Try an example:")}</span>
           {sampleMessages[lang].map((sample) => (
@@ -112,7 +228,10 @@ function Check() {
               className="text-button"
               type="button"
               key={sample.label}
-              onClick={() => run(sample.text)}
+              onClick={() => {
+                closeImage();
+                run(sample.text);
+              }}
             >
               {t(sample.label)}
             </button>

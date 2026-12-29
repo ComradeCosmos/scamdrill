@@ -189,7 +189,7 @@ function Home() {
           <h2 id="check-heading">{t("Got a suspicious message?")}</h2>
           <p>
             {t(
-              "Paste it to see warning signs in its links and wording. It is checked on your device.",
+              "Paste it, or add a screenshot, to see warning signs in its links and wording. It is checked on your device.",
             )}
           </p>
         </div>

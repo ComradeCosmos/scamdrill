@@ -4,7 +4,7 @@ A safe simulator for practising how to resist scams. You face a realistic, ficti
 
 - **Drills:** three branching scenarios (digital arrest, UPI refund, fake job offer)
 - **Debrief:** a score out of 100 and a replay with each tactic highlighted
-- **Check a message:** paste a suspicious message to see warning signs in its links and wording. It runs on your device and hides OTP codes. It cannot prove that a message is safe.
+- **Check a message:** paste a suspicious message, or add a screenshot of one, to see warning signs in its links and wording. It runs on your device and hides OTP codes. It cannot prove that a message is safe.
 - **Progress:** resistance by tactic, saved only on your device
 - **Get help:** steps for a real scam in India, including 1930 and cybercrime.gov.in
 
@@ -24,6 +24,8 @@ npm run build
 - `src/lib/scenarios.ts`: all scenario content
 - `src/lib/scoring.ts`: scoring, pressure and tactic totals (pure functions)
 - `src/lib/scanner.ts`: on-device message and link checks (pure functions)
+- `src/lib/screenshot.ts`: reads text from a screenshot in the browser, using Tesseract.js
+- `ocr-assets.ts`: hosts the Tesseract files with the app, so nothing loads from another site
 - `src/lib/indic-rules.ts`: Hindi and Gujarati wording for the message checks
 - `src/locales/`: Hindi and Gujarati text for the screens, drills and scanner results
 - `src/routes/`: one file per screen

@@ -84,10 +84,11 @@ export const ui = {
   "3–4 min": ["3–4 मिनट", "3–4 મિનિટ"],
   "MESSAGE CHECK": ["मैसेज जाँच", "મેસેજ તપાસ"],
   "Got a suspicious message?": ["कोई संदिग्ध मैसेज आया है?", "કોઈ શંકાસ્પદ મેસેજ આવ્યો છે?"],
-  "Paste it to see warning signs in its links and wording. It is checked on your device.": [
-    "उसे यहाँ पेस्ट कीजिए और लिंक व शब्दों में खतरे के संकेत देखिए। जाँच आपके डिवाइस पर ही होती है।",
-    "તેને અહીં પેસ્ટ કરો અને લિંક તથા શબ્દોમાં જોખમની નિશાનીઓ જુઓ. તપાસ તમારા ડિવાઇસ પર જ થાય છે.",
-  ],
+  "Paste it, or add a screenshot, to see warning signs in its links and wording. It is checked on your device.":
+    [
+      "उसे पेस्ट कीजिए या स्क्रीनशॉट जोड़िए और लिंक व शब्दों में खतरे के संकेत देखिए। जाँच आपके डिवाइस पर ही होती है।",
+      "તેને પેસ્ટ કરો અથવા સ્ક્રીનશોટ ઉમેરો અને લિંક તથા શબ્દોમાં જોખમની નિશાનીઓ જુઓ. તપાસ તમારા ડિવાઇસ પર જ થાય છે.",
+    ],
   "HOW IT WORKS": ["यह कैसे काम करता है", "આ કેવી રીતે કામ કરે છે"],
   "Enter the conversation": ["बातचीत में उतरिए", "વાતચીતમાં ઊતરો"],
   "Realistic scam messages from fictional people.": [
@@ -295,20 +296,51 @@ export const ui = {
       "ScamDrill પ્રેક્ટિસનું સાધન છે, ઇમરજન્સી કે ફરિયાદ સેવા નથી. અમે ફરિયાદ લેતા નથી અને તમારા વતી અધિકારીઓનો સંપર્ક કરતા નથી. જો તમને તાત્કાલિક શારીરિક જોખમ હોય, તો સ્થાનિક ઇમરજન્સી સેવાનો સંપર્ક કરો.",
     ],
   // Message checker
-  "Paste a suspicious SMS, email or chat. ScamDrill looks for risky links, requests for codes and pressure tactics.":
+  "Paste a suspicious SMS, email or chat, or add a screenshot. ScamDrill looks for risky links, requests for codes and pressure tactics.":
     [
-      "कोई संदिग्ध SMS, ईमेल या चैट पेस्ट कीजिए। ScamDrill खतरनाक लिंक, कोड की माँग और दबाव के तरीके ढूँढता है।",
-      "કોઈ શંકાસ્પદ SMS, ઇમેઇલ કે ચેટ પેસ્ટ કરો. ScamDrill જોખમી લિંક, કોડની માંગ અને દબાણની રીતો શોધે છે.",
+      "कोई संदिग्ध SMS, ईमेल या चैट पेस्ट कीजिए, या स्क्रीनशॉट जोड़िए। ScamDrill खतरनाक लिंक, कोड की माँग और दबाव के तरीके ढूँढता है।",
+      "કોઈ શંકાસ્પદ SMS, ઇમેઇલ કે ચેટ પેસ્ટ કરો, અથવા સ્ક્રીનશોટ ઉમેરો. ScamDrill જોખમી લિંક, કોડની માંગ અને દબાણની રીતો શોધે છે.",
     ],
   "Message to check": ["जाँचने के लिए मैसेज", "તપાસવા માટેનો મેસેજ"],
-  "Paste the message here": ["मैसेज यहाँ पेस्ट कीजिए", "મેસેજ અહીં પેસ્ટ કરો"],
-  "Checked on this device. Not sent or saved. Remove real OTPs, PINs and account numbers before pasting.":
+  "Paste the message or a screenshot here": [
+    "मैसेज या स्क्रीनशॉट यहाँ पेस्ट कीजिए",
+    "મેસેજ કે સ્ક્રીનશોટ અહીં પેસ્ટ કરો",
+  ],
+  "Checked on this device. Messages and screenshots are not sent or saved. Remove real OTPs, PINs and account numbers before pasting.":
     [
-      "जाँच इसी डिवाइस पर होती है। मैसेज कहीं भेजा या सेव नहीं होता। पेस्ट करने से पहले असली OTP, पिन और खाता नंबर हटा दीजिए।",
-      "તપાસ આ ડિવાઇસ પર જ થાય છે. મેસેજ ક્યાંય મોકલાતો કે સચવાતો નથી. પેસ્ટ કરતાં પહેલાં સાચા OTP, પિન અને ખાતા નંબર કાઢી નાખો.",
+      "जाँच इसी डिवाइस पर होती है। मैसेज और स्क्रीनशॉट कहीं भेजे या सेव नहीं किए जाते। पेस्ट करने से पहले असली OTP, पिन और खाता नंबर हटा दीजिए।",
+      "તપાસ આ ડિવાઇસ પર જ થાય છે. મેસેજ અને સ્ક્રીનશોટ ક્યાંય મોકલાતા કે સચવાતા નથી. પેસ્ટ કરતાં પહેલાં સાચા OTP, પિન અને ખાતા નંબર કાઢી નાખો.",
     ],
   "Check message": ["मैसेज जाँचें", "મેસેજ તપાસો"],
   Clear: ["हटाएँ", "કાઢી નાખો"],
+  "Read a screenshot": ["स्क्रीनशॉट पढ़ें", "સ્ક્રીનશોટ વાંચો"],
+  "Your screenshot": ["आपका स्क्रीनशॉट", "તમારો સ્ક્રીનશોટ"],
+  "Preparing the text reader. The first time can take a little longer.": [
+    "टेक्स्ट पढ़ने की तैयारी हो रही है। पहली बार थोड़ा ज़्यादा समय लग सकता है।",
+    "લખાણ વાંચવાની તૈયારી થઈ રહી છે. પહેલી વાર થોડો વધુ સમય લાગી શકે છે.",
+  ],
+  "Reading the screenshot… {percent}%": [
+    "स्क्रीनशॉट पढ़ा जा रहा है… {percent}%",
+    "સ્ક્રીનશોટ વંચાઈ રહ્યો છે… {percent}%",
+  ],
+  "Read from your screenshot on this device. Compare the text, especially links, fix any mistakes and check again.":
+    [
+      "यह टेक्स्ट इसी डिवाइस पर आपके स्क्रीनशॉट से पढ़ा गया है। इसे मिलाकर देखिए, खासकर लिंक। गलती हो तो सुधारकर फिर जाँचिए।",
+      "આ લખાણ આ ડિવાઇસ પર જ તમારા સ્ક્રીનશોટમાંથી વાંચ્યું છે. તેને સરખાવી જુઓ, ખાસ કરીને લિંક. ભૂલ હોય તો સુધારીને ફરી તપાસો.",
+    ],
+  "Choose an image file.": ["कोई इमेज फ़ाइल चुनिए।", "કોઈ ઇમેજ ફાઇલ પસંદ કરો."],
+  "That image is too large. Choose one under 15 MB.": [
+    "यह इमेज बहुत बड़ी है। 15 MB से छोटी इमेज चुनिए।",
+    "આ ઇમેજ બહુ મોટી છે. 15 MBથી નાની ઇમેજ પસંદ કરો.",
+  ],
+  "No text found. Try a sharper screenshot, or paste the message as text.": [
+    "कोई टेक्स्ट नहीं मिला। ज़्यादा साफ़ स्क्रीनशॉट आज़माइए, या मैसेज पेस्ट कीजिए।",
+    "કોઈ લખાણ મળ્યું નહીં. વધુ સ્પષ્ટ સ્ક્રીનશોટ અજમાવો, અથવા મેસેજ પેસ્ટ કરો.",
+  ],
+  "We couldn’t read that image. Try another, or paste the message as text.": [
+    "हम यह इमेज नहीं पढ़ पाए। दूसरी इमेज आज़माइए, या मैसेज पेस्ट कीजिए।",
+    "અમે આ ઇમેજ વાંચી શક્યા નહીં. બીજી ઇમેજ અજમાવો, અથવા મેસેજ પેસ્ટ કરો.",
+  ],
   "Try an example:": ["उदाहरण देखिए:", "ઉદાહરણ જુઓ:"],
   "Fake KYC alert": ["नकली KYC मैसेज", "નકલી KYC મેસેજ"],
   "Genuine-style OTP": ["असली जैसा OTP", "સાચા જેવો OTP"],
