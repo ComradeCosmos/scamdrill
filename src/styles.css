@@ -268,12 +268,6 @@ main {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--safe);
-  border-radius: 50%;
-}
 .muted {
   color: var(--muted-foreground);
 }
@@ -380,7 +374,15 @@ main {
   overflow: visible;
 }
 
-/* The bands stack up like a wall, a scan line sweeps down, then the tick draws. Plays once when seen. */
+/*
+ * The bands slam together like a wall, a glowing scan line sweeps down, then the tick draws and
+ * the shield pulses. Plays once when seen.
+ */
+.hero-shield {
+  animation:
+    wall-jolt 1.05s linear both,
+    shield-pulse 0.7s ease-out 2.05s both;
+}
 .hero-shield .shield-band {
   --from: -60px;
   animation: band-lock 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
@@ -404,7 +406,7 @@ main {
   animation-delay: 0.7s;
 }
 .shield-scan {
-  fill: var(--foreground);
+  color: var(--foreground);
   opacity: 0;
   animation: scan-down 0.75s ease-in-out 1.15s;
 }
@@ -412,8 +414,48 @@ main {
   stroke-dasharray: 1;
   animation: tick-draw 0.4s ease-out 1.85s both;
 }
-.hero-art:not(.seen) :is(.shield-band, .shield-scan, .shield-tick) {
+.hero-art:not(.seen) :is(.hero-shield, .shield-band, .shield-scan, .shield-tick) {
   animation-play-state: paused;
+}
+@keyframes wall-jolt {
+  0%,
+  17%,
+  26%,
+  30%,
+  39%,
+  43%,
+  52%,
+  56%,
+  65%,
+  69%,
+  78%,
+  82%,
+  100% {
+    translate: 0 0;
+  }
+  20%,
+  46%,
+  72% {
+    translate: -4px 1px;
+  }
+  33%,
+  59% {
+    translate: 4px 1px;
+  }
+  87% {
+    translate: 0 5px;
+  }
+}
+@keyframes shield-pulse {
+  0%,
+  100% {
+    scale: 1;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  30% {
+    scale: 1.09;
+    filter: drop-shadow(0 0 22px color-mix(in srgb, var(--safe-ink) 70%, transparent));
+  }
 }
 @keyframes band-lock {
   from {
@@ -455,14 +497,6 @@ main {
   color: var(--muted-foreground);
   font-size: 12px;
   letter-spacing: 2px;
-}
-.art-corner {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--muted-foreground);
-  bottom: 15px;
-  right: 15px;
 }
 .safety-strip {
   border-top: 1px solid var(--border);
@@ -708,24 +742,12 @@ main {
   top: 0;
   z-index: 20;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding: 12px 0;
   background: var(--background);
   gap: 12px;
   border-bottom: 1px solid var(--border);
-}
-.simulation {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  padding: 5px 10px;
-  border-radius: 3px;
 }
 .exit-btn {
   display: flex;
@@ -1739,7 +1761,6 @@ html[lang="ta"] .btn {
 
 /* Technical voice: monospace for labels, scores and metadata. */
 .eyebrow,
-.simulation,
 .footer-tag,
 .drill-count,
 .pressure-title,

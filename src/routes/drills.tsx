@@ -66,7 +66,6 @@ function PosterShield() {
         <strong>{t("Train the human firewall.")}</strong>
         <span>{t("PAUSE. QUESTION. PROTECT.")}</span>
       </div>
-      <span className="art-corner" />
     </div>
   );
 }

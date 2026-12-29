@@ -71,7 +71,6 @@ export const bengaliText: TextLocale = {
   "Pick one of the three practice scenarios to get started.":
     "শুরু করতে তিনটির মধ্যে একটি অনুশীলন বেছে নিন।",
   "Choose a drill": "অনুশীলন বেছে নিন",
-  Simulation: "অনুশীলন",
   "Exit drill": "বেরিয়ে যান",
   Decision: "সিদ্ধান্ত",
   "Choose a reply, not real information.": "শুধু একটি উত্তর বাছুন, নিজের আসল তথ্য দেবেন না।",

@@ -118,10 +118,6 @@ function Drill() {
   return (
     <div className="drill-page">
       <div className="drill-toolbar">
-        <span className="simulation">
-          <span className="eyebrow-dot" />
-          {t("Simulation")}
-        </span>
         <Link className="exit-btn" to="/drills">
           {t("Exit drill")} <X size={15} />
         </Link>

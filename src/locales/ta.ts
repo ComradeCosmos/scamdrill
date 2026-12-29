@@ -72,7 +72,6 @@ export const tamilText: TextLocale = {
   "Pick one of the three practice scenarios to get started.":
     "தொடங்க, மூன்றில் ஒரு பயிற்சியைத் தேர்ந்தெடுங்கள்.",
   "Choose a drill": "பயிற்சியைத் தேர்ந்தெடுங்கள்",
-  Simulation: "பயிற்சி",
   "Exit drill": "வெளியேறுங்கள்",
   Decision: "முடிவு",
   "Choose a reply, not real information.":

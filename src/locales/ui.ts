@@ -111,7 +111,6 @@ export const ui = {
     "શરૂ કરવા માટે ત્રણમાંથી એક પ્રેક્ટિસ પસંદ કરો.",
   ],
   "Choose a drill": ["अभ्यास चुनें", "પ્રેક્ટિસ પસંદ કરો"],
-  Simulation: ["अभ्यास", "પ્રેક્ટિસ"],
   "Exit drill": ["बाहर निकलें", "બહાર નીકળો"],
   Decision: ["फ़ैसला", "નિર્ણય"],
   "Choose a reply, not real information.": [

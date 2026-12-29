@@ -68,7 +68,6 @@ export const marathiText: TextLocale = {
   "Drill not found.": "सराव सापडला नाही.",
   "Pick one of the three practice scenarios to get started.": "सुरू करण्यासाठी तीनपैकी एक सराव निवडा.",
   "Choose a drill": "सराव निवडा",
-  Simulation: "सराव",
   "Exit drill": "बाहेर पडा",
   Decision: "निर्णय",
   "Choose a reply, not real information.": "फक्त एक उत्तर निवडा, तुमची खरी माहिती देऊ नका.",

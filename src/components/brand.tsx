@@ -36,7 +36,16 @@ export function Shield({ className, check = false }: { className?: string; check
             />
           );
         })}
-        {check && <rect className="shield-scan" x="0" y="0" width="64" height="2.5" />}
+        {check && (
+          <g className="shield-scan">
+            <linearGradient id={`${id}-glow`} x2="0" y2="1">
+              <stop offset="0" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0.6" />
+            </linearGradient>
+            <rect x="0" y="-20" width="64" height="20" fill={`url(#${id}-glow)`} />
+            <rect x="0" y="0" width="64" height="2" fill="currentColor" />
+          </g>
+        )}
       </g>
       {check && (
         <path

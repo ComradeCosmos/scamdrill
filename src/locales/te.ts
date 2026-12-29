@@ -67,7 +67,6 @@ export const teluguText: TextLocale = {
   "Drill not found.": "సాధన దొరకలేదు.",
   "Pick one of the three practice scenarios to get started.": "ప్రారంభించడానికి మూడింటిలో ఒక సాధనను ఎంచుకోండి.",
   "Choose a drill": "సాధన ఎంచుకోండి",
-  Simulation: "సాధన",
   "Exit drill": "బయటకు వెళ్లండి",
   Decision: "నిర్ణయం",
   "Choose a reply, not real information.": "ఒక జవాబు ఎంచుకోండి చాలు, మీ నిజమైన వివరాలు ఇవ్వకండి.",
