@@ -3,6 +3,8 @@ import { z } from "zod";
 import { maxReplyLength } from "@/lib/reply";
 import { getScenario } from "@/lib/scenarios";
 import { currentNode, type Run } from "@/lib/scoring";
+// Without this, zod tries to build code from text, which the security policy blocks.
+z.config({ jitless: true });
 const key = "scamdrill-progress-v1";
 const runSchema = z.object({
   id: z.string(),
